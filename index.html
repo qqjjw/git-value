@@ -1,0 +1,355 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Value / DCF 모델</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#16283e;font:14px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header div{max-width:1190px;margin:auto;padding:0 24px}header{background:#102338;color:white}header div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{height:62px}strong{letter-spacing:2px}small,p{color:#607287}header small{color:#b2c4db}h1{font-size:29px;letter-spacing:-1.4px;margin:28px 0 3px}p{margin:4px 0 18px}button,label{font:inherit;border:1px solid #d4dce7;padding:8px 14px;background:white;border-radius:8px;cursor:pointer;display:inline-block;color:inherit}button:hover,label:hover{border-color:#168578}label,.active{background:#106e65;color:white;border-color:#106e65}article,section{background:white;border:1px solid #e0e6ed;border-radius:14px;padding:20px;min-width:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:12px 0}b{display:block;font-size:clamp(19px,2.3vw,30px);letter-spacing:-1px}article:first-child{background:#10354a;color:white}article:first-child small{color:#a0e6d6}h2{font-size:17px;margin:0 0 10px}nav{display:flex;gap:6px;overflow:auto;white-space:nowrap;margin:20px 0 10px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{text-align:right;padding:10px;border-bottom:1px solid #edf0f4}th{background:#f2f5f8}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:600}td:nth-child(n+7),th:nth-child(n+7){color:#09685e;background:#eff9f6}svg{width:100%;min-width:640px;display:block}#msg{color:#07665b;margin-top:12px}#msg.err{color:#ae301c}input{width:90px;padding:6px;border:1px solid #bbcbd8;border-radius:6px}footer{padding:22px 0 42px;color:#617589}a{color:inherit}span{font-size:12px} @media(max-width:720px){.grid{grid-template-columns:1fr 1fr;gap:8px}main,header div{padding:0 12px}article,section{padding:13px}h1{margin-top:14px}header small{font-size:10px}}
+</style>
+<header><div><strong>◩ VALUE / DCF</strong><small>모의 기업 평가　 2025.12.31</small></div></header>
+<main><div class="flex"><div><h1>기업가치 분석</h1><p>가상 실적 2021–2025　 /　 추정 2026–2028</p></div><div><button id="save">CSV 다운로드</button> <label>CSV 불러오기<input type="file" hidden id="file" accept=".csv"></label></div></div>
+<div id="msg" role="status"></div><div id="view" hidden>
+<div id="cards" class="grid"></div>
+<section><div class="flex"><h2>연도별 추이 <small>　억원</small></h2><div id="series"></div></div>
+<div class="scroll" id="chart"></div><span style="color:#38526f">■ 가상 실적 A　　 </span><span style="color:#0c897b">■ 추정 E</span></section>
+<nav></nav><section id="table"></section>
+<footer>가상 데이터 전용 · 금액은 억원, 단가는 만원, 수량은 만 단위입니다. 파일은 브라우저 안에서만 처리합니다.</footer></div></main>
+<script id="seed" type="text/plain">year,period,entity,metric,unit,value
+2021,A,market,gdp,rate,0.03
+2022,A,market,gdp,rate,0.02
+2023,A,market,gdp,rate,0.01
+2024,A,market,gdp,rate,0.02
+2025,A,market,gdp,rate,0.023
+2026,E,market,gdp,rate,0.025
+2027,E,market,gdp,rate,0.022000000000000002
+2028,E,market,gdp,rate,0.02
+2021,A,market,inflation,rate,0.02
+2022,A,market,inflation,rate,0.04
+2023,A,market,inflation,rate,0.03
+2024,A,market,inflation,rate,0.024
+2025,A,market,inflation,rate,0.02
+2026,E,market,inflation,rate,0.021
+2027,E,market,inflation,rate,0.02
+2028,E,market,inflation,rate,0.02
+2021,A,market,customers,rate,0.013999999999999999
+2022,A,market,customers,rate,0.013000000000000001
+2023,A,market,customers,rate,0.011000000000000001
+2024,A,market,customers,rate,0.01
+2025,A,market,customers,rate,0.009000000000000001
+2026,E,market,customers,rate,0.008
+2027,E,market,customers,rate,0.006999999999999999
+2028,E,market,customers,rate,0.006
+2021,A,market,industry,rate,0.06
+2022,A,market,industry,rate,0.03
+2023,A,market,industry,rate,-0.02
+2024,A,market,industry,rate,0.05
+2025,A,market,industry,rate,0.04
+2026,E,market,industry,rate,0.05
+2027,E,market,industry,rate,0.04
+2028,E,market,industry,rate,0.03
+2021,A,market,material,rate,0.04
+2022,A,market,material,rate,0.09
+2023,A,market,material,rate,-0.03
+2024,A,market,material,rate,0.02
+2025,A,market,material,rate,0.03
+2026,E,market,material,rate,0.04
+2027,E,market,material,rate,0.02
+2028,E,market,material,rate,0.02
+2021,A,competitor_1,price_change,rate,0.02
+2022,A,competitor_1,price_change,rate,0.04
+2023,A,competitor_1,price_change,rate,0.02
+2024,A,competitor_1,price_change,rate,0.01
+2025,A,competitor_1,price_change,rate,0.02
+2026,E,competitor_1,price_change,rate,0.03
+2027,E,competitor_1,price_change,rate,0.02
+2028,E,competitor_1,price_change,rate,0.01
+2021,A,competitor_2,share,rate,0.23
+2022,A,competitor_2,share,rate,0.24
+2023,A,competitor_2,share,rate,0.25
+2024,A,competitor_2,share,rate,0.24
+2025,A,competitor_2,share,rate,0.23
+2026,E,competitor_2,share,rate,0.22
+2027,E,competitor_2,share,rate,0.225
+2028,E,competitor_2,share,rate,0.23
+2026,E,company,price_weight,rate,0.65
+2027,E,company,price_weight,rate,0.65
+2028,E,company,price_weight,rate,0.65
+2026,E,company,demand_weight,rate,0.7
+2027,E,company,demand_weight,rate,0.7
+2028,E,company,demand_weight,rate,0.7
+2026,E,company,gdp_factor,x,0.6
+2027,E,company,gdp_factor,x,0.6
+2028,E,company,gdp_factor,x,0.6
+2026,E,company,capture,rate,0.15
+2027,E,company,capture,rate,0.15
+2028,E,company,capture,rate,0.15
+2026,E,company,cost_weight,rate,0.55
+2027,E,company,cost_weight,rate,0.55
+2028,E,company,cost_weight,rate,0.55
+2021,A,company,tax,rate,0.24
+2022,A,company,tax,rate,0.24
+2023,A,company,tax,rate,0.24
+2024,A,company,tax,rate,0.24
+2025,A,company,tax,rate,0.24
+2026,E,company,tax,rate,0.24
+2027,E,company,tax,rate,0.24
+2028,E,company,tax,rate,0.24
+2021,A,company,dso,days,47
+2022,A,company,dso,days,47
+2023,A,company,dso,days,47
+2024,A,company,dso,days,47
+2025,A,company,dso,days,47
+2026,E,company,dso,days,47
+2027,E,company,dso,days,47
+2028,E,company,dso,days,47
+2021,A,company,dio,days,56
+2022,A,company,dio,days,56
+2023,A,company,dio,days,56
+2024,A,company,dio,days,56
+2025,A,company,dio,days,56
+2026,E,company,dio,days,56
+2027,E,company,dio,days,56
+2028,E,company,dio,days,56
+2021,A,company,dpo,days,38
+2022,A,company,dpo,days,38
+2023,A,company,dpo,days,38
+2024,A,company,dpo,days,38
+2025,A,company,dpo,days,38
+2026,E,company,dpo,days,38
+2027,E,company,dpo,days,38
+2028,E,company,dpo,days,38
+2021,A,company,overhead,rate,0.026
+2022,A,company,overhead,rate,0.026
+2023,A,company,overhead,rate,0.026
+2024,A,company,overhead,rate,0.026
+2025,A,company,overhead,rate,0.026
+2026,E,company,overhead,rate,0.026
+2027,E,company,overhead,rate,0.026
+2028,E,company,overhead,rate,0.026
+2021,A,company,days,days,365
+2022,A,company,days,days,365
+2023,A,company,days,days,365
+2024,A,company,days,days,366
+2025,A,company,days,days,365
+2026,E,company,days,days,365
+2027,E,company,days,days,365
+2028,E,company,days,days,366
+2021,A,company,opening_nwc,100m_KRW,205
+2021,A,company,depreciation,rate,0.18
+2021,A,product_1,asp,10k_KRW,45
+2022,A,product_1,asp,10k_KRW,45.99
+2023,A,product_1,asp,10k_KRW,46.980000000000004
+2024,A,product_1,asp,10k_KRW,47.970000000000006
+2025,A,product_1,asp,10k_KRW,48.96
+2021,A,product_1,asu,10k_units,25
+2022,A,product_1,asu,10k_units,26
+2023,A,product_1,asu,10k_units,27
+2024,A,product_1,asu,10k_units,28.000000000000004
+2025,A,product_1,asu,10k_units,28.999999999999996
+2026,E,product_1,extra,rate,0
+2027,E,product_1,extra,rate,0
+2028,E,product_1,extra,rate,0
+2021,A,product_1,market_size,100m_KRW,6750
+2022,A,product_1,market_size,100m_KRW,7215.75
+2023,A,product_1,market_size,100m_KRW,7681.499999999999
+2024,A,product_1,market_size,100m_KRW,8147.250000000001
+2025,A,product_1,market_size,100m_KRW,8613
+2021,A,product_1,share,rate,0.16666666666666666
+2022,A,product_1,share,rate,0.16766666666666666
+2023,A,product_1,share,rate,0.16866666666666666
+2024,A,product_1,share,rate,0.16966666666666666
+2025,A,product_1,share,rate,0.17066666666666666
+2026,E,product_1,delta,rate,-0.001
+2027,E,product_1,delta,rate,-0.001
+2028,E,product_1,delta,rate,-0.001
+2021,A,product_1,weight,rate,1
+2022,A,product_1,weight,rate,1
+2023,A,product_1,weight,rate,1
+2024,A,product_1,weight,rate,1
+2025,A,product_1,weight,rate,1
+2026,E,product_1,weight,rate,1
+2027,E,product_1,weight,rate,1
+2028,E,product_1,weight,rate,1
+2021,A,product_1,unit_cost,10k_KRW,24.750000000000004
+2022,A,product_1,unit_cost,10k_KRW,25.195500000000003
+2023,A,product_1,unit_cost,10k_KRW,25.641000000000005
+2024,A,product_1,unit_cost,10k_KRW,26.086500000000004
+2025,A,product_1,unit_cost,10k_KRW,26.532000000000007
+2021,A,segment_1,sga,rate,0.14
+2022,A,segment_1,sga,rate,0.14
+2023,A,segment_1,sga,rate,0.14
+2024,A,segment_1,sga,rate,0.14
+2025,A,segment_1,sga,rate,0.14
+2026,E,segment_1,sga,rate,0.14
+2027,E,segment_1,sga,rate,0.14
+2028,E,segment_1,sga,rate,0.14
+2021,A,segment_1,capex,rate,0.046
+2022,A,segment_1,capex,rate,0.046
+2023,A,segment_1,capex,rate,0.046
+2024,A,segment_1,capex,rate,0.046
+2025,A,segment_1,capex,rate,0.046
+2026,E,segment_1,capex,rate,0.046
+2027,E,segment_1,capex,rate,0.046
+2028,E,segment_1,capex,rate,0.046
+2021,A,segment_1,opening_ppe,100m_KRW,390
+2021,A,product_2,asp,10k_KRW,15
+2022,A,product_2,asp,10k_KRW,15.33
+2023,A,product_2,asp,10k_KRW,15.66
+2024,A,product_2,asp,10k_KRW,15.99
+2025,A,product_2,asp,10k_KRW,16.32
+2021,A,product_2,asu,10k_units,42
+2022,A,product_2,asu,10k_units,43.932
+2023,A,product_2,asu,10k_units,45.864000000000004
+2024,A,product_2,asu,10k_units,47.79599999999999
+2025,A,product_2,asu,10k_units,49.727999999999994
+2026,E,product_2,extra,rate,0.005
+2027,E,product_2,extra,rate,0.005
+2028,E,product_2,extra,rate,0.005
+2021,A,product_2,market_size,100m_KRW,4410
+2022,A,product_2,market_size,100m_KRW,4714.29
+2023,A,product_2,market_size,100m_KRW,5018.58
+2024,A,product_2,market_size,100m_KRW,5322.87
+2025,A,product_2,market_size,100m_KRW,5627.16
+2021,A,product_2,share,rate,0.14285714285714285
+2022,A,product_2,share,rate,0.14385714285714285
+2023,A,product_2,share,rate,0.14485714285714285
+2024,A,product_2,share,rate,0.14585714285714285
+2025,A,product_2,share,rate,0.14685714285714285
+2026,E,product_2,delta,rate,-0.0005
+2027,E,product_2,delta,rate,-0.0005
+2028,E,product_2,delta,rate,-0.0005
+2021,A,product_2,weight,rate,1
+2022,A,product_2,weight,rate,1
+2023,A,product_2,weight,rate,1
+2024,A,product_2,weight,rate,1
+2025,A,product_2,weight,rate,1
+2026,E,product_2,weight,rate,0
+2027,E,product_2,weight,rate,0
+2028,E,product_2,weight,rate,0
+2021,A,product_2,unit_cost,10k_KRW,8.580000000000002
+2022,A,product_2,unit_cost,10k_KRW,8.734440000000003
+2023,A,product_2,unit_cost,10k_KRW,8.888880000000002
+2024,A,product_2,unit_cost,10k_KRW,9.043320000000003
+2025,A,product_2,unit_cost,10k_KRW,9.197760000000002
+2021,A,segment_2,sga,rate,0.15000000000000002
+2022,A,segment_2,sga,rate,0.15000000000000002
+2023,A,segment_2,sga,rate,0.15000000000000002
+2024,A,segment_2,sga,rate,0.15000000000000002
+2025,A,segment_2,sga,rate,0.15000000000000002
+2026,E,segment_2,sga,rate,0.15000000000000002
+2027,E,segment_2,sga,rate,0.15000000000000002
+2028,E,segment_2,sga,rate,0.15000000000000002
+2021,A,segment_2,capex,rate,0.054
+2022,A,segment_2,capex,rate,0.054
+2023,A,segment_2,capex,rate,0.054
+2024,A,segment_2,capex,rate,0.054
+2025,A,segment_2,capex,rate,0.054
+2026,E,segment_2,capex,rate,0.054
+2027,E,segment_2,capex,rate,0.054
+2028,E,segment_2,capex,rate,0.054
+2021,A,segment_2,opening_ppe,100m_KRW,210
+2025,A,dcf,rf,rate,0.032
+2025,A,dcf,erp,rate,0.06
+2025,A,dcf,beta,x,1.18
+2025,A,dcf,kd,rate,0.051
+2025,A,dcf,debt_weight,rate,0.25
+2025,A,dcf,growth,rate,0.02
+2025,A,dcf,roic,rate,0.12
+2025,A,dcf,debt,100m_KRW,850
+2025,A,dcf,cash,100m_KRW,340
+2025,A,dcf,minority,100m_KRW,40
+2025,A,dcf,shares,million,52
+</script>
+<script>
+'use strict'
+const $=x=>document.querySelector(x),seed=$('#seed').textContent.trim(),years=Array.from({length:8},(_,i)=>2021+i)
+const [header,...template]=seed.split('\n'),schema=new Map(template.map(l=>[l.slice(0,l.lastIndexOf(',')),true]))
+function parse(csv){
+ const [h,...lines]=csv.trim().replaceAll('"','').split(/\r?\n/)
+ if(h!==header)throw Error('열 이름과 순서를 확인하세요')
+ const data=new Map()
+ for(const line of lines){
+ const pos=line.lastIndexOf(','),key=line.slice(0,pos),raw=line.slice(pos+1).trim(),v=Number(raw)
+ if(!schema.has(key)||data.has(key)||!raw||!Number.isFinite(v))throw Error('형식, 중복 또는 숫자 오류 '+key)
+ const [y,,entity,m,u]=key.split(',')
+ if((['weight','share','tax','capture','cost_weight','price_weight','demand_weight','debt_weight','depreciation','overhead','sga'].includes(m)&&(v<0||v>1))||(['asp','days','shares','roic','market_size'].includes(m)&&v<=0)||(['asu','unit_cost','capex','dso','dio','dpo','growth'].includes(m)&&v<0))throw Error('범위 오류 '+key)
+ data.set(key,v)
+ }
+ const a=years.map(()=>({}))
+ for(const key of schema.keys()){
+ if(!data.has(key))throw Error('누락 '+key)
+ const [y,,entity,m]=key.split(',')
+ ;(a[y-2021][entity]??={})[m]=data.get(key)
+ }
+ return a
+}
+function model(a){
+ let nwc=a[0].company.opening_nwc,dep=a[0].company.depreciation,prev=[],rows=[]
+ a.forEach((d,i)=>{
+ const c=d.company,m=d.market,comp=d.competitor_2.share
+ let sales=0,cost=0,sga=0,da=0,capex=0,parts=[]
+ for(let k=1;k<=2;k++){
+ const p=d['product_'+k],s=d['segment_'+k],t=prev[k]
+ let {asp,asu,market_size:size,share,unit_cost:unit}=p
+ if(i>=5){
+ asp=t.asp*(1+m.inflation*c.price_weight+d.competitor_1.price_change*(1-c.price_weight))
+ asu=t.asu*(1+m.industry*c.demand_weight+m.customers*(1-c.demand_weight)+p.extra)
+ size=t.size*(1+m.industry+m.inflation+m.gdp*c.gdp_factor)
+ share=Math.max(0,Math.min(1-comp,t.share+(a[i-1].competitor_2.share-comp)*c.capture+p.delta))
+ unit=t.unit*(1+m.material*c.cost_weight+m.inflation*(1-c.cost_weight))
+ }
+ if(asp<=0||asu<0||size<=0||share+comp>1+1e-10||unit<0)throw Error(years[i]+' Product '+k+' 가격·수량·점유율 확인')
+ const bottom=asp*asu,top=size*share,rev=bottom*p.weight+top*(1-p.weight),cg=rev/asp*unit,op=rev*s.sga,inv=rev*s.capex,opening=i?t.ppe:s.opening_ppe,am=opening*dep
+ parts.push(prev[k]={asp,asu,size,share,unit,bottom,top,weight:p.weight,rev,cg,op,inv,am,ppe:opening+inv-am,profit:rev-cg-op-am})
+ sales+=rev;cost+=cg;sga+=op;da+=am;capex+=inv
+ }
+ const overhead=sales*c.overhead,ebitda=sales-cost-sga-overhead,ebit=ebitda-da,nopat=ebit-Math.max(0,ebit)*c.tax
+ const wc=(sales*c.dso+cost*(c.dio-c.dpo))/c.days,delta=wc-nwc,fcff=nopat+da-capex-delta
+ nwc=wc
+ rows.push({parts,sales,cost,sga,overhead,ebitda,da,ebit,nopat,capex,wc,delta,fcff,...m,price:d.competitor_1.price_change,comp})
+ })
+ const x=a[4].dcf,g=x.growth,w=(x.rf+x.erp*x.beta)*(1-x.debt_weight)+x.kd*(1-a[7].company.tax)*x.debt_weight
+ if(w<=g||x.roic<=g)throw Error('영구성장률은 WACC와 증분 자본수익률보다 낮아야 합니다')
+ const pv=rows.slice(5).reduce((sum,r,j)=>sum+r.fcff/(1+w)**(j+1),0),terminal=rows[7].nopat*(1+g)*(1-g/x.roic)/(w-g)/(1+w)**3,ev=pv+terminal,equity=ev-x.debt+x.cash-x.minority,price=equity*100/x.shares
+ if(![price,ev,w,...rows.flatMap(r=>Object.values(r).slice(1))].every(Number.isFinite))throw Error('계산 범위 초과')
+ return {rows,w,g,pv,terminal,ev,equity,price,x}
+}
+
+const fmt=(v,p=false)=>(p?v*100:v).toLocaleString('ko-KR',{maximumFractionDigits:2,minimumFractionDigits:2})+(p?'%':'')
+let current,source,tab=0,metric='sales'
+const series={sales:'매출',ebit:'영업이익',fcff:'FCFF'},tabs=['전사 손익과 현금흐름','Product 1','Product 2','사업부','산업과 경쟁사','DCF 산출','CSV 입력']
+function draw(){
+ const {rows,price,ev,equity,w,g,pv,terminal,x}=current
+ $('#cards').innerHTML=[['주당가치',fmt(price)+' 원'],['기업가치',fmt(ev)+' 억'],['주주가치',fmt(equity)+' 억'],['WACC',fmt(w,true)]].map(([l,v])=>'<article><small>'+l+'</small><b>'+v+'</b></article>').join('')
+ function buttons(el,list,active,click){
+ el.replaceChildren(...list.map((l,i)=>{let b=document.createElement('button');b.textContent=l;b.className=i===active?'active':'';b.onclick=()=>{click(i);draw()};return b}))
+ }
+ buttons($('nav'),tabs,tab,i=>tab=i)
+ buttons($('#series'),Object.values(series),Object.keys(series).indexOf(metric),i=>metric=Object.keys(series)[i])
+ const vs=rows.map(r=>r[metric]),lo=Math.min(0,...vs),hi=Math.max(0,...vs),y=v=>32+145*(hi-v)/(hi-lo||1)
+ $('#chart').innerHTML='<svg viewBox="0 0 960 224" role="img" aria-label="'+series[metric]+'"><rect x="600" width="360" height="220" rx="9" fill="#f2faf8"/><path stroke="#cad6df" d="M0 '+y(0)+'h960"/>'+vs.map((v,i)=>{
+ const X=i*120+60,Y=Math.min(y(v),y(0))
+ return '<g text-anchor="middle" font-size="13" fill="#23394e"><rect rx="4" x="'+(X-33)+'" y="'+Y+'" width="66" height="'+Math.abs(y(v)-y(0))+'" fill="'+(i<5?'#38526f':'#0c897b')+'"/><text x="'+X+'" y="'+(Y-8)+'">'+fmt(v)+'</text><text x="'+X+'" y="211">'+years[i]+'</text></g>'}).join('')+'</svg>'
+ const box=$('#table'),table=(head,body)=>'<div class="scroll"><table>'+[head,...body].map((r,i)=>'<tr>'+r.map(t=>i?'<td>'+t+'</td>':'<th>'+t+'</th>').join('')+'</tr>').join('')+'</table></div>'
+ if(tab===5){
+ box.innerHTML='<h2>2025년 말 기준 연말 할인</h2><p>WACC = 자기자본비용 × 자기자본 비중 + 세후 차입비용 × 부채 비중</p>'+table(['항목','산식 또는 기준','값'],[
+ ['자기자본비용','무위험수익률 + 베타 × 주식 위험 프리미엄',fmt(x.rf+x.beta*x.erp,true)],['WACC','목표 부채 비중 '+fmt(x.debt_weight,true),fmt(w,true)],['영구성장률 g','증분 자본수익률 '+fmt(x.roic,true),fmt(g,true)],
+ ...rows.slice(5).map((r,i)=>[years[i+5]+' FCFF 현재가치','FCFF ÷ (1 + WACC)^'+(i+1),fmt(r.fcff/(1+w)**(i+1))]),
+ ['추정 기간 현재가치','3년 합계',fmt(pv)],['정상 FCFF','2028 NOPAT × (1 + g) × (1 − g / ROIC)',fmt(rows[7].nopat*(1+g)*(1-g/x.roic))],['잔존가치 현재가치','정상 FCFF ÷ (WACC − g) ÷ (1 + WACC)³',fmt(terminal)],['기업가치','추정 기간 + 잔존가치의 현재가치',fmt(ev)],['주주가치','기업가치 − 차입금 + 현금 − 비지배지분',fmt(equity)],['주당가치 (원)','주주가치 × 100 ÷ 희석주식 수 (백만 주)',fmt(price)]])
+ return}
+ if(tab===6){
+ box.innerHTML='<h2>입력 데이터</h2><p>rate는 소수로 입력합니다. 예를 들어 0.05는 5%입니다. 2021년 depreciation은 전 기간 공통 상각률입니다.</p>'+table(header.split(','),source.trim().replaceAll('"','').split(/\r?\n/).slice(1).map(l=>l.split(',')))
+ return}
+ let body=[]
+ function add(obj,data=rows){for(let [k,l] of Object.entries(obj))body.push([l.replace('%',''),...data.map(r=>fmt(r[k],l.includes('%')))])}
+ if(!tab)add({sales:'매출',cost:'매출원가',sga:'사업부 판관비',overhead:'본사비',ebitda:'EBITDA',da:'감가상각비',ebit:'영업이익',nopat:'세후영업이익',wc:'순운전자본',delta:'순운전자본 증가',capex:'설비투자',fcff:'FCFF'})
+ if(tab===1||tab===2)add({asp:'ASP (만원)',asu:'ASU (만 단위)',bottom:'ASP × ASU',size:'시장 규모',share:'점유율%',top:'시장 규모 × 점유율',weight:'ASP 방식 비중%',rev:'인식 매출',unit:'단위원가 (만원)',cg:'매출원가'},rows.map(r=>r.parts[tab-1]))
+ if(tab===3)for(let i of [0,1]){let l='Segment '+(i+1)+'　';add({rev:l+'매출',cg:l+'매출원가',op:l+'판관비',am:l+'상각비',profit:l+'영업이익',inv:l+'설비투자',ppe:l+'순유형자산'},rows.map(r=>r.parts[i]))}
+ if(tab===4)add({gdp:'실질 GDP 성장률%',inflation:'물가 상승률%',customers:'잠재 고객 증가율%',industry:'산업 판매량 증가율%',material:'투입요소 가격 상승률%',price:'Competitor 1 가격 인상률%',comp:'Competitor 2 점유율%'})
+ box.innerHTML='<p>'+['FCFF = 세후영업이익 + 감가상각비 − 설비투자 − 순운전자본 증가','매출은 두 방식의 가중평균입니다. 시장 방식 비중은 100%에서 ASP 방식 비중을 뺀 값입니다.','매출은 두 방식의 가중평균입니다. 시장 방식 비중은 100%에서 ASP 방식 비중을 뺀 값입니다.','사업부별 영업이익은 본사비 차감 전 금액입니다.','경쟁사 1의 가격 인상률은 ASP에, 경쟁사 2의 점유율 변화는 자사 점유율에 반영됩니다.'][tab]+'</p>'+table(['항목',...years.map((n,i)=>n+(i<5?'A':'E'))],body)
+}
+function loadData(csv,name){
+ try{current=model(parse(csv));source=csv;draw();$('#view').hidden=false;$('#msg').className='';$('#msg').textContent=name+'　·　입력 '+schema.size+'건 확인'}
+ catch(e){$('#view').hidden=true;$('#msg').className='err';$('#msg').textContent='계산 중단　'+e.message}
+}
+$('#file').onchange=async e=>{const f=e.target.files[0];if(f)loadData(await f.text(),f.name);e.target.value=''}
+$('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([source],{type:'text/csv'}));a.download='mapped.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+if(location.protocol==='file:')loadData(seed,'내장 가상 CSV')
+else fetch('./mapped.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(t=>loadData(t,'mapped.csv')).catch(()=>$('#msg').textContent='mapped.csv를 읽지 못했습니다. CSV를 직접 선택하세요.')
+</script></html>
