@@ -1,3 +1,4 @@
+import {mount} from './review.mjs'
 import {parse} from './engine/input.mjs'
 import {version,analyze,value} from './engine/valuation.mjs'
 const $=s=>document.querySelector(s)
@@ -63,22 +64,6 @@ function render(){
  $('#detail').innerHTML=detail
  $('#status').textContent='v'+version+'　 /　 '+fileName+'　 /　 '+inputs.length+'건 대사 완료　 /　 '+(Object.keys(mods).length?'실험 가정 적용':'CSV 기준')+'　 /　 '+stat
 }
-function audit(){
- const q=$('#search').value.toLowerCase(),kind=$('#filter').value
- const subset=inputs.filter(t=>[t.kind,marks[t.id]||'미검토','전체'].includes(kind)&&(t.fields.join(' ')+t.label).toLowerCase().includes(q))
- $('#count').textContent='표시 '+subset.length+' / '+inputs.length+'　검토 완료 '+Object.values(marks).filter(m=>m==='확인').length+'　보류 '+Object.values(marks).filter(m=>m==='보류').length
- $('#ledger').innerHTML=table(['판정','구분','연도','대상','계정','표준값','단위','원천값','원단위','계수','출처','근거'],subset.map(t=>{
- const [y,p,e,m,u,v,src,ru,raw,factor,why]=t.fields
- return ['<select aria-label="'+esc(t.id)+'" data-key="'+esc(t.id)+'">'+['미검토','확인','보류'].map(o=>'<option '+(marks[t.id]===o?'selected':'')+'>'+o+'</option>').join('')+'</select>',...[t.kind,y+p,e,t.label+' / '+m,v,u,raw,ru,factor,src,why].map(esc)]
- }))
-}
-$('#ledger').onchange=e=>{marks[e.target.dataset.key]=e.target.value;audit();if($('#error').hidden)render()}
-$('#search').oninput=$('#filter').onchange=audit
-$('#export').onclick=()=>{
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({version,fileName,date:new Date().toISOString(),mods,records:inputs.map(t=>({...t,status:marks[t.id]||'미검토'}))},null,2)],{type:'application/json'}))
- a.download='review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
-}
 function fields(){
  $('#stage').value=''
  keys.forEach((k,i)=>$('#'+k).value=+(base[4].dcf[k]*(i<2?1:100)).toFixed(8))
@@ -94,7 +79,10 @@ function run(edit){
  mods=next;current=analyze(base,next);render();$('#error').hidden=true;$('#report').hidden=$('#detail').hidden=false
  }catch(e){$('#error').textContent=e.message;$('#error').hidden=false;$('#report').hidden=$('#detail').hidden=true;$('#status').textContent='계산 중단';window.scrollTo(0,0)}
 }
+let review
 async function load(file){
+ if(review?.dirty()&&!confirm('저장하지 않은 검토 기록을 닫고 새 파일을 열까요?'))return
+ $('#errors').hidden=true
  const id=++ticket
  $('#content').hidden=true;$('#error').hidden=true
  try{
@@ -105,8 +93,11 @@ async function load(file){
  const parsed=parse(csv,dict)
  base=parsed.data;inputs=parsed.inputs;marks={};fileName=file?.name||'mapped.csv'
  $('#filter').selectedIndex=0;$('#search').value=''
- fields();run(false);audit();$('#content').hidden=false
- }catch(e){if(id===ticket){$('#status').textContent='입력 오류　계산 중단';$('#error').textContent=e.message;$('#error').hidden=false}}
+ fields();run(false)
+ review=mount({parsed,dict,fileName,version,esc,table,onChange:m=>{marks=m;if($('#error').hidden)render()}})
+ $('#content').hidden=false
+ if(location.hash==='#audit')$('#audit').scrollIntoView()
+ }catch(e){if(id===ticket){$('#errors').hidden=false;$('#status').textContent='입력 오류　계산 중단';$('#error').textContent=e.message;$('#error').hidden=false}}
 }
 $('#apply').onclick=()=>run(true)
 $('#restore').onclick=()=>{fields();run(false)}
@@ -115,20 +106,9 @@ $('#reset').onclick=()=>load()
 $('#upload').onchange=e=>{if(e.target.files[0])load(e.target.files[0]);e.target.value=''}
 load()
 $('#stage').onchange=e=>{if(e.target.value!=='')$('#fade').value=e.target.value}
-$('#import').onchange=async e=>{
- const file=e.target.files[0]
- if(!file)return
- try{
-  const saved=JSON.parse(await file.text())
-  if(saved.version!==version||saved.records.length!==inputs.length)throw Error()
-  const byId=new Map(saved.records.map(r=>[r.id,r]))
-  const restored={}
-  for(const t of inputs){
-   const row=byId.get(t.id)
-   if(JSON.stringify(row.fields)!==JSON.stringify(t.fields)||!['확인','보류','미검토'].includes(row.status))throw Error()
-   restored[t.id]=row.status
-  }
-  marks=restored;audit();if($('#error').hidden)render()
- }catch{alert('현재 CSV 및 모델 버전과 일치하는 검토 기록이 필요합니다.')}
- e.target.value=''
+
+$('#errors').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([$('#error').textContent],{type:'text/plain'}))
+ a.download='errors.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
