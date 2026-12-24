@@ -1,245 +1,288 @@
-year,period,entity,metric,unit,value
-2021,A,market,gdp,rate,0.03
-2022,A,market,gdp,rate,0.02
-2023,A,market,gdp,rate,0.01
-2024,A,market,gdp,rate,0.02
-2025,A,market,gdp,rate,0.023
-2026,E,market,gdp,rate,0.025
-2027,E,market,gdp,rate,0.022000000000000002
-2028,E,market,gdp,rate,0.02
-2021,A,market,inflation,rate,0.02
-2022,A,market,inflation,rate,0.04
-2023,A,market,inflation,rate,0.03
-2024,A,market,inflation,rate,0.024
-2025,A,market,inflation,rate,0.02
-2026,E,market,inflation,rate,0.021
-2027,E,market,inflation,rate,0.02
-2028,E,market,inflation,rate,0.02
-2021,A,market,customers,rate,0.013999999999999999
-2022,A,market,customers,rate,0.013000000000000001
-2023,A,market,customers,rate,0.011000000000000001
-2024,A,market,customers,rate,0.01
-2025,A,market,customers,rate,0.009000000000000001
-2026,E,market,customers,rate,0.008
-2027,E,market,customers,rate,0.006999999999999999
-2028,E,market,customers,rate,0.006
-2021,A,market,industry,rate,0.06
-2022,A,market,industry,rate,0.03
-2023,A,market,industry,rate,-0.02
-2024,A,market,industry,rate,0.05
-2025,A,market,industry,rate,0.04
-2026,E,market,industry,rate,0.05
-2027,E,market,industry,rate,0.04
-2028,E,market,industry,rate,0.03
-2021,A,market,material,rate,0.04
-2022,A,market,material,rate,0.09
-2023,A,market,material,rate,-0.03
-2024,A,market,material,rate,0.02
-2025,A,market,material,rate,0.03
-2026,E,market,material,rate,0.04
-2027,E,market,material,rate,0.02
-2028,E,market,material,rate,0.02
-2021,A,competitor_1,price_change,rate,0.02
-2022,A,competitor_1,price_change,rate,0.04
-2023,A,competitor_1,price_change,rate,0.02
-2024,A,competitor_1,price_change,rate,0.01
-2025,A,competitor_1,price_change,rate,0.02
-2026,E,competitor_1,price_change,rate,0.03
-2027,E,competitor_1,price_change,rate,0.02
-2028,E,competitor_1,price_change,rate,0.01
-2021,A,competitor_2,share,rate,0.23
-2022,A,competitor_2,share,rate,0.24
-2023,A,competitor_2,share,rate,0.25
-2024,A,competitor_2,share,rate,0.24
-2025,A,competitor_2,share,rate,0.23
-2026,E,competitor_2,share,rate,0.22
-2027,E,competitor_2,share,rate,0.225
-2028,E,competitor_2,share,rate,0.23
-2026,E,company,price_weight,rate,0.65
-2027,E,company,price_weight,rate,0.65
-2028,E,company,price_weight,rate,0.65
-2026,E,company,demand_weight,rate,0.7
-2027,E,company,demand_weight,rate,0.7
-2028,E,company,demand_weight,rate,0.7
-2026,E,company,gdp_factor,x,0.6
-2027,E,company,gdp_factor,x,0.6
-2028,E,company,gdp_factor,x,0.6
-2026,E,company,capture,rate,0.15
-2027,E,company,capture,rate,0.15
-2028,E,company,capture,rate,0.15
-2026,E,company,cost_weight,rate,0.55
-2027,E,company,cost_weight,rate,0.55
-2028,E,company,cost_weight,rate,0.55
-2021,A,company,tax,rate,0.24
-2022,A,company,tax,rate,0.24
-2023,A,company,tax,rate,0.24
-2024,A,company,tax,rate,0.24
-2025,A,company,tax,rate,0.24
-2026,E,company,tax,rate,0.24
-2027,E,company,tax,rate,0.24
-2028,E,company,tax,rate,0.24
-2021,A,company,dso,days,47
-2022,A,company,dso,days,47
-2023,A,company,dso,days,47
-2024,A,company,dso,days,47
-2025,A,company,dso,days,47
-2026,E,company,dso,days,47
-2027,E,company,dso,days,47
-2028,E,company,dso,days,47
-2021,A,company,dio,days,56
-2022,A,company,dio,days,56
-2023,A,company,dio,days,56
-2024,A,company,dio,days,56
-2025,A,company,dio,days,56
-2026,E,company,dio,days,56
-2027,E,company,dio,days,56
-2028,E,company,dio,days,56
-2021,A,company,dpo,days,38
-2022,A,company,dpo,days,38
-2023,A,company,dpo,days,38
-2024,A,company,dpo,days,38
-2025,A,company,dpo,days,38
-2026,E,company,dpo,days,38
-2027,E,company,dpo,days,38
-2028,E,company,dpo,days,38
-2021,A,company,overhead,rate,0.026
-2022,A,company,overhead,rate,0.026
-2023,A,company,overhead,rate,0.026
-2024,A,company,overhead,rate,0.026
-2025,A,company,overhead,rate,0.026
-2026,E,company,overhead,rate,0.026
-2027,E,company,overhead,rate,0.026
-2028,E,company,overhead,rate,0.026
-2021,A,company,days,days,365
-2022,A,company,days,days,365
-2023,A,company,days,days,365
-2024,A,company,days,days,366
-2025,A,company,days,days,365
-2026,E,company,days,days,365
-2027,E,company,days,days,365
-2028,E,company,days,days,366
-2021,A,company,opening_nwc,100m_KRW,205
-2021,A,company,depreciation,rate,0.18
-2021,A,product_1,asp,10k_KRW,45
-2022,A,product_1,asp,10k_KRW,45.99
-2023,A,product_1,asp,10k_KRW,46.980000000000004
-2024,A,product_1,asp,10k_KRW,47.970000000000006
-2025,A,product_1,asp,10k_KRW,48.96
-2021,A,product_1,asu,10k_units,25
-2022,A,product_1,asu,10k_units,26
-2023,A,product_1,asu,10k_units,27
-2024,A,product_1,asu,10k_units,28.000000000000004
-2025,A,product_1,asu,10k_units,28.999999999999996
-2026,E,product_1,extra,rate,0
-2027,E,product_1,extra,rate,0
-2028,E,product_1,extra,rate,0
-2021,A,product_1,market_size,100m_KRW,6750
-2022,A,product_1,market_size,100m_KRW,7215.75
-2023,A,product_1,market_size,100m_KRW,7681.499999999999
-2024,A,product_1,market_size,100m_KRW,8147.250000000001
-2025,A,product_1,market_size,100m_KRW,8613
-2021,A,product_1,share,rate,0.16666666666666666
-2022,A,product_1,share,rate,0.16766666666666666
-2023,A,product_1,share,rate,0.16866666666666666
-2024,A,product_1,share,rate,0.16966666666666666
-2025,A,product_1,share,rate,0.17066666666666666
-2026,E,product_1,delta,rate,-0.001
-2027,E,product_1,delta,rate,-0.001
-2028,E,product_1,delta,rate,-0.001
-2021,A,product_1,weight,rate,1
-2022,A,product_1,weight,rate,1
-2023,A,product_1,weight,rate,1
-2024,A,product_1,weight,rate,1
-2025,A,product_1,weight,rate,1
-2026,E,product_1,weight,rate,1
-2027,E,product_1,weight,rate,1
-2028,E,product_1,weight,rate,1
-2021,A,product_1,unit_cost,10k_KRW,24.750000000000004
-2022,A,product_1,unit_cost,10k_KRW,25.195500000000003
-2023,A,product_1,unit_cost,10k_KRW,25.641000000000005
-2024,A,product_1,unit_cost,10k_KRW,26.086500000000004
-2025,A,product_1,unit_cost,10k_KRW,26.532000000000007
-2021,A,segment_1,sga,rate,0.14
-2022,A,segment_1,sga,rate,0.14
-2023,A,segment_1,sga,rate,0.14
-2024,A,segment_1,sga,rate,0.14
-2025,A,segment_1,sga,rate,0.14
-2026,E,segment_1,sga,rate,0.14
-2027,E,segment_1,sga,rate,0.14
-2028,E,segment_1,sga,rate,0.14
-2021,A,segment_1,capex,rate,0.046
-2022,A,segment_1,capex,rate,0.046
-2023,A,segment_1,capex,rate,0.046
-2024,A,segment_1,capex,rate,0.046
-2025,A,segment_1,capex,rate,0.046
-2026,E,segment_1,capex,rate,0.046
-2027,E,segment_1,capex,rate,0.046
-2028,E,segment_1,capex,rate,0.046
-2021,A,segment_1,opening_ppe,100m_KRW,390
-2021,A,product_2,asp,10k_KRW,15
-2022,A,product_2,asp,10k_KRW,15.33
-2023,A,product_2,asp,10k_KRW,15.66
-2024,A,product_2,asp,10k_KRW,15.99
-2025,A,product_2,asp,10k_KRW,16.32
-2021,A,product_2,asu,10k_units,42
-2022,A,product_2,asu,10k_units,43.932
-2023,A,product_2,asu,10k_units,45.864000000000004
-2024,A,product_2,asu,10k_units,47.79599999999999
-2025,A,product_2,asu,10k_units,49.727999999999994
-2026,E,product_2,extra,rate,0.005
-2027,E,product_2,extra,rate,0.005
-2028,E,product_2,extra,rate,0.005
-2021,A,product_2,market_size,100m_KRW,4410
-2022,A,product_2,market_size,100m_KRW,4714.29
-2023,A,product_2,market_size,100m_KRW,5018.58
-2024,A,product_2,market_size,100m_KRW,5322.87
-2025,A,product_2,market_size,100m_KRW,5627.16
-2021,A,product_2,share,rate,0.14285714285714285
-2022,A,product_2,share,rate,0.14385714285714285
-2023,A,product_2,share,rate,0.14485714285714285
-2024,A,product_2,share,rate,0.14585714285714285
-2025,A,product_2,share,rate,0.14685714285714285
-2026,E,product_2,delta,rate,-0.0005
-2027,E,product_2,delta,rate,-0.0005
-2028,E,product_2,delta,rate,-0.0005
-2021,A,product_2,weight,rate,1
-2022,A,product_2,weight,rate,1
-2023,A,product_2,weight,rate,1
-2024,A,product_2,weight,rate,1
-2025,A,product_2,weight,rate,1
-2026,E,product_2,weight,rate,0
-2027,E,product_2,weight,rate,0
-2028,E,product_2,weight,rate,0
-2021,A,product_2,unit_cost,10k_KRW,8.580000000000002
-2022,A,product_2,unit_cost,10k_KRW,8.734440000000003
-2023,A,product_2,unit_cost,10k_KRW,8.888880000000002
-2024,A,product_2,unit_cost,10k_KRW,9.043320000000003
-2025,A,product_2,unit_cost,10k_KRW,9.197760000000002
-2021,A,segment_2,sga,rate,0.15000000000000002
-2022,A,segment_2,sga,rate,0.15000000000000002
-2023,A,segment_2,sga,rate,0.15000000000000002
-2024,A,segment_2,sga,rate,0.15000000000000002
-2025,A,segment_2,sga,rate,0.15000000000000002
-2026,E,segment_2,sga,rate,0.15000000000000002
-2027,E,segment_2,sga,rate,0.15000000000000002
-2028,E,segment_2,sga,rate,0.15000000000000002
-2021,A,segment_2,capex,rate,0.054
-2022,A,segment_2,capex,rate,0.054
-2023,A,segment_2,capex,rate,0.054
-2024,A,segment_2,capex,rate,0.054
-2025,A,segment_2,capex,rate,0.054
-2026,E,segment_2,capex,rate,0.054
-2027,E,segment_2,capex,rate,0.054
-2028,E,segment_2,capex,rate,0.054
-2021,A,segment_2,opening_ppe,100m_KRW,210
-2025,A,dcf,rf,rate,0.032
-2025,A,dcf,erp,rate,0.06
-2025,A,dcf,beta,x,1.18
-2025,A,dcf,kd,rate,0.051
-2025,A,dcf,debt_weight,rate,0.25
-2025,A,dcf,growth,rate,0.02
-2025,A,dcf,roic,rate,0.12
-2025,A,dcf,debt,100m_KRW,850
-2025,A,dcf,cash,100m_KRW,340
-2025,A,dcf,minority,100m_KRW,40
-2025,A,dcf,shares,million,52
+year,period,entity,metric,unit,value,source,raw_unit,raw_value,factor,rationale
+2021,A,market,gdp,rate,0.03,SIM/실적/market/2021/gdp,percent,3,0.01,모의 실적 실질GDP성장률
+2022,A,market,gdp,rate,0.02,SIM/실적/market/2022/gdp,percent,2,0.01,모의 실적 실질GDP성장률
+2023,A,market,gdp,rate,0.01,SIM/실적/market/2023/gdp,percent,1,0.01,모의 실적 실질GDP성장률
+2024,A,market,gdp,rate,0.02,SIM/실적/market/2024/gdp,percent,2,0.01,모의 실적 실질GDP성장률
+2025,A,market,gdp,rate,0.023,SIM/실적/market/2025/gdp,percent,2.3,0.01,모의 실적 실질GDP성장률
+2026,E,market,gdp,rate,0.025,SIM/가정/market/2026/gdp,percent,2.5,0.01,모의 가정 실질GDP성장률
+2027,E,market,gdp,rate,0.022000000000000002,SIM/가정/market/2027/gdp,percent,2.2,0.01,모의 가정 실질GDP성장률
+2028,E,market,gdp,rate,0.02,SIM/가정/market/2028/gdp,percent,2,0.01,모의 가정 실질GDP성장률
+2021,A,market,inflation,rate,0.02,SIM/실적/market/2021/inflation,percent,2,0.01,모의 실적 소비자물가상승률
+2022,A,market,inflation,rate,0.04,SIM/실적/market/2022/inflation,percent,4,0.01,모의 실적 소비자물가상승률
+2023,A,market,inflation,rate,0.03,SIM/실적/market/2023/inflation,percent,3,0.01,모의 실적 소비자물가상승률
+2024,A,market,inflation,rate,0.024,SIM/실적/market/2024/inflation,percent,2.4,0.01,모의 실적 소비자물가상승률
+2025,A,market,inflation,rate,0.02,SIM/실적/market/2025/inflation,percent,2,0.01,모의 실적 소비자물가상승률
+2026,E,market,inflation,rate,0.021,SIM/가정/market/2026/inflation,percent,2.1,0.01,모의 가정 소비자물가상승률
+2027,E,market,inflation,rate,0.02,SIM/가정/market/2027/inflation,percent,2,0.01,모의 가정 소비자물가상승률
+2028,E,market,inflation,rate,0.02,SIM/가정/market/2028/inflation,percent,2,0.01,모의 가정 소비자물가상승률
+2021,A,market,customers,rate,0.013999999999999999,SIM/실적/market/2021/customers,percent,1.4,0.01,모의 실적 잠재고객증가율
+2022,A,market,customers,rate,0.013000000000000001,SIM/실적/market/2022/customers,percent,1.3,0.01,모의 실적 잠재고객증가율
+2023,A,market,customers,rate,0.011000000000000001,SIM/실적/market/2023/customers,percent,1.1,0.01,모의 실적 잠재고객증가율
+2024,A,market,customers,rate,0.01,SIM/실적/market/2024/customers,percent,1,0.01,모의 실적 잠재고객증가율
+2025,A,market,customers,rate,0.009000000000000001,SIM/실적/market/2025/customers,percent,0.9,0.01,모의 실적 잠재고객증가율
+2026,E,market,customers,rate,0.008,SIM/가정/market/2026/customers,percent,0.8,0.01,모의 가정 잠재고객증가율
+2027,E,market,customers,rate,0.006999999999999999,SIM/가정/market/2027/customers,percent,0.7,0.01,모의 가정 잠재고객증가율
+2028,E,market,customers,rate,0.006,SIM/가정/market/2028/customers,percent,0.6,0.01,모의 가정 잠재고객증가율
+2021,A,market,industry,rate,0.06,SIM/실적/market/2021/industry,percent,6,0.01,모의 실적 산업판매량증가율
+2022,A,market,industry,rate,0.03,SIM/실적/market/2022/industry,percent,3,0.01,모의 실적 산업판매량증가율
+2023,A,market,industry,rate,-0.02,SIM/실적/market/2023/industry,percent,-2,0.01,모의 실적 산업판매량증가율
+2024,A,market,industry,rate,0.05,SIM/실적/market/2024/industry,percent,5,0.01,모의 실적 산업판매량증가율
+2025,A,market,industry,rate,0.04,SIM/실적/market/2025/industry,percent,4,0.01,모의 실적 산업판매량증가율
+2026,E,market,industry,rate,0.05,SIM/가정/market/2026/industry,percent,5,0.01,모의 가정 산업판매량증가율
+2027,E,market,industry,rate,0.04,SIM/가정/market/2027/industry,percent,4,0.01,모의 가정 산업판매량증가율
+2028,E,market,industry,rate,0.03,SIM/가정/market/2028/industry,percent,3,0.01,모의 가정 산업판매량증가율
+2021,A,market,material,rate,0.04,SIM/실적/market/2021/material,percent,4,0.01,모의 실적 투입가격상승률
+2022,A,market,material,rate,0.09,SIM/실적/market/2022/material,percent,9,0.01,모의 실적 투입가격상승률
+2023,A,market,material,rate,-0.03,SIM/실적/market/2023/material,percent,-3,0.01,모의 실적 투입가격상승률
+2024,A,market,material,rate,0.02,SIM/실적/market/2024/material,percent,2,0.01,모의 실적 투입가격상승률
+2025,A,market,material,rate,0.03,SIM/실적/market/2025/material,percent,3,0.01,모의 실적 투입가격상승률
+2026,E,market,material,rate,0.04,SIM/가정/market/2026/material,percent,4,0.01,모의 가정 투입가격상승률
+2027,E,market,material,rate,0.02,SIM/가정/market/2027/material,percent,2,0.01,모의 가정 투입가격상승률
+2028,E,market,material,rate,0.02,SIM/가정/market/2028/material,percent,2,0.01,모의 가정 투입가격상승률
+2021,A,competitor_1,price_change,rate,0.02,SIM/실적/competitor_1/2021/price_change,percent,2,0.01,모의 실적 경쟁사가격인상률
+2022,A,competitor_1,price_change,rate,0.04,SIM/실적/competitor_1/2022/price_change,percent,4,0.01,모의 실적 경쟁사가격인상률
+2023,A,competitor_1,price_change,rate,0.02,SIM/실적/competitor_1/2023/price_change,percent,2,0.01,모의 실적 경쟁사가격인상률
+2024,A,competitor_1,price_change,rate,0.01,SIM/실적/competitor_1/2024/price_change,percent,1,0.01,모의 실적 경쟁사가격인상률
+2025,A,competitor_1,price_change,rate,0.02,SIM/실적/competitor_1/2025/price_change,percent,2,0.01,모의 실적 경쟁사가격인상률
+2026,E,competitor_1,price_change,rate,0.03,SIM/가정/competitor_1/2026/price_change,percent,3,0.01,모의 가정 경쟁사가격인상률
+2027,E,competitor_1,price_change,rate,0.02,SIM/가정/competitor_1/2027/price_change,percent,2,0.01,모의 가정 경쟁사가격인상률
+2028,E,competitor_1,price_change,rate,0.01,SIM/가정/competitor_1/2028/price_change,percent,1,0.01,모의 가정 경쟁사가격인상률
+2021,A,competitor_2,share,rate,0.23,SIM/실적/competitor_2/2021/share,percent,23,0.01,모의 실적 매출기준점유율
+2022,A,competitor_2,share,rate,0.24,SIM/실적/competitor_2/2022/share,percent,24,0.01,모의 실적 매출기준점유율
+2023,A,competitor_2,share,rate,0.25,SIM/실적/competitor_2/2023/share,percent,25,0.01,모의 실적 매출기준점유율
+2024,A,competitor_2,share,rate,0.24,SIM/실적/competitor_2/2024/share,percent,24,0.01,모의 실적 매출기준점유율
+2025,A,competitor_2,share,rate,0.23,SIM/실적/competitor_2/2025/share,percent,23,0.01,모의 실적 매출기준점유율
+2026,E,competitor_2,share,rate,0.22,SIM/가정/competitor_2/2026/share,percent,22,0.01,모의 가정 매출기준점유율
+2027,E,competitor_2,share,rate,0.225,SIM/가정/competitor_2/2027/share,percent,22.5,0.01,모의 가정 매출기준점유율
+2028,E,competitor_2,share,rate,0.23,SIM/가정/competitor_2/2028/share,percent,23,0.01,모의 가정 매출기준점유율
+2026,E,company,price_weight,rate,0.65,SIM/가정/company/2026/price_weight,percent,65,0.01,모의 가정 ASP물가반영비중
+2027,E,company,price_weight,rate,0.65,SIM/가정/company/2027/price_weight,percent,65,0.01,모의 가정 ASP물가반영비중
+2028,E,company,price_weight,rate,0.65,SIM/가정/company/2028/price_weight,percent,65,0.01,모의 가정 ASP물가반영비중
+2026,E,company,demand_weight,rate,0.7,SIM/가정/company/2026/demand_weight,percent,70,0.01,모의 가정 판매량산업반영비중
+2027,E,company,demand_weight,rate,0.7,SIM/가정/company/2027/demand_weight,percent,70,0.01,모의 가정 판매량산업반영비중
+2028,E,company,demand_weight,rate,0.7,SIM/가정/company/2028/demand_weight,percent,70,0.01,모의 가정 판매량산업반영비중
+2026,E,company,gdp_factor,x,0.6,SIM/가정/company/2026/gdp_factor,x,0.6,1,모의 가정 시장GDP민감도
+2027,E,company,gdp_factor,x,0.6,SIM/가정/company/2027/gdp_factor,x,0.6,1,모의 가정 시장GDP민감도
+2028,E,company,gdp_factor,x,0.6,SIM/가정/company/2028/gdp_factor,x,0.6,1,모의 가정 시장GDP민감도
+2026,E,company,capture,rate,0.15,SIM/가정/company/2026/capture,percent,15,0.01,모의 가정 경쟁사이탈흡수율
+2027,E,company,capture,rate,0.15,SIM/가정/company/2027/capture,percent,15,0.01,모의 가정 경쟁사이탈흡수율
+2028,E,company,capture,rate,0.15,SIM/가정/company/2028/capture,percent,15,0.01,모의 가정 경쟁사이탈흡수율
+2026,E,company,cost_weight,rate,0.55,SIM/가정/company/2026/cost_weight,percent,55,0.01,모의 가정 투입가격반영비중
+2027,E,company,cost_weight,rate,0.55,SIM/가정/company/2027/cost_weight,percent,55,0.01,모의 가정 투입가격반영비중
+2028,E,company,cost_weight,rate,0.55,SIM/가정/company/2028/cost_weight,percent,55,0.01,모의 가정 투입가격반영비중
+2021,A,company,tax,rate,0.24,SIM/실적/company/2021/tax,percent,24,0.01,모의 실적 영업세율
+2022,A,company,tax,rate,0.24,SIM/실적/company/2022/tax,percent,24,0.01,모의 실적 영업세율
+2023,A,company,tax,rate,0.24,SIM/실적/company/2023/tax,percent,24,0.01,모의 실적 영업세율
+2024,A,company,tax,rate,0.24,SIM/실적/company/2024/tax,percent,24,0.01,모의 실적 영업세율
+2025,A,company,tax,rate,0.24,SIM/실적/company/2025/tax,percent,24,0.01,모의 실적 영업세율
+2026,E,company,tax,rate,0.24,SIM/가정/company/2026/tax,percent,24,0.01,모의 가정 영업세율
+2027,E,company,tax,rate,0.24,SIM/가정/company/2027/tax,percent,24,0.01,모의 가정 영업세율
+2028,E,company,tax,rate,0.24,SIM/가정/company/2028/tax,percent,24,0.01,모의 가정 영업세율
+2021,A,company,dso,days,47,SIM/실적/company/2021/dso,days,47,1,모의 실적 채권회수일
+2022,A,company,dso,days,47,SIM/실적/company/2022/dso,days,47,1,모의 실적 채권회수일
+2023,A,company,dso,days,47,SIM/실적/company/2023/dso,days,47,1,모의 실적 채권회수일
+2024,A,company,dso,days,47,SIM/실적/company/2024/dso,days,47,1,모의 실적 채권회수일
+2025,A,company,dso,days,47,SIM/실적/company/2025/dso,days,47,1,모의 실적 채권회수일
+2026,E,company,dso,days,47,SIM/가정/company/2026/dso,days,47,1,모의 가정 채권회수일
+2027,E,company,dso,days,47,SIM/가정/company/2027/dso,days,47,1,모의 가정 채권회수일
+2028,E,company,dso,days,47,SIM/가정/company/2028/dso,days,47,1,모의 가정 채권회수일
+2021,A,company,dio,days,56,SIM/실적/company/2021/dio,days,56,1,모의 실적 재고보유일
+2022,A,company,dio,days,56,SIM/실적/company/2022/dio,days,56,1,모의 실적 재고보유일
+2023,A,company,dio,days,56,SIM/실적/company/2023/dio,days,56,1,모의 실적 재고보유일
+2024,A,company,dio,days,56,SIM/실적/company/2024/dio,days,56,1,모의 실적 재고보유일
+2025,A,company,dio,days,56,SIM/실적/company/2025/dio,days,56,1,모의 실적 재고보유일
+2026,E,company,dio,days,56,SIM/가정/company/2026/dio,days,56,1,모의 가정 재고보유일
+2027,E,company,dio,days,56,SIM/가정/company/2027/dio,days,56,1,모의 가정 재고보유일
+2028,E,company,dio,days,56,SIM/가정/company/2028/dio,days,56,1,모의 가정 재고보유일
+2021,A,company,dpo,days,38,SIM/실적/company/2021/dpo,days,38,1,모의 실적 채무지급일
+2022,A,company,dpo,days,38,SIM/실적/company/2022/dpo,days,38,1,모의 실적 채무지급일
+2023,A,company,dpo,days,38,SIM/실적/company/2023/dpo,days,38,1,모의 실적 채무지급일
+2024,A,company,dpo,days,38,SIM/실적/company/2024/dpo,days,38,1,모의 실적 채무지급일
+2025,A,company,dpo,days,38,SIM/실적/company/2025/dpo,days,38,1,모의 실적 채무지급일
+2026,E,company,dpo,days,38,SIM/가정/company/2026/dpo,days,38,1,모의 가정 채무지급일
+2027,E,company,dpo,days,38,SIM/가정/company/2027/dpo,days,38,1,모의 가정 채무지급일
+2028,E,company,dpo,days,38,SIM/가정/company/2028/dpo,days,38,1,모의 가정 채무지급일
+2021,A,company,overhead,rate,0.026,SIM/실적/company/2021/overhead,percent,2.6,0.01,모의 실적 본사비율
+2022,A,company,overhead,rate,0.026,SIM/실적/company/2022/overhead,percent,2.6,0.01,모의 실적 본사비율
+2023,A,company,overhead,rate,0.026,SIM/실적/company/2023/overhead,percent,2.6,0.01,모의 실적 본사비율
+2024,A,company,overhead,rate,0.026,SIM/실적/company/2024/overhead,percent,2.6,0.01,모의 실적 본사비율
+2025,A,company,overhead,rate,0.026,SIM/실적/company/2025/overhead,percent,2.6,0.01,모의 실적 본사비율
+2026,E,company,overhead,rate,0.026,SIM/가정/company/2026/overhead,percent,2.6,0.01,모의 가정 본사비율
+2027,E,company,overhead,rate,0.026,SIM/가정/company/2027/overhead,percent,2.6,0.01,모의 가정 본사비율
+2028,E,company,overhead,rate,0.026,SIM/가정/company/2028/overhead,percent,2.6,0.01,모의 가정 본사비율
+2021,A,company,days,days,365,SIM/실적/company/2021/days,days,365,1,모의 실적 연간일수
+2022,A,company,days,days,365,SIM/실적/company/2022/days,days,365,1,모의 실적 연간일수
+2023,A,company,days,days,365,SIM/실적/company/2023/days,days,365,1,모의 실적 연간일수
+2024,A,company,days,days,366,SIM/실적/company/2024/days,days,366,1,모의 실적 연간일수
+2025,A,company,days,days,365,SIM/실적/company/2025/days,days,365,1,모의 실적 연간일수
+2026,E,company,days,days,365,SIM/가정/company/2026/days,days,365,1,모의 가정 연간일수
+2027,E,company,days,days,365,SIM/가정/company/2027/days,days,365,1,모의 가정 연간일수
+2028,E,company,days,days,366,SIM/가정/company/2028/days,days,366,1,모의 가정 연간일수
+2021,A,company,opening_nwc,100m_KRW,205,SIM/실적/company/2021/opening_nwc,100m_KRW,205,1,모의 실적 기초순운전자본
+2021,A,company,depreciation,rate,0.18,SIM/가정/company/2021/depreciation,percent,18,0.01,모의 가정 공통정률상각률
+2021,A,product_1,asp,10k_KRW,45,SIM/실적/product_1/2021/asp,10k_KRW,45,1,모의 실적 평균판매가
+2022,A,product_1,asp,10k_KRW,45.99,SIM/실적/product_1/2022/asp,10k_KRW,45.99,1,모의 실적 평균판매가
+2023,A,product_1,asp,10k_KRW,46.980000000000004,SIM/실적/product_1/2023/asp,10k_KRW,46.98,1,모의 실적 평균판매가
+2024,A,product_1,asp,10k_KRW,47.970000000000006,SIM/실적/product_1/2024/asp,10k_KRW,47.97,1,모의 실적 평균판매가
+2025,A,product_1,asp,10k_KRW,48.96,SIM/실적/product_1/2025/asp,10k_KRW,48.96,1,모의 실적 평균판매가
+2021,A,product_1,asu,10k_units,25,SIM/실적/product_1/2021/asu,10k_units,25,1,모의 실적 판매량
+2022,A,product_1,asu,10k_units,26,SIM/실적/product_1/2022/asu,10k_units,26,1,모의 실적 판매량
+2023,A,product_1,asu,10k_units,27,SIM/실적/product_1/2023/asu,10k_units,27,1,모의 실적 판매량
+2024,A,product_1,asu,10k_units,28.000000000000004,SIM/실적/product_1/2024/asu,10k_units,28,1,모의 실적 판매량
+2025,A,product_1,asu,10k_units,28.999999999999996,SIM/실적/product_1/2025/asu,10k_units,29,1,모의 실적 판매량
+2026,E,product_1,extra,rate,0,SIM/가정/product_1/2026/extra,percent,0,0.01,모의 가정 추가판매량성장률
+2027,E,product_1,extra,rate,0,SIM/가정/product_1/2027/extra,percent,0,0.01,모의 가정 추가판매량성장률
+2028,E,product_1,extra,rate,0,SIM/가정/product_1/2028/extra,percent,0,0.01,모의 가정 추가판매량성장률
+2021,A,product_1,market_size,100m_KRW,6750,SIM/실적/product_1/2021/market_size,100m_KRW,6750,1,모의 실적 시장규모
+2022,A,product_1,market_size,100m_KRW,7215.75,SIM/실적/product_1/2022/market_size,100m_KRW,7215.75,1,모의 실적 시장규모
+2023,A,product_1,market_size,100m_KRW,7681.499999999999,SIM/실적/product_1/2023/market_size,100m_KRW,7681.5,1,모의 실적 시장규모
+2024,A,product_1,market_size,100m_KRW,8147.250000000001,SIM/실적/product_1/2024/market_size,100m_KRW,8147.25,1,모의 실적 시장규모
+2025,A,product_1,market_size,100m_KRW,8613,SIM/실적/product_1/2025/market_size,100m_KRW,8613,1,모의 실적 시장규모
+2021,A,product_1,share,rate,0.16666666666666666,SIM/실적/product_1/2021/share,percent,16.6666666666667,0.01,모의 실적 매출기준점유율
+2022,A,product_1,share,rate,0.16766666666666666,SIM/실적/product_1/2022/share,percent,16.7666666666667,0.01,모의 실적 매출기준점유율
+2023,A,product_1,share,rate,0.16866666666666666,SIM/실적/product_1/2023/share,percent,16.8666666666667,0.01,모의 실적 매출기준점유율
+2024,A,product_1,share,rate,0.16966666666666666,SIM/실적/product_1/2024/share,percent,16.9666666666667,0.01,모의 실적 매출기준점유율
+2025,A,product_1,share,rate,0.17066666666666666,SIM/실적/product_1/2025/share,percent,17.0666666666667,0.01,모의 실적 매출기준점유율
+2026,E,product_1,delta,rate,-0.001,SIM/가정/product_1/2026/delta,percent,-0.1,0.01,모의 가정 점유율가산폭
+2027,E,product_1,delta,rate,-0.001,SIM/가정/product_1/2027/delta,percent,-0.1,0.01,모의 가정 점유율가산폭
+2028,E,product_1,delta,rate,-0.001,SIM/가정/product_1/2028/delta,percent,-0.1,0.01,모의 가정 점유율가산폭
+2021,A,product_1,weight,rate,1,SIM/실적/product_1/2021/weight,percent,100,0.01,모의 실적 판매가방식비중
+2022,A,product_1,weight,rate,1,SIM/실적/product_1/2022/weight,percent,100,0.01,모의 실적 판매가방식비중
+2023,A,product_1,weight,rate,1,SIM/실적/product_1/2023/weight,percent,100,0.01,모의 실적 판매가방식비중
+2024,A,product_1,weight,rate,1,SIM/실적/product_1/2024/weight,percent,100,0.01,모의 실적 판매가방식비중
+2025,A,product_1,weight,rate,1,SIM/실적/product_1/2025/weight,percent,100,0.01,모의 실적 판매가방식비중
+2026,E,product_1,weight,rate,1,SIM/가정/product_1/2026/weight,percent,100,0.01,모의 가정 판매가방식비중
+2027,E,product_1,weight,rate,1,SIM/가정/product_1/2027/weight,percent,100,0.01,모의 가정 판매가방식비중
+2028,E,product_1,weight,rate,1,SIM/가정/product_1/2028/weight,percent,100,0.01,모의 가정 판매가방식비중
+2021,A,product_1,unit_cost,10k_KRW,24.750000000000004,SIM/실적/product_1/2021/unit_cost,10k_KRW,24.75,1,모의 실적 판매단위원가
+2022,A,product_1,unit_cost,10k_KRW,25.195500000000003,SIM/실적/product_1/2022/unit_cost,10k_KRW,25.1955,1,모의 실적 판매단위원가
+2023,A,product_1,unit_cost,10k_KRW,25.641000000000005,SIM/실적/product_1/2023/unit_cost,10k_KRW,25.641,1,모의 실적 판매단위원가
+2024,A,product_1,unit_cost,10k_KRW,26.086500000000004,SIM/실적/product_1/2024/unit_cost,10k_KRW,26.0865,1,모의 실적 판매단위원가
+2025,A,product_1,unit_cost,10k_KRW,26.532000000000007,SIM/실적/product_1/2025/unit_cost,10k_KRW,26.532,1,모의 실적 판매단위원가
+2021,A,segment_1,sga,rate,0.14,SIM/실적/segment_1/2021/sga,percent,14,0.01,모의 실적 매출대비판관비
+2022,A,segment_1,sga,rate,0.14,SIM/실적/segment_1/2022/sga,percent,14,0.01,모의 실적 매출대비판관비
+2023,A,segment_1,sga,rate,0.14,SIM/실적/segment_1/2023/sga,percent,14,0.01,모의 실적 매출대비판관비
+2024,A,segment_1,sga,rate,0.14,SIM/실적/segment_1/2024/sga,percent,14,0.01,모의 실적 매출대비판관비
+2025,A,segment_1,sga,rate,0.14,SIM/실적/segment_1/2025/sga,percent,14,0.01,모의 실적 매출대비판관비
+2026,E,segment_1,sga,rate,0.14,SIM/가정/segment_1/2026/sga,percent,14,0.01,모의 가정 매출대비판관비
+2027,E,segment_1,sga,rate,0.14,SIM/가정/segment_1/2027/sga,percent,14,0.01,모의 가정 매출대비판관비
+2028,E,segment_1,sga,rate,0.14,SIM/가정/segment_1/2028/sga,percent,14,0.01,모의 가정 매출대비판관비
+2021,A,segment_1,capex,rate,0.046,SIM/실적/segment_1/2021/capex,percent,4.6,0.01,모의 실적 매출대비설비투자
+2022,A,segment_1,capex,rate,0.046,SIM/실적/segment_1/2022/capex,percent,4.6,0.01,모의 실적 매출대비설비투자
+2023,A,segment_1,capex,rate,0.046,SIM/실적/segment_1/2023/capex,percent,4.6,0.01,모의 실적 매출대비설비투자
+2024,A,segment_1,capex,rate,0.046,SIM/실적/segment_1/2024/capex,percent,4.6,0.01,모의 실적 매출대비설비투자
+2025,A,segment_1,capex,rate,0.046,SIM/실적/segment_1/2025/capex,percent,4.6,0.01,모의 실적 매출대비설비투자
+2026,E,segment_1,capex,rate,0.046,SIM/가정/segment_1/2026/capex,percent,4.6,0.01,모의 가정 매출대비설비투자
+2027,E,segment_1,capex,rate,0.046,SIM/가정/segment_1/2027/capex,percent,4.6,0.01,모의 가정 매출대비설비투자
+2028,E,segment_1,capex,rate,0.046,SIM/가정/segment_1/2028/capex,percent,4.6,0.01,모의 가정 매출대비설비투자
+2021,A,segment_1,opening_ppe,100m_KRW,390,SIM/실적/segment_1/2021/opening_ppe,100m_KRW,390,1,모의 실적 기초순유형자산
+2021,A,product_2,asp,10k_KRW,15,SIM/실적/product_2/2021/asp,10k_KRW,15,1,모의 실적 평균판매가
+2022,A,product_2,asp,10k_KRW,15.33,SIM/실적/product_2/2022/asp,10k_KRW,15.33,1,모의 실적 평균판매가
+2023,A,product_2,asp,10k_KRW,15.66,SIM/실적/product_2/2023/asp,10k_KRW,15.66,1,모의 실적 평균판매가
+2024,A,product_2,asp,10k_KRW,15.99,SIM/실적/product_2/2024/asp,10k_KRW,15.99,1,모의 실적 평균판매가
+2025,A,product_2,asp,10k_KRW,16.32,SIM/실적/product_2/2025/asp,10k_KRW,16.32,1,모의 실적 평균판매가
+2021,A,product_2,asu,10k_units,42,SIM/실적/product_2/2021/asu,10k_units,42,1,모의 실적 판매량
+2022,A,product_2,asu,10k_units,43.932,SIM/실적/product_2/2022/asu,10k_units,43.932,1,모의 실적 판매량
+2023,A,product_2,asu,10k_units,45.864000000000004,SIM/실적/product_2/2023/asu,10k_units,45.864,1,모의 실적 판매량
+2024,A,product_2,asu,10k_units,47.79599999999999,SIM/실적/product_2/2024/asu,10k_units,47.796,1,모의 실적 판매량
+2025,A,product_2,asu,10k_units,49.727999999999994,SIM/실적/product_2/2025/asu,10k_units,49.728,1,모의 실적 판매량
+2026,E,product_2,extra,rate,0.005,SIM/가정/product_2/2026/extra,percent,0.5,0.01,모의 가정 추가판매량성장률
+2027,E,product_2,extra,rate,0.005,SIM/가정/product_2/2027/extra,percent,0.5,0.01,모의 가정 추가판매량성장률
+2028,E,product_2,extra,rate,0.005,SIM/가정/product_2/2028/extra,percent,0.5,0.01,모의 가정 추가판매량성장률
+2021,A,product_2,market_size,100m_KRW,4410,SIM/실적/product_2/2021/market_size,100m_KRW,4410,1,모의 실적 시장규모
+2022,A,product_2,market_size,100m_KRW,4714.29,SIM/실적/product_2/2022/market_size,100m_KRW,4714.29,1,모의 실적 시장규모
+2023,A,product_2,market_size,100m_KRW,5018.58,SIM/실적/product_2/2023/market_size,100m_KRW,5018.58,1,모의 실적 시장규모
+2024,A,product_2,market_size,100m_KRW,5322.87,SIM/실적/product_2/2024/market_size,100m_KRW,5322.87,1,모의 실적 시장규모
+2025,A,product_2,market_size,100m_KRW,5627.16,SIM/실적/product_2/2025/market_size,100m_KRW,5627.16,1,모의 실적 시장규모
+2021,A,product_2,share,rate,0.14285714285714285,SIM/실적/product_2/2021/share,percent,14.2857142857143,0.01,모의 실적 매출기준점유율
+2022,A,product_2,share,rate,0.14385714285714285,SIM/실적/product_2/2022/share,percent,14.3857142857143,0.01,모의 실적 매출기준점유율
+2023,A,product_2,share,rate,0.14485714285714285,SIM/실적/product_2/2023/share,percent,14.4857142857143,0.01,모의 실적 매출기준점유율
+2024,A,product_2,share,rate,0.14585714285714285,SIM/실적/product_2/2024/share,percent,14.5857142857143,0.01,모의 실적 매출기준점유율
+2025,A,product_2,share,rate,0.14685714285714285,SIM/실적/product_2/2025/share,percent,14.6857142857143,0.01,모의 실적 매출기준점유율
+2026,E,product_2,delta,rate,-0.0005,SIM/가정/product_2/2026/delta,percent,-0.05,0.01,모의 가정 점유율가산폭
+2027,E,product_2,delta,rate,-0.0005,SIM/가정/product_2/2027/delta,percent,-0.05,0.01,모의 가정 점유율가산폭
+2028,E,product_2,delta,rate,-0.0005,SIM/가정/product_2/2028/delta,percent,-0.05,0.01,모의 가정 점유율가산폭
+2021,A,product_2,weight,rate,1,SIM/실적/product_2/2021/weight,percent,100,0.01,모의 실적 판매가방식비중
+2022,A,product_2,weight,rate,1,SIM/실적/product_2/2022/weight,percent,100,0.01,모의 실적 판매가방식비중
+2023,A,product_2,weight,rate,1,SIM/실적/product_2/2023/weight,percent,100,0.01,모의 실적 판매가방식비중
+2024,A,product_2,weight,rate,1,SIM/실적/product_2/2024/weight,percent,100,0.01,모의 실적 판매가방식비중
+2025,A,product_2,weight,rate,1,SIM/실적/product_2/2025/weight,percent,100,0.01,모의 실적 판매가방식비중
+2026,E,product_2,weight,rate,0,SIM/가정/product_2/2026/weight,percent,0,0.01,모의 가정 판매가방식비중
+2027,E,product_2,weight,rate,0,SIM/가정/product_2/2027/weight,percent,0,0.01,모의 가정 판매가방식비중
+2028,E,product_2,weight,rate,0,SIM/가정/product_2/2028/weight,percent,0,0.01,모의 가정 판매가방식비중
+2021,A,product_2,unit_cost,10k_KRW,8.580000000000002,SIM/실적/product_2/2021/unit_cost,10k_KRW,8.58,1,모의 실적 판매단위원가
+2022,A,product_2,unit_cost,10k_KRW,8.734440000000003,SIM/실적/product_2/2022/unit_cost,10k_KRW,8.73444,1,모의 실적 판매단위원가
+2023,A,product_2,unit_cost,10k_KRW,8.888880000000002,SIM/실적/product_2/2023/unit_cost,10k_KRW,8.88888,1,모의 실적 판매단위원가
+2024,A,product_2,unit_cost,10k_KRW,9.043320000000003,SIM/실적/product_2/2024/unit_cost,10k_KRW,9.04332,1,모의 실적 판매단위원가
+2025,A,product_2,unit_cost,10k_KRW,9.197760000000002,SIM/실적/product_2/2025/unit_cost,10k_KRW,9.19776,1,모의 실적 판매단위원가
+2021,A,segment_2,sga,rate,0.15000000000000002,SIM/실적/segment_2/2021/sga,percent,15,0.01,모의 실적 매출대비판관비
+2022,A,segment_2,sga,rate,0.15000000000000002,SIM/실적/segment_2/2022/sga,percent,15,0.01,모의 실적 매출대비판관비
+2023,A,segment_2,sga,rate,0.15000000000000002,SIM/실적/segment_2/2023/sga,percent,15,0.01,모의 실적 매출대비판관비
+2024,A,segment_2,sga,rate,0.15000000000000002,SIM/실적/segment_2/2024/sga,percent,15,0.01,모의 실적 매출대비판관비
+2025,A,segment_2,sga,rate,0.15000000000000002,SIM/실적/segment_2/2025/sga,percent,15,0.01,모의 실적 매출대비판관비
+2026,E,segment_2,sga,rate,0.15000000000000002,SIM/가정/segment_2/2026/sga,percent,15,0.01,모의 가정 매출대비판관비
+2027,E,segment_2,sga,rate,0.15000000000000002,SIM/가정/segment_2/2027/sga,percent,15,0.01,모의 가정 매출대비판관비
+2028,E,segment_2,sga,rate,0.15000000000000002,SIM/가정/segment_2/2028/sga,percent,15,0.01,모의 가정 매출대비판관비
+2021,A,segment_2,capex,rate,0.054,SIM/실적/segment_2/2021/capex,percent,5.4,0.01,모의 실적 매출대비설비투자
+2022,A,segment_2,capex,rate,0.054,SIM/실적/segment_2/2022/capex,percent,5.4,0.01,모의 실적 매출대비설비투자
+2023,A,segment_2,capex,rate,0.054,SIM/실적/segment_2/2023/capex,percent,5.4,0.01,모의 실적 매출대비설비투자
+2024,A,segment_2,capex,rate,0.054,SIM/실적/segment_2/2024/capex,percent,5.4,0.01,모의 실적 매출대비설비투자
+2025,A,segment_2,capex,rate,0.054,SIM/실적/segment_2/2025/capex,percent,5.4,0.01,모의 실적 매출대비설비투자
+2026,E,segment_2,capex,rate,0.054,SIM/가정/segment_2/2026/capex,percent,5.4,0.01,모의 가정 매출대비설비투자
+2027,E,segment_2,capex,rate,0.054,SIM/가정/segment_2/2027/capex,percent,5.4,0.01,모의 가정 매출대비설비투자
+2028,E,segment_2,capex,rate,0.054,SIM/가정/segment_2/2028/capex,percent,5.4,0.01,모의 가정 매출대비설비투자
+2021,A,segment_2,opening_ppe,100m_KRW,210,SIM/실적/segment_2/2021/opening_ppe,100m_KRW,210,1,모의 실적 기초순유형자산
+2025,A,dcf,rf,rate,0.032,SIM/가정/dcf/2025/rf,percent,3.2,0.01,모의 가정 무위험금리
+2025,A,dcf,erp,rate,0.06,SIM/가정/dcf/2025/erp,percent,6,0.01,모의 가정 주식위험프리미엄
+2025,A,dcf,beta,x,1.18,SIM/가정/dcf/2025/beta,x,1.18,1,모의 가정 레버리지베타
+2025,A,dcf,kd,rate,0.051,SIM/가정/dcf/2025/kd,percent,5.1,0.01,모의 가정 세전차입비용
+2025,A,dcf,debt_weight,rate,0.25,SIM/가정/dcf/2025/debt_weight,percent,25,0.01,모의 가정 부채비중
+2025,A,dcf,growth,rate,0.02,SIM/가정/dcf/2025/growth,percent,2,0.01,장기 명목 성장 이내의 성숙기
+2025,A,dcf,roic,rate,0.12,SIM/가정/dcf/2025/roic,percent,12,0.01,경쟁 진입으로 추가 투자 수익률 하락
+2025,A,dcf,debt,100m_KRW,850,SIM/실적/dcf/2025/debt,100m_KRW,850,1,모의 실적 차입금
+2025,A,dcf,cash,100m_KRW,340,SIM/실적/dcf/2025/cash,100m_KRW,340,1,모의 실적 현금
+2025,A,dcf,minority,100m_KRW,40,SIM/실적/dcf/2025/minority,100m_KRW,40,1,모의 실적 비지배지분
+2025,A,dcf,shares,million,52,SIM/실적/dcf/2025/shares,million,52,1,모의 실적 희석주식수
+2021,A,company,maintenance,rate,0.61,SIM/실적/company/2021/maintenance,percent,61,0.01,기존 생산능력 유지분 추정
+2021,A,company,base_wc,100m_KRW,3.0,SIM/실적/company/2021/base_wc,100m_KRW,3,1,모의 실적 유지운전자본증가
+2021,A,company,net_income,100m_KRW,241,SIM/실적/company/2021/net_income,100m_KRW,241,1,모의 실적 지배순이익
+2021,A,company,peer,rate,0.26,SIM/실적/company/2021/peer,percent,26,0.01,모의 실적 동종업계상단영업이익률
+2022,A,company,maintenance,rate,0.61,SIM/실적/company/2022/maintenance,percent,61,0.01,기존 생산능력 유지분 추정
+2022,A,company,base_wc,100m_KRW,3.4,SIM/실적/company/2022/base_wc,100m_KRW,3.4,1,모의 실적 유지운전자본증가
+2022,A,company,net_income,100m_KRW,263,SIM/실적/company/2022/net_income,100m_KRW,263,1,모의 실적 지배순이익
+2022,A,company,peer,rate,0.26,SIM/실적/company/2022/peer,percent,26,0.01,모의 실적 동종업계상단영업이익률
+2023,A,company,maintenance,rate,0.61,SIM/실적/company/2023/maintenance,percent,61,0.01,기존 생산능력 유지분 추정
+2023,A,company,base_wc,100m_KRW,3.8,SIM/실적/company/2023/base_wc,100m_KRW,3.8,1,모의 실적 유지운전자본증가
+2023,A,company,net_income,100m_KRW,288,SIM/실적/company/2023/net_income,100m_KRW,288,1,모의 실적 지배순이익
+2023,A,company,peer,rate,0.26,SIM/실적/company/2023/peer,percent,26,0.01,모의 실적 동종업계상단영업이익률
+2024,A,company,maintenance,rate,0.61,SIM/실적/company/2024/maintenance,percent,61,0.01,기존 생산능력 유지분 추정
+2024,A,company,base_wc,100m_KRW,4.2,SIM/실적/company/2024/base_wc,100m_KRW,4.2,1,모의 실적 유지운전자본증가
+2024,A,company,net_income,100m_KRW,312,SIM/실적/company/2024/net_income,100m_KRW,312,1,모의 실적 지배순이익
+2024,A,company,peer,rate,0.26,SIM/실적/company/2024/peer,percent,26,0.01,모의 실적 동종업계상단영업이익률
+2025,A,company,maintenance,rate,0.61,SIM/실적/company/2025/maintenance,percent,61,0.01,기존 생산능력 유지분 추정
+2025,A,company,base_wc,100m_KRW,4.6,SIM/실적/company/2025/base_wc,100m_KRW,4.6,1,모의 실적 유지운전자본증가
+2025,A,company,net_income,100m_KRW,337,SIM/실적/company/2025/net_income,100m_KRW,337,1,모의 실적 지배순이익
+2025,A,company,peer,rate,0.26,SIM/실적/company/2025/peer,percent,26,0.01,모의 실적 동종업계상단영업이익률
+2026,E,company,maintenance,rate,0.61,SIM/가정/company/2026/maintenance,percent,61,0.01,기존 생산능력 유지분 추정
+2026,E,company,base_wc,100m_KRW,5.0,SIM/가정/company/2026/base_wc,100m_KRW,5,1,모의 가정 유지운전자본증가
+2026,E,company,net_income,100m_KRW,361,SIM/가정/company/2026/net_income,100m_KRW,361,1,모의 가정 지배순이익
+2026,E,company,peer,rate,0.26,SIM/가정/company/2026/peer,percent,26,0.01,모의 가정 동종업계상단영업이익률
+2027,E,company,maintenance,rate,0.61,SIM/가정/company/2027/maintenance,percent,61,0.01,기존 생산능력 유지분 추정
+2027,E,company,base_wc,100m_KRW,5.4,SIM/가정/company/2027/base_wc,100m_KRW,5.4,1,모의 가정 유지운전자본증가
+2027,E,company,net_income,100m_KRW,389,SIM/가정/company/2027/net_income,100m_KRW,389,1,모의 가정 지배순이익
+2027,E,company,peer,rate,0.26,SIM/가정/company/2027/peer,percent,26,0.01,모의 가정 동종업계상단영업이익률
+2028,E,company,maintenance,rate,0.61,SIM/가정/company/2028/maintenance,percent,61,0.01,기존 생산능력 유지분 추정
+2028,E,company,base_wc,100m_KRW,5.800000000000001,SIM/가정/company/2028/base_wc,100m_KRW,5.8,1,모의 가정 유지운전자본증가
+2028,E,company,net_income,100m_KRW,404,SIM/가정/company/2028/net_income,100m_KRW,404,1,모의 가정 지배순이익
+2028,E,company,peer,rate,0.26,SIM/가정/company/2028/peer,percent,26,0.01,모의 가정 동종업계상단영업이익률
+2025,A,dcf,quote,KRW,7800,SIM/실적/dcf/2025/quote,KRW,7800,1,모의 실적 기준주가
+2025,A,dcf,macro,rate,0.035,SIM/가정/dcf/2025/macro,percent,3.5,0.01,모의 가정 장기명목성장률
+2025,A,dcf,fade,years,4,SIM/가정/dcf/2025/fade,years,4,1,경쟁 우위가 4년에 걸쳐 약화되는 기준안
+2025,A,dcf,margin,rate,0.18,SIM/가정/dcf/2025/margin,percent,18,0.01,경쟁 심화로 정상 마진 하락
+2025,A,dcf,incremental,rate,0.2,SIM/가정/dcf/2025/incremental,percent,20,0.01,모의 가정 전환기초증분ROIC
+2025,A,dcf,hurdle,rate,0.25,SIM/가정/dcf/2025/hurdle,percent,25,0.01,모의 가정 요구안전마진
+2025,A,dcf,shock,rate,0.035,SIM/가정/dcf/2025/shock,percent,3.5,0.01,모의 가정 산업성장률충격폭
+2025,A,dcf,spread,rate,0.01,SIM/가정/dcf/2025/spread,percent,1,0.01,모의 가정 자본비용충격폭
+2025,A,dcf,understood,flag,1,SIM/가정/dcf/2025/understood,flag,1,1,두 사업부의 수익 구조 확인 가정
+2025,A,dcf,governance,flag,1,SIM/가정/dcf/2025/governance,flag,1,1,모의 투자 심의 통과 가정
+2025,A,dcf,moat,flag,1,SIM/가정/dcf/2025/moat,flag,1,1,모의 고객 유지와 가격 전가 가정

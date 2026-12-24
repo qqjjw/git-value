@@ -1,0 +1,697 @@
+{
+  "market.gdp": {
+    "label": "실질GDP성장률",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "market.inflation": {
+    "label": "소비자물가상승률",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "market.customers": {
+    "label": "잠재고객증가율",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "market.industry": {
+    "label": "산업판매량증가율",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "market.material": {
+    "label": "투입가격상승률",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "competitor_1.price_change": {
+    "label": "경쟁사가격인상률",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "competitor_2.share": {
+    "label": "매출기준점유율",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.price_weight": {
+    "label": "ASP물가반영비중",
+    "unit": "rate",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.demand_weight": {
+    "label": "판매량산업반영비중",
+    "unit": "rate",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.gdp_factor": {
+    "label": "시장GDP민감도",
+    "unit": "x",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.capture": {
+    "label": "경쟁사이탈흡수율",
+    "unit": "rate",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.cost_weight": {
+    "label": "투입가격반영비중",
+    "unit": "rate",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.tax": {
+    "label": "영업세율",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.dso": {
+    "label": "채권회수일",
+    "unit": "days",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.dio": {
+    "label": "재고보유일",
+    "unit": "days",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.dpo": {
+    "label": "채무지급일",
+    "unit": "days",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.overhead": {
+    "label": "본사비율",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.days": {
+    "label": "연간일수",
+    "unit": "days",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.opening_nwc": {
+    "label": "기초순운전자본",
+    "unit": "100m_KRW",
+    "years": [
+      2021
+    ]
+  },
+  "company.depreciation": {
+    "label": "공통정률상각률",
+    "unit": "rate",
+    "years": [
+      2021
+    ]
+  },
+  "product_1.asp": {
+    "label": "평균판매가",
+    "unit": "10k_KRW",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "product_1.asu": {
+    "label": "판매량",
+    "unit": "10k_units",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "product_1.extra": {
+    "label": "추가판매량성장률",
+    "unit": "rate",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "product_1.market_size": {
+    "label": "시장규모",
+    "unit": "100m_KRW",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "product_1.share": {
+    "label": "매출기준점유율",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "product_1.delta": {
+    "label": "점유율가산폭",
+    "unit": "rate",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "product_1.weight": {
+    "label": "판매가방식비중",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "product_1.unit_cost": {
+    "label": "판매단위원가",
+    "unit": "10k_KRW",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "segment_1.sga": {
+    "label": "매출대비판관비",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "segment_1.capex": {
+    "label": "매출대비설비투자",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "segment_1.opening_ppe": {
+    "label": "기초순유형자산",
+    "unit": "100m_KRW",
+    "years": [
+      2021
+    ]
+  },
+  "product_2.asp": {
+    "label": "평균판매가",
+    "unit": "10k_KRW",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "product_2.asu": {
+    "label": "판매량",
+    "unit": "10k_units",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "product_2.extra": {
+    "label": "추가판매량성장률",
+    "unit": "rate",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "product_2.market_size": {
+    "label": "시장규모",
+    "unit": "100m_KRW",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "product_2.share": {
+    "label": "매출기준점유율",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "product_2.delta": {
+    "label": "점유율가산폭",
+    "unit": "rate",
+    "years": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "product_2.weight": {
+    "label": "판매가방식비중",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "product_2.unit_cost": {
+    "label": "판매단위원가",
+    "unit": "10k_KRW",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "segment_2.sga": {
+    "label": "매출대비판관비",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "segment_2.capex": {
+    "label": "매출대비설비투자",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "segment_2.opening_ppe": {
+    "label": "기초순유형자산",
+    "unit": "100m_KRW",
+    "years": [
+      2021
+    ]
+  },
+  "dcf.rf": {
+    "label": "무위험금리",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.erp": {
+    "label": "주식위험프리미엄",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.beta": {
+    "label": "레버리지베타",
+    "unit": "x",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.kd": {
+    "label": "세전차입비용",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.debt_weight": {
+    "label": "부채비중",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.growth": {
+    "label": "영구성장률",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.roic": {
+    "label": "안정기증분ROIC",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.debt": {
+    "label": "차입금",
+    "unit": "100m_KRW",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.cash": {
+    "label": "현금",
+    "unit": "100m_KRW",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.minority": {
+    "label": "비지배지분",
+    "unit": "100m_KRW",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.shares": {
+    "label": "희석주식수",
+    "unit": "million",
+    "years": [
+      2025
+    ]
+  },
+  "company.maintenance": {
+    "label": "총투자중유지비중",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.base_wc": {
+    "label": "유지운전자본증가",
+    "unit": "100m_KRW",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.net_income": {
+    "label": "지배순이익",
+    "unit": "100m_KRW",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "company.peer": {
+    "label": "동종업계상단영업이익률",
+    "unit": "rate",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "dcf.quote": {
+    "label": "기준주가",
+    "unit": "KRW",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.macro": {
+    "label": "장기명목성장률",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.fade": {
+    "label": "경쟁우위전환기간",
+    "unit": "years",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.margin": {
+    "label": "안정기영업이익률",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.incremental": {
+    "label": "전환기초증분ROIC",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.hurdle": {
+    "label": "요구안전마진",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.shock": {
+    "label": "산업성장률충격폭",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.spread": {
+    "label": "자본비용충격폭",
+    "unit": "rate",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.understood": {
+    "label": "사업이해확인",
+    "unit": "flag",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.governance": {
+    "label": "자본배분검토확인",
+    "unit": "flag",
+    "years": [
+      2025
+    ]
+  },
+  "dcf.moat": {
+    "label": "경쟁우위근거확인",
+    "unit": "flag",
+    "years": [
+      2025
+    ]
+  }
+}
