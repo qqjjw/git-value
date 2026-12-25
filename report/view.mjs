@@ -1,117 +1,139 @@
 const $=id=>document.getElementById(id)
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const num=v=>v==null?'—':v!==0&&Math.abs(v)<.0001?String(v):v.toLocaleString('ko-KR',{maximumFractionDigits:4})
-const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
-function download(name,obj){
+const num=(v,n=2)=>v==null?'—':v!==0&&Math.abs(v)<10**-n?String(+v.toPrecision(4)):v.toLocaleString('ko-KR',{maximumFractionDigits:n})
+const icon=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>'
+const table=(head,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+head.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const option=(v,text,on=false)=>'<option value="'+esc(v)+'"'+(on?' selected':'')+'>'+esc(text)+'</option>'
+const badge=(s,kind='')=>'<span class="badge '+kind+'">'+esc(s)+'</span>'
+const nextIcon=icon('next')
+const freshPage='<!doctype html>\n'+document.documentElement.outerHTML
+const dlg=$('drawer')
+let input,config,model,groups=[],historyList=[],dirty=false
+const status=r=>r.reason?'excluded':r.issues.length?'issue':'ok'
+const labelFor=k=>definitions.find(d=>d[0]===k)?.[1]??config.metrics?.[k]?.name??k
+const samePosition=r=>r.scope+'|'+r.locator+'|'+r.label
+const allChecks=()=>model.sections.flatMap((s,i)=>s.checks.map(c=>({...c,scope:s.scope,i})))
+function error(message){
+ const el=dlg.open?$('warning'):$('error')
+ el.textContent=message;el.hidden=!message
+}
+function modal(title,content,foot=''){
+ $('dlgtitle').textContent=title
+ $('body').innerHTML=content
+ $('foot').innerHTML=foot
+ $('warning').hidden=true
+ $('body').scrollTop=0
+ if(!dlg.open)dlg.showModal()
+}
+$('close').onclick=()=>dlg.close()
+dlg.onclose=()=>{if(!dlg.open)$('body').replaceChildren()}
+function download(name,content,mime='application/json'){
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}))
- a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.href=URL.createObjectURL(new Blob([typeof content==='string'?content:JSON.stringify(content,null,2)],{type:mime}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-let input,config,model
-$('intent').textContent=intent
-$('code').textContent=transformText
-$('print').onclick=()=>window.print()
-$('sample').innerHTML=bundles.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('')
-function open(data){
- input=data
- $('config').value=JSON.stringify(input.config??{},null,2)
- render()
+function renderData(next,settings,remember=true,message=''){
+ const result=transform(next.data,settings)
+ if(remember){
+  historyList.push({name:input.name,config})
+  if(historyList.length>25)historyList.shift()
+ }else historyList=[]
+ input=next;config=settings;model=result;dirty=remember
+ if(dlg.open)dlg.close()
+ $('error').hidden=true
+ render(message)
 }
-$('sample').onchange=()=>open(bundles[Number($('sample').value)])
-$('file').onchange=async e=>{
- const f=e.target.files[0];if(!f)return
- e.target.value='';$('sample').selectedIndex=-1
- open({name:f.name,text:await f.text()})
+function edit(settings,msg){
+ try{renderData(input,settings,true,msg)}catch(e){error(e.message)}
 }
-$('apply').onclick=render
-$('config').oninput=()=>{$('output').innerHTML='';$('error').textContent='규칙 변경 중 · 적용 후 보고서를 확인하세요.'}
-$('rules').onclick=()=>{try{download('mapping.json',JSON.parse($('config').value))}catch(e){$('error').textContent=e.message}}
-$('rulefile').onchange=async e=>{
- const f=e.target.files[0];if(!f)return
- $('config').value=await f.text();e.target.value='';render()
+function render(message){
+ $('notice').textContent=message
+ $('undo').hidden=!historyList.length
+ $('save').innerHTML=icon('save')+(dirty?'변경 저장':'작업 저장')
+ const [name,...other]=input.name.split(' · ')
+ $('title').innerHTML=esc(name)+(other.length?'<small>'+esc(other.join(' · '))+'</small>':'')
+ $('sample').hidden=bundles.length===1&&!input.custom
+ $('sample').value=input.example??''
+ const records=model.records,first=model.sections[0],years=first.years
+ const latest=years.at(-1)
+ const cards=['sales','ebit','profit'].filter(k=>first.cells.has(latest+'/'+k))
+ if(!cards.length)cards.push(...first.lines.filter(([k])=>first.cells.has(latest+'/'+k)).slice(0,3).map(([k])=>k))
+ const summary=cards.map(k=>{
+  const line=years.map(y=>first.cells.get(y+'/'+k)?.value)
+  const v=line.at(-1),prev=first.cells.get((+latest-1)+'/'+k)?.value
+  const pct=prev>0?(v/prev-1)*100:null
+  const diff=pct==null?'전년 비교 불가':'전년 대비 '+(pct>0?'+':'')+num(pct,1)+'%'
+  const spark=line.length>1&&line.every(Number.isFinite)?sparkline(line):''
+  return '<button class="kpi" data-key="'+esc(k)+'" data-year="'+latest+'" data-section="0"><span>'+(model.sections.length>1?esc(first.scope)+' · ':'')+latest+' '+esc(labelFor(k))+'</span><strong>'+num(v)+'<i>'+esc(first.cells.get(latest+'/'+k).target)+'</i></strong><small class="'+(pct<0?'negative':pct>0?'positive':'')+'">'+diff+'</small>'+spark+'</button>'
+ }).join('')
+ const sheets=model.sections.map((s,i)=>{
+  const units=new Set(s.lines.map(([,v])=>v.unit).filter(u=>u!=='%'))
+  const unit=units.size===1?[...units][0]:''
+  const lines=s.lines.map(([k,spec])=>[
+   esc(spec.name)+(spec.unit===unit?'':' <small>('+esc(spec.unit)+')</small>'),
+   ...s.years.map(y=>'<button class="num" data-section="'+i+'" data-key="'+esc(k)+'" data-year="'+y+'">'+num(s.cells.get(y+'/'+k)?.value)+'</button>')
+  ])
+  return '<section class="panel"><div class="bar"><h2>'+esc(s.scope||'범위 미지정')+' 실적</h2><span class="muted">'+(unit?'단위 '+esc(unit)+' · ':'')+'숫자를 눌러 원문 확인</span></div>'+
+   (s.years.length&&lines.length?table(['항목',...s.years.map(y=>y+'년')],lines,'fin'):'<p class="pad">자료 설정에서 연도와 항목 열을 확인하세요.</p>')+
+   (s.lines.some(([k])=>s.years.some(y=>!s.cells.has(y+'/'+k)))?'<p class="note">— 는 사용할 값이 없어 계산에서 빠진 항목입니다.</p>':'')+'</section>'
+ }).join('')
+ const ok=records.filter(r=>status(r)==='ok').length,excluded=records.filter(r=>r.reason).length
+ groups=reviewGroups()
+ const checks=allChecks(),total=records.length
+ const side='<aside class="column side"><section class="panel review"><div class="pad"><h2>확인할 항목 '+badge(groups.length+'개',groups.length?'warn':'')+'</h2>'+
+ '<p class="hint">'+(groups.length?'같은 문제는 여러 해를 묶어 표시합니다.':'남은 입력 오류가 없습니다. 원문 대조는 별도입니다.')+'</p></div><div id="queue"></div></section>'+
+ '<section class="panel pad"><div class="bar"><h2>자료 반영 현황</h2><button class="link" id="all">원본 보기</button></div>'+
+ '<div class="track"><span style="width:'+100*ok/total+'%"></span><i style="width:'+100*(total-ok-excluded)/total+'%"></i></div>'+
+ '<div class="statline"><span>보고서 반영</span><b>'+ok+' / '+total+'개 값</b></div><div class="statline"><span>검토 대기</span><b class="bad">'+(total-ok-excluded)+'개 값</b></div>'+
+ '<div class="statline"><span>직접 제외</span><b>'+excluded+'개 값</b></div></section>'+
+ '<section class="panel"><div class="bar"><h2>계산 검증</h2><button id="checks" class="link">검증식 보기</button></div><div class="row pad" style="padding-top:0">'+
+ ['일치','불일치','미검증'].map((s,i)=>badge(s+' '+checks.filter(c=>c.state===s).length,['','warn','gray'][i])).join('')+'</div>'+
+ '<p class="note">필요한 값이 빠진 검증식은 미검증으로 남깁니다.</p></section></aside>'
+ $('output').innerHTML='<button id="jump" class="todo" '+(!groups.length?'hidden':'')+'>확인할 항목 '+groups.length+'개 보기 '+nextIcon+'</button><div class="column">'+(cards.length?'<section class="panel" id="summary" style="grid-template-columns:repeat('+cards.length+',minmax(0,1fr))">'+summary+'</section>':'')+sheets+
+ (config.invert?.length?'<p class="muted">부호 반전 적용 · '+config.invert.map(k=>esc(labelFor(k))).join(', ')+'</p>':'')+'</div>'+side+
+ '<section class="panel" id="audit"><div class="bar"><h2>원본 전체 <small id="total"></small></h2><div class="row"><select id="filter" aria-label="반영 상태"><option value="all">전체</option><option value="issue">검토 대기</option><option value="ok">보고서 반영</option><option value="excluded">직접 제외</option></select><input type="search" id="query" aria-label="원본 검색" placeholder="연도, 계정, 출처 검색"></div></div><div id="ledger"></div></section>'
+ for(const row of document.querySelectorAll('.fin tr'))if(['sales','ebit','profit'].includes(row.querySelector('button')?.dataset.key))row.classList.add('key')
+ $('jump').onclick=()=>document.querySelector('.review').scrollIntoView()
+ renderQueue()
+ $('checks').onclick=()=>showChecks(checks)
+ $('filter').onchange=$('query').oninput=()=>ledger()
+ $('all').onclick=()=>{$('filter').value='all';$('query').value='';ledger();$('audit').scrollIntoView()}
+ ledger()
 }
-function render(){
- $('output').innerHTML='';$('error').textContent=''
- try{
-  config=JSON.parse($('config').value)
-  model=transform(parse(input.text),config)
-  const {records,sections}=model
-  const count=records.filter(r=>r.issues.length).length
-  const checks=sections.flatMap(s=>s.checks)
-  const failed=checks.filter(c=>c.state==='불일치').length
-  const missing=sections.reduce((n,s)=>n+s.missing.length,0)
-  const stats=[['반영 / 전체',(records.length-count)+' / '+records.length],['검토할 값',count],['필수값 부재',missing],['대사 불일치',failed],['대사 미검증',checks.filter(c=>c.state==='미검증').length]]
-  let out='<h1>'+esc(input.name)+'</h1><div id="summary">'+stats.map(([l,n])=>'<div>'+l+'<b>'+n+'</b></div>').join('')+'</div>'+
-   (config.invert?.length?'<p><b>비용 부호 반전</b>　'+esc(config.invert.join(' · '))+'</p>':'')+
-   '<p>점선 숫자로 원본과 계산식을 확인하세요. —는 계산에 사용할 값이 없다는 뜻입니다. 자동 대사는 원문 확인이나 사용자 승인을 대신하지 않습니다.</p>'
-  for(const [i,s] of sections.entries()){
-   out+='<h2>'+esc(s.scope||'범위 미지정')+'　/　연간 실적</h2>'
-   out+=table(['계정',...s.years,'단위'],s.lines.map(([k,spec])=>[esc(spec.name),...s.years.map(y=>{
-    const cell=s.cells.get(y+'/'+k)
-    return '<button class="num" data-section="'+i+'" data-key="'+esc(k)+'" data-year="'+y+'">'+num(cell?.value)+'</button>'
-   }),esc(spec.unit)]))
-   if(s.missing.length)out+='<p class="bad">필수값 부재　'+esc(s.missing.join(' · '))+'</p>'
-   out+='<details '+(s.checks.some(c=>c.state==='불일치')?'open':'')+'><summary>재무제표 대사 · 차이 단위 억원</summary>'+table(['연도','검증식','차이','결과'],s.checks.map(c=>[c.year,c.name,c.gap==null?'—':Number(c.gap.toPrecision(7)),c.state]))+'</details>'
-  }
-  $('output').innerHTML=out+'<div id="audit"><h2>입력 감사　/　검토 필요 항목 우선</h2><div class="row"><select id="filter"><option value="issue">검토 필요</option><option value="all">전체</option><option value="ok">반영</option></select><input type="search" id="query" placeholder="연도 · 원문명 · 표준 키"><button id="export">근거 JSON ↓</button><span id="total"></span></div><div id="ledger"></div></div>'
-  $('filter').value=count?'issue':'all'
-  $('filter').onchange=$('query').oninput=ledger
-  $('export').onclick=()=>download('evidence.json',{name:input.name,config,intent,code:transformText,records,checks,missing:sections.map(s=>[s.scope,s.missing])})
-  ledger()
- }catch(e){$('error').textContent='보고서 중지 · '+e.message;$('setup').open=true}
+function sparkline(line){
+ const max=Math.max(...line),min=Math.min(...line)
+ const pts=line.map((v,i)=>[3+66*i/(line.length-1),max===min?15:26-21*(v-min)/(max-min)])
+ return '<svg viewBox="0 0 72 32" aria-hidden="true"><path fill="#dff1ea" d="M3 31 L'+pts.join(' ')+' L69 31 Z"/><polyline stroke="#368775" stroke-width="1.9" fill="none" points="'+pts.join(' ')+'"/><circle r="2.6" cx="69" cy="'+pts.at(-1)[1]+'" fill="#116955"/></svg>'
 }
-function ledger(){
+function ledger(limit=100){
  const q=$('query').value.toLowerCase(),filter=$('filter').value
  const rows=[]
+ let count=0
  model.records.forEach((r,i)=>{
-  if(filter!=='all'&&(filter==='issue')!==!!r.issues.length)return
-  if(![r.year,r.scope,r.label,r.key,r.locator,...r.issues].join(' ').toLowerCase().includes(q))return
-  rows.push(['<button class="num" data-index="'+i+'">'+esc(r.issues.join(' · ')||'반영')+'</button>',...[
-   r.scope,r.year,r.label,r.key||'—',r.raw,r.unit,num(r.value),r.target,r.locator].map(esc)])
+  if(filter!=='all'&&filter!==status(r))return
+  if(![r.year,r.scope,r.label,r.key,labelFor(r.key),r.locator,r.source,r.reason,...r.issues].join(' ').toLowerCase().includes(q))return
+  if(++count>limit)return
+  rows.push(['<button data-index="'+i+'">'+esc(r.reason?'직접 제외':r.issues.join(' · ')||'반영')+'</button>',...[
+   r.scope,r.year,r.label,r.key?labelFor(r.key):'—',r.raw,r.unit,num(r.value),r.target,r.locator].map(esc)])
  })
- $('total').textContent=rows.length+'건'
- $('ledger').innerHTML=table(['상태','범위','연도','원문명','표준 키','원본','단위','환산값','단위','위치'],rows)
-}
-function show(list,description){
- const d=$('drawer')
- const choices=[...definitions.map(([k,label])=>[k,label]),...Object.entries(config.metrics??{}).map(([k,v])=>[k,v.name])]
- const options=choices.map(([k,label])=>'<option value="'+esc(k)+'">'+esc(label+' · '+k)+'</option>').join('')
- const selectors=new Map()
- function choose(r){
-  const ruleKey=r.scope+'|'+r.locator+'|'+r.label
-  if(selectors.has(ruleKey))return ''
-  const id=selectors.size
-  selectors.set(ruleKey,id)
-  return '<div class="row"><select data-assign="'+id+'" aria-label="표준 계정 선택"><option value="">표준 계정 선택</option><option value="!reset">개별 지정 해제</option>'+options+'</select><button data-bind="'+id+'">이 위치에 적용</button></div>'
- }
- d.innerHTML='<button id="close">닫기 ×</button><h2>'+esc(description)+'</h2>'+(!list.length?'<p>해당 표준 계정에 연결된 입력이 없습니다.</p>':'')+list.map(r=>{
-  const src=/^https?:\/\//i.test(r.source)?'<a rel="noreferrer" target="_blank" href="'+esc(r.source)+'">원문 열기 ↗</a>':esc(r.source)
-  return '<article><b>'+esc(r.scope+' · '+r.year+' · '+r.label)+'</b><p>'+esc(r.locator)+' · 입력 행 '+r.index+'　'+src+'</p><p>앞 행　'+esc(model.records.find(t=>t.index===r.index-1&&t.year===r.year)?.label??'—')+'</p><p>정리 후　'+esc(r.normalized)+'<br>'+esc(r.rule)+' → '+esc(r.key||'미매핑')+'</p><p>'+esc(r.raw)+' '+esc(r.unit)+' × '+(r.factor??'—')+(r.sign===-1?' × (−1, 부호 규칙)':'')+' → '+(r.value??'—')+' '+esc(r.target)+'</p><p class="bad">'+esc(r.issues.join(' · '))+'</p><small>개별 규칙 키　'+esc(r.scope+'|'+r.locator+'|'+r.label)+'</small>'+choose(r)+'</article>'
- }).join('')+'<h2>전처리 의도</h2><p>'+esc(intent)+'</p>'
- d.onclick=e=>{
-  const id=e.target.dataset.bind
-  if(id===undefined)return
-  const k=d.querySelector('[data-assign="'+id+'"]').value
-  if(!k)return
-  const alias=[...selectors.keys()][Number(id)]
-  config.aliases??={}
-  if(k==='!reset')delete config.aliases[alias]
-  else config.aliases[alias]=k
-  $('config').value=JSON.stringify(config,null,2)
-  d.close()
-  render()
-  $('error').textContent='매핑 변경 적용 · 같은 범위, 위치, 원문명의 모든 연도에 적용됩니다. 재사용하려면 규칙 저장을 누르세요.'
- }
- $('close').onclick=()=>d.close();d.showModal();d.scrollTop=0
+ $('total').textContent='· '+count+'개 값'
+ $('ledger').innerHTML=table(['상태','범위','연도','원문명','보고서 항목','원본','단위','환산값','단위','위치'],rows)+(count>limit?'<button id="moreRows">다음 100개 보기</button>':'')
+ if($('moreRows'))$('moreRows').onclick=()=>ledger(limit+100)
 }
 $('output').onclick=e=>{
- const {index,section,key,year}=e.target.dataset
+ const el=e.target.closest('button')
+ if(!el)return
+ const {index,section,key,year,group}=el.dataset
+ if(group!=null)return openGroup(groups[group])
  if(index!=null){
-  const r=model.records[index]
-  show(model.records.filter(t=>t.scope===r.scope&&(r.issues.includes('중복 후보')?t.year===r.year&&t.key===r.key:t.label===r.label&&t.key===r.key)),'입력 근거 · 동일 규칙 묶음')
- }else if(section!=null){
+  const row=model.records[index]
+  const group=groups.find(g=>g.records.includes(row))
+  return group?openGroup(group):showEvidence([row],'원본 확인')
+ }
+ if(section!=null){
   const s=model.sections[section],deps=s.cells.get(year+'/'+key)?.inputs??[key]
-  show(model.records.filter(r=>r.scope===s.scope&&r.year===year&&deps.includes(r.key)),key==='!margin'?'영업이익 ÷ 매출액 × 100':year+' · '+key)
+  const rows=model.records.filter(r=>r.scope===s.scope&&r.year===year&&deps.includes(r.key))
+  if(!rows.length)return missingInfo(s.scope,key,[year])
+  showEvidence(rows,key==='!margin'?'영업이익 ÷ 매출액 × 100':year+'년 '+labelFor(key))
  }
 }
-open(bundles[0])

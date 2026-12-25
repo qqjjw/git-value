@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+import {guessFields,parsePaste} from '../report/input.mjs'
+import {csv,parse,transform} from '../report/transform.mjs'
+
+const paste=s=>parsePaste(s,parse,csv)
+const wide=paste('\uFEFF\t2024\tFY2025\t2026년\r\n매출액\t1,200\t1,600\t')
+assert.deepEqual(guessFields(wide),{fields:{label:'항목'},columns:['항목'],years:['2024','FY2025','2026년']})
+assert.equal(wide.rows[0]['2026년'],'')
+assert.equal(wide.rows[0]['2024'],'1,200')
+const korean=paste('계정 과목\t회계연도\t금액\t단위\t연결/별도\t원문 위치\t출처\n"매출액"\t2025\t"1,234"\t억원\t연결\t표1\t공시')
+const {fields}=guessFields(korean)
+assert.deepEqual(fields,{label:'계정 과목',year:'회계연도',value:'금액',unit:'단위',scope:'연결/별도',source:'출처',locator:'원문 위치'})
+assert.equal(transform(korean,{fields}).records[0].value,1234)
+assert.equal(guessFields(paste('account,amount,금액\nRevenue,1,2')).fields.value,undefined)
+assert.equal(guessFields(paste('account,label,original\nx,y,12')).fields.label,'label')
+assert.equal(guessFields(paste('[{"FY":2025,"Account Name":"Revenue","Amount":3200}]')).fields.label,'Account Name')
+assert.equal(paste('label,value\n"매출,기타","1,234"').rows[0].label,'매출,기타')
+assert.equal(paste('label\tvalue\n"첫째\n둘째"\t42').rows[0].label,'첫째\n둘째')
+assert.throws(()=>paste('연도\t항목\n2025'))
+assert.throws(()=>paste('  '))
+assert.throws(()=>paste('열1\t열2'))
+assert.throws(()=>guessFields({rows:[null]}))
+console.log('Header and clipboard checks passed')
+const example=transform(wide,{fields:{label:'항목'},defaults:{scope:'연결',source:'원본',unit:'억원'}})
+assert.equal(example.sections[0].cells.get('2025/sales').value,1600)
+assert.equal(example.records[2].year,'2026')
+assert.equal(example.records[2].value,null)
+const pair=paste('항목,2024,2025\n매출액,15,25\n매출액,100,110')
+const cfg={fields:{label:'항목'},defaults:{scope:'연결',unit:'억원',source:'원본'}}
+const duplicate=transform(pair,cfg)
+assert.equal(duplicate.sections[0].cells.size,0)
+const exclude={'연결|입력 행 2|매출액':'부문 금액'}
+const kept=transform(pair,{...cfg,exclude})
+assert.equal(kept.sections[0].cells.get('2025/sales').value,25)
+assert.equal(kept.records.at(-1).reason,'부문 금액')
+assert.equal(kept.records.at(-1).raw,'110')
+assert.equal(kept.records.at(-1).value,null)
+assert.throws(()=>transform(pair,{...cfg,exclude:{bad:'  '}}))

@@ -1,42 +1,189 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>원본부터 보고서까지 · VALUE RECORD</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:18px;background:#eeefeb;color:#151918;font:14px/1.55 Arial,sans-serif;font-variant-numeric:tabular-nums}
-header,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;margin-bottom:14px}header b{font:900 23px Georgia}
-main{padding:22px;background:white;border:1px solid #ccc}button,select,input,.load{color:inherit;background:white;border:1px solid;padding:6px 10px;font:inherit;max-width:100%}
-button,.load,summary{cursor:pointer;font-weight:bold}button:hover,.load:hover{color:white;background:#144964}
-h1,h2,p{margin:8px 0}h1{font-size:26px}h2{background:#141817;color:white;font-size:15px;padding:5px 9px;margin-top:18px}
-.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:5px 9px;border:1px solid #aab0ae;text-align:right}
-th,td:first-child{text-align:left;background:#f3f4f1}thead th{text-align:right;background:#e6e9e5}thead th:first-child{text-align:left}
-.num{padding:0;border:none;color:#00527a;text-decoration:underline dotted;text-underline-offset:3px}
-.bad,#error{color:#973607;font-weight:bold}small{color:#485963}details{margin:10px 0;border:1px solid #bcc5c5;padding:8px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#summary{display:flex;flex-wrap:wrap;border:1px solid;margin:12px 0}
-#summary div{flex:1;padding:8px 12px;border-right:1px solid;white-space:nowrap}#summary b{display:block;font-size:21px}
-dialog{width:min(600px,100%);max-width:100%;height:100dvh;max-height:100dvh;margin:0 0 0 auto;border:0;overflow-wrap:anywhere}
-dialog::backdrop{background:#15203866}dialog article{border-bottom:1px solid;padding:10px 0}#ledger{max-height:510px}
-#ledger thead{position:sticky;top:0}a{color:#00527a}textarea{width:100%;min-height:60px;font:inherit}
-@media(max-width:600px){body,main{padding:7px}th,td{padding:4px}h1{font-size:20px}}
-@media print{header,.controls,dialog,details,#audit{display:none}body,main{padding:0;border:none;background:white}.num{color:black;text-decoration:none}}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재무 보고서 · Value Record</title>
+<style>:root{--ink:#172e2d;--pine:#0b5547;--hint:#5c716f;--rule:#dce4e1;--tint:#edf5f1;--warn:#934412;--amber:#fff1db;--paper:#fff;--bg:#f4f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+[hidden],.symbols,:empty#notice{display:none!important}
+.wrap{width:min(1220px,94%);margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-1px;line-height:1.25}h2{font-size:18px;letter-spacing:-.55px}h3{font-size:15px}
+.bar,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{justify-content:space-between}
+button,input,select,textarea{font:inherit;border-radius:7px;border:1px solid #ccd8d4;color:inherit;background:white;padding:8px 11px;max-width:100%;min-width:0}
+button,summary,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;line-height:1.4}
+button:hover,select:hover{background:#f1f6f4;border-color:#799f91}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #38997a;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button svg,.row>svg,.jump svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.primary{background:var(--pine);color:white;border-color:var(--pine)}.primary:hover{background:#063e34}
+.link,a{color:var(--pine);font-weight:600}.link{background:none;border:none;padding:3px}
+header{background:#113733;color:white}header .bar{min-height:68px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:7px;font:bold 23px Georgia,serif;letter-spacing:-.7px}
+header button{background:none;border-color:#61867e;color:white}header button:hover{background:#275048}
+#upload{color:var(--ink);background:#e4faf1;border-color:transparent}#upload:hover{background:white}
+#drop{color:var(--hint);font-size:13px;padding:12px 0;border-bottom:1px solid var(--rule)}
+#drop .link{margin-left:auto}kbd{font-family:inherit;border:1px solid #d4dfda;background:#fff;padding:1px 5px;border-radius:4px}
+#dropOverlay{position:fixed;inset:10px;display:grid;place-items:center;background:#e8fbf6f5;z-index:4;border:3px dashed #458d7a;font-size:23px;font-weight:bold;pointer-events:none}
+.title{padding:21px 0 18px}.name{gap:14px;min-width:0}.name h1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.name small{font-size:15px;letter-spacing:.3px;font-weight:500}
+#sample{font-size:13px;border:1px solid var(--rule);padding:5px 8px;color:var(--hint)}
+#more{padding:8px 12px;height:37px}#notice{margin-bottom:12px;color:var(--pine)}
+#warning,#error,#notice{background:#e0f1e8;padding:10px 14px;border-radius:6px}
+#warning,#error{background:var(--amber);color:var(--warn);margin:10px 0}#warning{margin:8px 20px}
+#output{display:grid;grid-template-columns:minmax(0,1fr) minmax(304px,29%);align-items:start;gap:20px}
+.column{display:grid;min-width:0;gap:16px}
+.panel{background:white;border:1px solid var(--rule);border-radius:11px;min-width:0;overflow:hidden;box-shadow:0 2px 3px #06291b03}
+.pad,.panel>.bar{padding:15px 18px}
+small,.muted,footer{font-size:13px;color:var(--hint)}
+#summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--pine)}
+.kpi{display:block;text-align:left;background:none;border:none;border-radius:0;position:relative;padding:15px 18px 16px}
+.kpi+.kpi{border-left:1px solid var(--rule)}
+.kpi span,.kpi small{display:block;font-size:13px;font-weight:500;color:var(--hint)}
+.kpi strong{display:block;font-size:clamp(23px,2.1vw,30px);font-family:Arial,sans-serif;letter-spacing:-.7px;margin:7px 0 6px}
+.kpi strong i{font-size:13px;font-style:normal;letter-spacing:0;margin-left:4px;color:var(--hint)}
+.kpi svg{height:30px;width:30%;position:absolute;right:7%;bottom:15px;stroke:none}
+.positive{color:#0a7055!important}.negative,.bad{color:var(--warn)!important}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap}
+.scroll{overflow:auto;max-width:100%;overscroll-behavior-inline:contain}
+th,td{padding:7px 16px;text-align:right;border-bottom:1px solid #e6ebe9}
+th{text-align:right;color:var(--hint);font-weight:600;font-size:13px;background:#f5f8f7;border-block:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}
+.fin :is(th,td):first-child{position:sticky;left:0;z-index:1;min-width:150px}
+.fin td:first-child{background:white}
+.fin td:last-child{font-weight:600;background:#f7fbf9}
+.fin tr.key td{background:#ebf4ef;font-weight:700}
+.fin tbody tr:hover td{background:#e2f1eb}
+td button{font:inherit;padding:0;background:none;border:none;border-radius:2px;color:var(--pine);text-decoration:underline dotted #a1b4ad;text-underline-offset:4px}
+td button:hover{background:#d3ebe1;text-decoration:underline}.fin td button{width:100%;justify-content:flex-end;min-height:23px}
+table tr:last-child td{border-bottom:none}
+.note{font-size:13px;color:var(--hint);padding:11px 18px;border-top:1px solid var(--rule)}
+.badge{display:inline-block;border-radius:5px;padding:2px 7px;vertical-align:middle;font-size:12px;font-weight:600;color:#17604e;background:var(--tint);white-space:nowrap}
+.badge.warn{color:var(--warn);background:var(--amber)}.badge.gray{color:#566963;background:#edf0ef}
+.todo{display:flex;align-items:center;text-align:left;gap:10px;justify-content:space-between;padding:13px 18px;background:white;width:100%;border:none;border-top:1px solid #e5eae8;border-radius:0}
+.todo span:first-child{min-width:0}.todo small{font-weight:400;display:block;margin-top:3px}.todo svg{color:#75908a}
+.todo:hover,.todo:hover+.todo{border-color:var(--rule)}
+.todo .mainline{font-weight:600}
+.todo .badge{margin-right:4px}.hint{color:var(--hint);font-size:13px;margin:5px 0 0}.hint+p{margin-top:10px}
+.bar h2 .badge{margin-left:5px}
+.track{display:flex;height:6px;overflow:hidden;border-radius:5px;background:#cfd6d1;margin:12px 0}.track span{background:#23866b}.track i{background:#e5a34c}
+.statline{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0}
+#ledger{max-height:450px}#ledger td{text-align:left;font-size:13px}
+#ledger thead{position:sticky;top:0;z-index:1}#ledger td button{text-align:left}
+#audit{grid-column:1/-1}#audit .row{gap:8px}
+footer{padding:15px 0 30px}
+dialog{color:inherit;width:min(620px,96%);max-height:94dvh;border:0;border-radius:14px;padding:0;box-shadow:0 18px 60px #142c2833}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#102c2a6b}
+.dlghead,#foot{padding:14px 20px;flex:none}.dlghead{border-bottom:1px solid var(--rule)}
+.dlghead h2{flex:1}#close{border:0;padding:6px}
+#body{padding:18px 20px;overflow:auto;overscroll-behavior:contain;min-height:0}
+#foot{border-top:1px solid var(--rule);justify-content:flex-end}#foot:empty{display:none}
+#body>p,#body>form>p{margin-bottom:12px}
+.grid{display:grid;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr));margin:13px 0}
+label{display:block;font-weight:600;font-size:13px;min-width:0}
+label :is(input,select,textarea){font-size:14px;display:block;width:100%;font-weight:400;margin-top:4px}
+textarea{width:100%;resize:vertical}
+details{padding:12px 0;border-block-start:1px solid var(--rule);margin-top:12px}
+summary{font-weight:600;color:var(--pine)}
+pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px;line-height:1.6}
+.box{padding:12px;background:#f2f6f4;border-radius:7px;margin:9px 0}
+.box p+p{margin-top:6px}.box small{display:block}
+article+article{border-top:1px solid #c8d9d1;margin-top:18px;padding-top:18px}
+article table td,dialog th,dialog td{font-size:13px;padding:7px 10px}
+dialog .scroll{margin-block:10px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 14px}
+.checks label{display:flex;gap:5px;align-items:center;font-weight:500}.checks input{width:auto;margin:0;accent-color:var(--pine)}
+.chosen{background:var(--tint)}
+#body .todo{padding:14px 0}
+#jump{display:none}
+.quick{display:flex;gap:5px;margin-top:5px}.quick button{padding:4px 9px;background:var(--tint);border:0;color:var(--pine);font-size:12px}
+[id^=fixedBox] input{width:100%;margin-top:5px}
+@media(max-width:960px){
+ #jump{display:flex;border-radius:7px;background:var(--amber);color:var(--warn);border:0}
+ #output{grid-template-columns:minmax(0,1fr)}.kpi svg{width:24%}
+ .column.side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .side .review{grid-row:span 2}.title{padding:15px 0}
+}
+@media(max-width:670px){
+ body{font-size:13px}.wrap{width:94%}header .bar{min-height:56px;padding:10px 0;gap:5px}
+ .brand{font-size:17px;gap:3px}.brand svg{width:21px}
+ .row,.bar,.name{gap:6px}button{padding:8px 9px;font-size:13px}header button svg{display:none}
+ #drop{font-size:12px;padding:9px 0;align-items:flex-start}#drop>span{flex:1}#drop svg{display:none}
+ h1{font-size:23px}h2{font-size:16px}.name small{font-size:12px}.name{width:100%;justify-content:space-between}.actions{margin-top:5px}
+ #output,.column{gap:11px}.column.side{grid-template-columns:minmax(0,1fr)}
+ .kpi{padding:12px 8px}.kpi strong{font-size:18px}.kpi strong i{font-size:11px;margin-left:2px}
+ .kpi small,.kpi span{font-size:11px}.kpi svg{display:none}
+ .pad,.panel>.bar,.todo,.note{padding:11px 12px}
+ th,td{font-size:12px;padding:7px}.fin :is(th,td):first-child{min-width:0;max-width:120px;white-space:normal}
+ .muted,small,.hint{font-size:12px}
+ #query{width:140px}.dlghead,#foot,#body{padding:13px}
+ dialog{max-width:100%;width:100%;max-height:96dvh;margin:auto 0 0;border-radius:14px 14px 0 0}.grid{gap:9px}
+}
+@media print{
+ body{background:white;font-size:11px}header,#drop,#notice,#jump,footer,.actions,#sample,#audit,dialog,.link,.todo svg{display:none!important}
+ .wrap{width:100%}#output,.column,.column.side{display:block}.panel{margin-bottom:12px}
+ .scroll{overflow:visible}td button{text-decoration:none;color:inherit}td,th{font-size:11px;padding:2px 8px}
+ tr,.todo{break-inside:avoid}
+}
 </style>
-<header><b>VALUE RECORD　/　원천 검토</b><div class="row"><select id="sample" aria-label="자료"></select><label class="load">내 CSV · JSON 열기<input hidden type="file" id="file" accept=".json,.csv"></label><button id="print">인쇄</button></div></header>
-<main>
-<div class="controls"><details id="setup"><summary>입력 형식과 매핑 규칙 편집</summary>
-<p>한 파일에는 한 기업을 담습니다. label, unit, scope, source 및 year, value 열 또는 2024, 2025 등의 연도 열을 사용하세요. locator로 원문의 표·행을 지정할 수 있습니다. 다른 열 이름은 fields에 연결합니다. 입력은 이 창에서만 처리합니다.</p>
-<pre>예시　{"fields":{"label":"계정","value":"금액","year":"연도"},"defaults":{"scope":"연결","unit":"원","source":"결산표"},"aliases":{"순매출":"sales","국내 판매량":"volume"},"metrics":{"volume":{"name":"판매량","unit":"개"}}}</pre>
-<textarea id="config" rows="6" aria-label="매핑 설정"></textarea>
-<div class="row"><button id="apply">규칙 적용</button><button id="rules">규칙 저장 ↓</button><label class="load">규칙 불러오기<input id="rulefile" type="file" accept=".json" hidden></label></div>
-<p>aliases는 ‘범위|위치|원문명’, ‘범위|원문명’, ‘원문명’ 순으로 공통 사전보다 먼저 적용합니다. required 배열로 필수 키를 정합니다. invert 배열은 지정한 표준 키의 부호를 반전합니다. 새 파일을 열면 규칙이 초기화됩니다.</p></details></div>
-<p id="error" role="alert"></p><div id="output"></div>
-<details><summary>전처리 의도와 실행 코드</summary><pre id="intent"></pre><details><summary>코드 보기</summary><pre id="code"></pre></details></details>
-</main><dialog id="drawer"></dialog>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h9m4 0h5"/><circle cx="11" cy="7" r="2.3"/><circle cx="14" cy="17" r="2.3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M10 4 4 10l6 6M4 10h10q6 0 6 6v3"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M1 6h6v20H1zm9 7h6v13h-6zm9-5h6v18h-6z"/><path d="m10 2 5 5 11-7v5L15 12l-5-5z" fill="#85dbc0"/></svg>Value Record</div>
+  <div class="row">
+   <button id="paste"><svg><use href="#i-paste"/></svg>표 붙여넣기</button>
+   <button id="upload"><svg><use href="#i-upload"/></svg>파일 열기</button>
+   <input id="file" type="file" accept=".csv,.json,.tsv,.html" hidden>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div id="drop" class="row">
+  <svg><use href="#i-info"/></svg><span>엑셀에서 제목 행까지 복사해 <kbd>Ctrl + V</kbd> 하거나 CSV·JSON 파일을 여기에 놓으세요.</span>
+  <button class="link" id="example">양식 받기 ↓</button>
+ </div>
+ <div id="error" role="alert" hidden></div>
+ <div class="bar title">
+  <div class="row name"><h1 id="title"></h1><select id="sample" aria-label="예시 바꾸기"></select></div>
+  <div class="row actions">
+   <button id="undo" hidden><svg><use href="#i-undo"/></svg>되돌리기</button>
+   <button id="settings"><svg><use href="#i-settings"/></svg>자료 설정</button>
+   <button id="save" class="primary"><svg><use href="#i-save"/></svg>작업 저장</button>
+   <button id="more" aria-label="더 보기" title="인쇄 · 규칙 · 근거 내보내기">•••</button>
+  </div>
+ </div>
+ <div id="notice" role="status"></div>
+ <div id="output"></div>
+ <footer class="bar"><span>원본 파일은 이 브라우저 안에서 처리합니다.</span><button id="inspect" class="link">전처리 기준과 코드 보기</button></footer>
+</main>
+<div id="dropOverlay" hidden>여기에 파일 한 개를 놓으세요</div>
+<dialog id="drawer" aria-labelledby="dlgtitle">
+ <div class="bar dlghead"><h2 id="dlgtitle"></h2><button id="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
+ <div id="body"></div><div id="warning" role="alert" hidden></div>
+ <div id="foot" class="row"></div>
+</dialog>
+<script id="payload" type="application/json">[{"name":"농심 · 004370","text":"{\n  \"defaults\": {\n    \"unit\": \"원\",\n    \"scope\": \"연결\",\n    \"source\": \"https://dart.fss.or.kr/report/viewer.do?rcpNo=20260311003892&dcmNo=11108518&eleId=21&offset=398039&length=21786&dtd=dart4.xsd\"\n  },\n  \"rows\": [\n    {\n      \"label\": \"매출액\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 2\",\n      \"2025\": \"3,514,315,500,097\",\n      \"2024\": \"3,438,730,857,998\",\n      \"2023\": \"3,410,559,367,259\"\n    },\n    {\n      \"label\": \"총매출액\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 3\",\n      \"2025\": \"4,082,094,544,245\",\n      \"2024\": \"3,937,893,872,782\",\n      \"2023\": \"3,786,820,706,916\"\n    },\n    {\n      \"label\": \"매출에누리등\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 4\",\n      \"2025\": \"(567,779,044,148)\",\n      \"2024\": \"(499,163,014,784)\",\n      \"2023\": \"(376,261,339,657)\"\n    },\n    {\n      \"label\": \"매출원가\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 5\",\n      \"2025\": \"2,495,381,082,806\",\n      \"2024\": \"2,473,188,669,478\",\n      \"2023\": \"2,375,319,699,349\"\n    },\n    {\n      \"label\": \"매출총이익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 6\",\n      \"2025\": \"1,018,934,417,291\",\n      \"2024\": \"965,542,188,520\",\n      \"2023\": \"1,035,239,667,910\"\n    },\n    {\n      \"label\": \"판매비와관리비\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 7\",\n      \"2025\": \"835,001,385,094\",\n      \"2024\": \"802,468,256,590\",\n      \"2023\": \"823,174,924,455\"\n    },\n    {\n      \"label\": \"영업이익(손실)\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 8\",\n      \"2025\": \"183,933,032,197\",\n      \"2024\": \"163,073,931,930\",\n      \"2023\": \"212,064,743,455\"\n    },\n    {\n      \"label\": \"기타수익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 9\",\n      \"2025\": \"13,899,078,923\",\n      \"2024\": \"31,486,211,230\",\n      \"2023\": \"17,636,963,989\"\n    },\n    {\n      \"label\": \"기타비용\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 10\",\n      \"2025\": \"5,850,962,350\",\n      \"2024\": \"4,394,784,669\",\n      \"2023\": \"17,492,770,117\"\n    },\n    {\n      \"label\": \"금융수익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 11\",\n      \"2025\": \"47,289,646,209\",\n      \"2024\": \"46,943,460,807\",\n      \"2023\": \"35,272,755,942\"\n    },\n    {\n      \"label\": \"금융비용\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 12\",\n      \"2025\": \"21,274,824,530\",\n      \"2024\": \"19,152,755,746\",\n      \"2023\": \"15,820,660,202\"\n    },\n    {\n      \"label\": \"지분법손익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 13\",\n      \"2025\": \"131,875,316\",\n      \"2024\": \"(140,157,321)\",\n      \"2023\": \"(532,620,462)\"\n    },\n    {\n      \"label\": \"법인세비용차감전순이익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 14\",\n      \"2025\": \"218,127,845,765\",\n      \"2024\": \"217,815,906,231\",\n      \"2023\": \"231,128,412,605\"\n    },\n    {\n      \"label\": \"법인세비용\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 15\",\n      \"2025\": \"48,073,396,119\",\n      \"2024\": \"60,185,592,028\",\n      \"2023\": \"59,659,187,729\"\n    },\n    {\n      \"label\": \"당기순이익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 16\",\n      \"2025\": \"170,054,449,646\",\n      \"2024\": \"157,630,314,203\",\n      \"2023\": \"171,469,224,876\"\n    },\n    {\n      \"label\": \"당기순이익(손실)의 귀속\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 17\",\n      \"2025\": \"\",\n      \"2024\": \"\",\n      \"2023\": \"\"\n    },\n    {\n      \"label\": \"지배기업 소유주지분\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 18\",\n      \"2025\": \"170,132,973,883\",\n      \"2024\": \"157,301,500,634\",\n      \"2023\": \"171,904,567,174\"\n    },\n    {\n      \"label\": \"비지배지분\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 19\",\n      \"2025\": \"(78,524,237)\",\n      \"2024\": \"328,813,569\",\n      \"2023\": \"(435,342,298)\"\n    },\n    {\n      \"label\": \"지배기업소유주지분에 대한 주당이익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 20\",\n      \"2025\": \"\",\n      \"2024\": \"\",\n      \"2023\": \"\"\n    },\n    {\n      \"label\": \"기본주당이익(손실) (단위 : 원)\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 21\",\n      \"2025\": \"29,342\",\n      \"2024\": \"27,202\",\n      \"2023\": \"29,728\"\n    },\n    {\n      \"label\": \"희석주당이익(손실) (단위 : 원)\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 22\",\n      \"2025\": \"27,970\",\n      \"2024\": \"26,747\",\n      \"2023\": \"29,728\"\n    }\n  ]\n}\n","config":{}},{"name":"삼양식품 · 003230","text":"{\n  \"defaults\": {\n    \"unit\": \"원\",\n    \"scope\": \"연결\",\n    \"source\": \"https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318001082&dcmNo=11140000&eleId=21&offset=368759&length=29199&dtd=dart4.xsd\"\n  },\n  \"rows\": [\n    {\n      \"label\": \"매출액\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 2\",\n      \"2025\": \"2,351,785,163,786\",\n      \"2024\": \"1,728,015,003,746\",\n      \"2023\": \"1,192,914,607,980\"\n    },\n    {\n      \"label\": \"매출원가\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 3\",\n      \"2025\": \"(1,298,756,616,303)\",\n      \"2024\": \"(1,004,797,694,924)\",\n      \"2023\": \"(776,182,562,968)\"\n    },\n    {\n      \"label\": \"매출총이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 4\",\n      \"2025\": \"1,053,028,547,483\",\n      \"2024\": \"723,217,308,822\",\n      \"2023\": \"416,732,045,012\"\n    },\n    {\n      \"label\": \"판매비와관리비\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 5\",\n      \"2025\": \"(528,840,141,423)\",\n      \"2024\": \"(378,648,158,379)\",\n      \"2023\": \"(269,217,954,233)\"\n    },\n    {\n      \"label\": \"영업이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 6\",\n      \"2025\": \"524,188,406,060\",\n      \"2024\": \"344,569,150,443\",\n      \"2023\": \"147,514,090,779\"\n    },\n    {\n      \"label\": \"기타수익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 7\",\n      \"2025\": \"64,236,386,628\",\n      \"2024\": \"47,655,348,425\",\n      \"2023\": \"39,308,167,182\"\n    },\n    {\n      \"label\": \"기타비용\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 8\",\n      \"2025\": \"(68,551,416,235)\",\n      \"2024\": \"(22,281,355,235)\",\n      \"2023\": \"(29,544,132,985)\"\n    },\n    {\n      \"label\": \"금융수익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 9\",\n      \"2025\": \"14,768,139,929\",\n      \"2024\": \"10,459,706,128\",\n      \"2023\": \"5,757,232,817\"\n    },\n    {\n      \"label\": \"금융원가\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 10\",\n      \"2025\": \"(18,094,102,570)\",\n      \"2024\": \"(28,977,708,722)\",\n      \"2023\": \"(12,226,591,766)\"\n    },\n    {\n      \"label\": \"지분법이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 11\",\n      \"2025\": \"312,285,812\",\n      \"2024\": \"214,893,076\",\n      \"2023\": \"5,516,670,960\"\n    },\n    {\n      \"label\": \"법인세비용차감전순이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 12\",\n      \"2025\": \"516,859,699,624\",\n      \"2024\": \"351,640,034,115\",\n      \"2023\": \"156,325,436,987\"\n    },\n    {\n      \"label\": \"법인세비용\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 13\",\n      \"2025\": \"(128,186,024,899)\",\n      \"2024\": \"(80,384,368,652)\",\n      \"2023\": \"(29,734,237,354)\"\n    },\n    {\n      \"label\": \"당기순이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 14\",\n      \"2025\": \"388,673,674,725\",\n      \"2024\": \"271,255,665,463\",\n      \"2023\": \"126,591,199,633\"\n    },\n    {\n      \"label\": \"지배기업의 소유주지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 15\",\n      \"2025\": \"389,437,490,173\",\n      \"2024\": \"271,985,324,667\",\n      \"2023\": \"126,262,257,254\"\n    },\n    {\n      \"label\": \"비지배지분순손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 16\",\n      \"2025\": \"(763,815,448)\",\n      \"2024\": \"(729,659,204)\",\n      \"2023\": \"328,942,379\"\n    },\n    {\n      \"label\": \"기타포괄손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 17\",\n      \"2025\": \"4,377,993,054\",\n      \"2024\": \"(621,506,169)\",\n      \"2023\": \"(2,417,700,848)\"\n    },\n    {\n      \"label\": \"후속적으로 당기손익으로 재분류되지 않는 항목\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 18\",\n      \"2025\": \"525,676,867\",\n      \"2024\": \"(4,490,491,181)\",\n      \"2023\": \"(1,438,731,712)\"\n    },\n    {\n      \"label\": \"순확정급여부채의 재측정요소\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 19\",\n      \"2025\": \"(35,961,514)\",\n      \"2024\": \"(4,943,823,372)\",\n      \"2023\": \"(1,344,956,353)\"\n    },\n    {\n      \"label\": \"기타포괄손익-공정가치 측정 금융자산 평가손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 20\",\n      \"2025\": \"561,638,381\",\n      \"2024\": \"453,332,191\",\n      \"2023\": \"(93,775,359)\"\n    },\n    {\n      \"label\": \"후속적으로 당기손익으로 재분류되는 항목\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 21\",\n      \"2025\": \"3,852,316,187\",\n      \"2024\": \"3,868,985,012\",\n      \"2023\": \"(978,969,136)\"\n    },\n    {\n      \"label\": \"해외사업환산손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 22\",\n      \"2025\": \"3,852,316,187\",\n      \"2024\": \"3,868,985,012\",\n      \"2023\": \"(978,969,136)\"\n    },\n    {\n      \"label\": \"총포괄손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 23\",\n      \"2025\": \"393,051,667,779\",\n      \"2024\": \"270,634,159,294\",\n      \"2023\": \"124,173,498,785\"\n    },\n    {\n      \"label\": \"지배기업의 소유주지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 24\",\n      \"2025\": \"393,523,144,059\",\n      \"2024\": \"271,416,763,631\",\n      \"2023\": \"123,863,945,488\"\n    },\n    {\n      \"label\": \"비지배지분순손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 25\",\n      \"2025\": \"(471,476,280)\",\n      \"2024\": \"(782,604,337)\",\n      \"2023\": \"309,553,297\"\n    },\n    {\n      \"label\": \"주당이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 26\",\n      \"2025\": \"\",\n      \"2024\": \"\",\n      \"2023\": \"\"\n    },\n    {\n      \"label\": \"기본주당이익 (단위 : 원)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 27\",\n      \"2025\": \"52,156\",\n      \"2024\": \"36,468\",\n      \"2023\": \"16,929\"\n    },\n    {\n      \"label\": \"희석주당이익 (단위 : 원)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 28\",\n      \"2025\": \"52,156\",\n      \"2024\": \"36,468\",\n      \"2023\": \"16,929\"\n    }\n  ]\n}\n","config":{"invert":["cost","sga","tax","otherCost","financeCost"]}},{"name":"오뚜기 · 007310","text":"{\n  \"defaults\": {\n    \"unit\": \"원\",\n    \"scope\": \"연결\",\n    \"source\": \"https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000621&dcmNo=11136867&eleId=21&offset=407474&length=30594&dtd=dart4.xsd\"\n  },\n  \"rows\": [\n    {\n      \"label\": \"매출 (주22,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 2\",\n      \"2025\": \"3,674,545,422,005\",\n      \"2024\": \"3,539,120,882,890\",\n      \"2023\": \"3,454,548,477,401\"\n    },\n    {\n      \"label\": \"매출원가 (주6,23,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 3\",\n      \"2025\": \"(3,082,903,690,714)\",\n      \"2024\": \"(2,935,729,162,991)\",\n      \"2023\": \"(2,849,433,404,995)\"\n    },\n    {\n      \"label\": \"매출총이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 4\",\n      \"2025\": \"591,641,731,291\",\n      \"2024\": \"603,391,719,899\",\n      \"2023\": \"605,115,072,406\"\n    },\n    {\n      \"label\": \"판매비와관리비 (주23,24,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 5\",\n      \"2025\": \"(414,390,433,563)\",\n      \"2024\": \"(381,377,210,836)\",\n      \"2023\": \"(350,221,228,846)\"\n    },\n    {\n      \"label\": \"영업이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 6\",\n      \"2025\": \"177,251,297,728\",\n      \"2024\": \"222,014,509,063\",\n      \"2023\": \"254,893,843,560\"\n    },\n    {\n      \"label\": \"금융수익 (주25,29,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 7\",\n      \"2025\": \"19,933,939,724\",\n      \"2024\": \"35,422,519,530\",\n      \"2023\": \"25,128,434,662\"\n    },\n    {\n      \"label\": \"금융비용 (주23,25,29)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 8\",\n      \"2025\": \"(35,965,377,004)\",\n      \"2024\": \"(39,753,379,307)\",\n      \"2023\": \"(52,385,578,549)\"\n    },\n    {\n      \"label\": \"기타수익 (주8,11,26,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 9\",\n      \"2025\": \"29,429,055,288\",\n      \"2024\": \"26,471,382,001\",\n      \"2023\": \"24,171,305,405\"\n    },\n    {\n      \"label\": \"기타비용 (주8,11,23,26,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 10\",\n      \"2025\": \"(81,384,763,046)\",\n      \"2024\": \"(56,122,532,264)\",\n      \"2023\": \"(33,241,789,299)\"\n    },\n    {\n      \"label\": \"지분법이익 (주7)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 11\",\n      \"2025\": \"2,563,032,452\",\n      \"2024\": \"1,021,248,987\",\n      \"2023\": \"1,418,907,627\"\n    },\n    {\n      \"label\": \"법인세비용차감전순이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 12\",\n      \"2025\": \"111,827,185,142\",\n      \"2024\": \"189,053,748,010\",\n      \"2023\": \"219,985,123,406\"\n    },\n    {\n      \"label\": \"법인세비용 (주14)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 13\",\n      \"2025\": \"(39,691,523,654)\",\n      \"2024\": \"(51,453,754,277)\",\n      \"2023\": \"(58,303,754,733)\"\n    },\n    {\n      \"label\": \"당기순이익 (주22)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 14\",\n      \"2025\": \"72,135,661,488\",\n      \"2024\": \"137,599,993,733\",\n      \"2023\": \"161,681,368,673\"\n    },\n    {\n      \"label\": \"지배기업 소유주지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 15\",\n      \"2025\": \"69,218,019,894\",\n      \"2024\": \"136,697,686,650\",\n      \"2023\": \"160,331,319,207\"\n    },\n    {\n      \"label\": \"비지배지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 16\",\n      \"2025\": \"2,917,641,594\",\n      \"2024\": \"902,307,083\",\n      \"2023\": \"1,350,049,466\"\n    },\n    {\n      \"label\": \"법인세비용차감후기타포괄손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 17\",\n      \"2025\": \"(18,391,133,486)\",\n      \"2024\": \"12,879,846,265\",\n      \"2023\": \"(13,023,992,764)\"\n    },\n    {\n      \"label\": \"후속적으로 당기손익으로 재분류되지 않는 항목\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 18\",\n      \"2025\": \"(16,351,178,206)\",\n      \"2024\": \"(8,645,093,800)\",\n      \"2023\": \"(13,760,338,419)\"\n    },\n    {\n      \"label\": \"확정급여부채의 재측정요소 (주16)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 19\",\n      \"2025\": \"(16,351,178,206)\",\n      \"2024\": \"(8,645,093,800)\",\n      \"2023\": \"(13,760,338,419)\"\n    },\n    {\n      \"label\": \"후속적으로 당기손익으로 재분류될 수 있는 항목\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 20\",\n      \"2025\": \"(2,039,955,280)\",\n      \"2024\": \"21,524,940,065\",\n      \"2023\": \"736,345,655\"\n    },\n    {\n      \"label\": \"파생상품평가손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 21\",\n      \"2025\": \"0\",\n      \"2024\": \"0\",\n      \"2023\": \"(361,242,094)\"\n    },\n    {\n      \"label\": \"기타포괄손익-공정가치측정금융자산평가이익(손실) (주4,19)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 22\",\n      \"2025\": \"36,898,580\",\n      \"2024\": \"(424,707,412)\",\n      \"2023\": \"139,293,640\"\n    },\n    {\n      \"label\": \"해외사업환산손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 23\",\n      \"2025\": \"(2,076,853,860)\",\n      \"2024\": \"21,949,647,477\",\n      \"2023\": \"958,294,109\"\n    },\n    {\n      \"label\": \"총포괄이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 24\",\n      \"2025\": \"53,744,528,002\",\n      \"2024\": \"150,479,839,998\",\n      \"2023\": \"148,657,375,909\"\n    },\n    {\n      \"label\": \"지배기업 소유주지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 25\",\n      \"2025\": \"51,104,272,712\",\n      \"2024\": \"150,070,715,406\",\n      \"2023\": \"147,798,875,807\"\n    },\n    {\n      \"label\": \"비지배지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 26\",\n      \"2025\": \"2,640,255,290\",\n      \"2024\": \"409,124,592\",\n      \"2023\": \"858,500,102\"\n    },\n    {\n      \"label\": \"주당이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 27\",\n      \"2025\": \"\",\n      \"2024\": \"\",\n      \"2023\": \"\"\n    },\n    {\n      \"label\": \"기본주당이익 (단위 : 원) (주30)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 28\",\n      \"2025\": \"20,279.0\",\n      \"2024\": \"40,048.0\",\n      \"2023\": \"46,972.0\"\n    },\n    {\n      \"label\": \"희석주당이익 (단위 : 원) (주30)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 29\",\n      \"2025\": \"20,279.0\",\n      \"2024\": \"40,048.0\",\n      \"2023\": \"46,972.0\"\n    }\n  ]\n}\n","config":{"invert":["cost","sga","tax","otherCost","financeCost"]}}]</script>
 <script type="module">
-const bundles=[{"name":"농심 · 004370","text":"{\n  \"defaults\": {\n    \"unit\": \"원\",\n    \"scope\": \"연결\",\n    \"source\": \"https://dart.fss.or.kr/report/viewer.do?rcpNo=20260311003892&dcmNo=11108518&eleId=21&offset=398039&length=21786&dtd=dart4.xsd\"\n  },\n  \"rows\": [\n    {\n      \"label\": \"매출액\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 2\",\n      \"2025\": \"3,514,315,500,097\",\n      \"2024\": \"3,438,730,857,998\",\n      \"2023\": \"3,410,559,367,259\"\n    },\n    {\n      \"label\": \"총매출액\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 3\",\n      \"2025\": \"4,082,094,544,245\",\n      \"2024\": \"3,937,893,872,782\",\n      \"2023\": \"3,786,820,706,916\"\n    },\n    {\n      \"label\": \"매출에누리등\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 4\",\n      \"2025\": \"(567,779,044,148)\",\n      \"2024\": \"(499,163,014,784)\",\n      \"2023\": \"(376,261,339,657)\"\n    },\n    {\n      \"label\": \"매출원가\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 5\",\n      \"2025\": \"2,495,381,082,806\",\n      \"2024\": \"2,473,188,669,478\",\n      \"2023\": \"2,375,319,699,349\"\n    },\n    {\n      \"label\": \"매출총이익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 6\",\n      \"2025\": \"1,018,934,417,291\",\n      \"2024\": \"965,542,188,520\",\n      \"2023\": \"1,035,239,667,910\"\n    },\n    {\n      \"label\": \"판매비와관리비\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 7\",\n      \"2025\": \"835,001,385,094\",\n      \"2024\": \"802,468,256,590\",\n      \"2023\": \"823,174,924,455\"\n    },\n    {\n      \"label\": \"영업이익(손실)\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 8\",\n      \"2025\": \"183,933,032,197\",\n      \"2024\": \"163,073,931,930\",\n      \"2023\": \"212,064,743,455\"\n    },\n    {\n      \"label\": \"기타수익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 9\",\n      \"2025\": \"13,899,078,923\",\n      \"2024\": \"31,486,211,230\",\n      \"2023\": \"17,636,963,989\"\n    },\n    {\n      \"label\": \"기타비용\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 10\",\n      \"2025\": \"5,850,962,350\",\n      \"2024\": \"4,394,784,669\",\n      \"2023\": \"17,492,770,117\"\n    },\n    {\n      \"label\": \"금융수익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 11\",\n      \"2025\": \"47,289,646,209\",\n      \"2024\": \"46,943,460,807\",\n      \"2023\": \"35,272,755,942\"\n    },\n    {\n      \"label\": \"금융비용\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 12\",\n      \"2025\": \"21,274,824,530\",\n      \"2024\": \"19,152,755,746\",\n      \"2023\": \"15,820,660,202\"\n    },\n    {\n      \"label\": \"지분법손익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 13\",\n      \"2025\": \"131,875,316\",\n      \"2024\": \"(140,157,321)\",\n      \"2023\": \"(532,620,462)\"\n    },\n    {\n      \"label\": \"법인세비용차감전순이익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 14\",\n      \"2025\": \"218,127,845,765\",\n      \"2024\": \"217,815,906,231\",\n      \"2023\": \"231,128,412,605\"\n    },\n    {\n      \"label\": \"법인세비용\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 15\",\n      \"2025\": \"48,073,396,119\",\n      \"2024\": \"60,185,592,028\",\n      \"2023\": \"59,659,187,729\"\n    },\n    {\n      \"label\": \"당기순이익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 16\",\n      \"2025\": \"170,054,449,646\",\n      \"2024\": \"157,630,314,203\",\n      \"2023\": \"171,469,224,876\"\n    },\n    {\n      \"label\": \"당기순이익(손실)의 귀속\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 17\",\n      \"2025\": \"\",\n      \"2024\": \"\",\n      \"2023\": \"\"\n    },\n    {\n      \"label\": \"지배기업 소유주지분\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 18\",\n      \"2025\": \"170,132,973,883\",\n      \"2024\": \"157,301,500,634\",\n      \"2023\": \"171,904,567,174\"\n    },\n    {\n      \"label\": \"비지배지분\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 19\",\n      \"2025\": \"(78,524,237)\",\n      \"2024\": \"328,813,569\",\n      \"2023\": \"(435,342,298)\"\n    },\n    {\n      \"label\": \"지배기업소유주지분에 대한 주당이익\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 20\",\n      \"2025\": \"\",\n      \"2024\": \"\",\n      \"2023\": \"\"\n    },\n    {\n      \"label\": \"기본주당이익(손실) (단위 : 원)\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 21\",\n      \"2025\": \"29,342\",\n      \"2024\": \"27,202\",\n      \"2023\": \"29,728\"\n    },\n    {\n      \"label\": \"희석주당이익(손실) (단위 : 원)\",\n      \"locator\": \"연결 손익계산서 · 표 2 · 행 22\",\n      \"2025\": \"27,970\",\n      \"2024\": \"26,747\",\n      \"2023\": \"29,728\"\n    }\n  ]\n}\n","config":{}},{"name":"삼양식품 · 003230","text":"{\n  \"defaults\": {\n    \"unit\": \"원\",\n    \"scope\": \"연결\",\n    \"source\": \"https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318001082&dcmNo=11140000&eleId=21&offset=368759&length=29199&dtd=dart4.xsd\"\n  },\n  \"rows\": [\n    {\n      \"label\": \"매출액\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 2\",\n      \"2025\": \"2,351,785,163,786\",\n      \"2024\": \"1,728,015,003,746\",\n      \"2023\": \"1,192,914,607,980\"\n    },\n    {\n      \"label\": \"매출원가\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 3\",\n      \"2025\": \"(1,298,756,616,303)\",\n      \"2024\": \"(1,004,797,694,924)\",\n      \"2023\": \"(776,182,562,968)\"\n    },\n    {\n      \"label\": \"매출총이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 4\",\n      \"2025\": \"1,053,028,547,483\",\n      \"2024\": \"723,217,308,822\",\n      \"2023\": \"416,732,045,012\"\n    },\n    {\n      \"label\": \"판매비와관리비\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 5\",\n      \"2025\": \"(528,840,141,423)\",\n      \"2024\": \"(378,648,158,379)\",\n      \"2023\": \"(269,217,954,233)\"\n    },\n    {\n      \"label\": \"영업이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 6\",\n      \"2025\": \"524,188,406,060\",\n      \"2024\": \"344,569,150,443\",\n      \"2023\": \"147,514,090,779\"\n    },\n    {\n      \"label\": \"기타수익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 7\",\n      \"2025\": \"64,236,386,628\",\n      \"2024\": \"47,655,348,425\",\n      \"2023\": \"39,308,167,182\"\n    },\n    {\n      \"label\": \"기타비용\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 8\",\n      \"2025\": \"(68,551,416,235)\",\n      \"2024\": \"(22,281,355,235)\",\n      \"2023\": \"(29,544,132,985)\"\n    },\n    {\n      \"label\": \"금융수익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 9\",\n      \"2025\": \"14,768,139,929\",\n      \"2024\": \"10,459,706,128\",\n      \"2023\": \"5,757,232,817\"\n    },\n    {\n      \"label\": \"금융원가\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 10\",\n      \"2025\": \"(18,094,102,570)\",\n      \"2024\": \"(28,977,708,722)\",\n      \"2023\": \"(12,226,591,766)\"\n    },\n    {\n      \"label\": \"지분법이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 11\",\n      \"2025\": \"312,285,812\",\n      \"2024\": \"214,893,076\",\n      \"2023\": \"5,516,670,960\"\n    },\n    {\n      \"label\": \"법인세비용차감전순이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 12\",\n      \"2025\": \"516,859,699,624\",\n      \"2024\": \"351,640,034,115\",\n      \"2023\": \"156,325,436,987\"\n    },\n    {\n      \"label\": \"법인세비용\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 13\",\n      \"2025\": \"(128,186,024,899)\",\n      \"2024\": \"(80,384,368,652)\",\n      \"2023\": \"(29,734,237,354)\"\n    },\n    {\n      \"label\": \"당기순이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 14\",\n      \"2025\": \"388,673,674,725\",\n      \"2024\": \"271,255,665,463\",\n      \"2023\": \"126,591,199,633\"\n    },\n    {\n      \"label\": \"지배기업의 소유주지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 15\",\n      \"2025\": \"389,437,490,173\",\n      \"2024\": \"271,985,324,667\",\n      \"2023\": \"126,262,257,254\"\n    },\n    {\n      \"label\": \"비지배지분순손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 16\",\n      \"2025\": \"(763,815,448)\",\n      \"2024\": \"(729,659,204)\",\n      \"2023\": \"328,942,379\"\n    },\n    {\n      \"label\": \"기타포괄손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 17\",\n      \"2025\": \"4,377,993,054\",\n      \"2024\": \"(621,506,169)\",\n      \"2023\": \"(2,417,700,848)\"\n    },\n    {\n      \"label\": \"후속적으로 당기손익으로 재분류되지 않는 항목\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 18\",\n      \"2025\": \"525,676,867\",\n      \"2024\": \"(4,490,491,181)\",\n      \"2023\": \"(1,438,731,712)\"\n    },\n    {\n      \"label\": \"순확정급여부채의 재측정요소\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 19\",\n      \"2025\": \"(35,961,514)\",\n      \"2024\": \"(4,943,823,372)\",\n      \"2023\": \"(1,344,956,353)\"\n    },\n    {\n      \"label\": \"기타포괄손익-공정가치 측정 금융자산 평가손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 20\",\n      \"2025\": \"561,638,381\",\n      \"2024\": \"453,332,191\",\n      \"2023\": \"(93,775,359)\"\n    },\n    {\n      \"label\": \"후속적으로 당기손익으로 재분류되는 항목\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 21\",\n      \"2025\": \"3,852,316,187\",\n      \"2024\": \"3,868,985,012\",\n      \"2023\": \"(978,969,136)\"\n    },\n    {\n      \"label\": \"해외사업환산손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 22\",\n      \"2025\": \"3,852,316,187\",\n      \"2024\": \"3,868,985,012\",\n      \"2023\": \"(978,969,136)\"\n    },\n    {\n      \"label\": \"총포괄손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 23\",\n      \"2025\": \"393,051,667,779\",\n      \"2024\": \"270,634,159,294\",\n      \"2023\": \"124,173,498,785\"\n    },\n    {\n      \"label\": \"지배기업의 소유주지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 24\",\n      \"2025\": \"393,523,144,059\",\n      \"2024\": \"271,416,763,631\",\n      \"2023\": \"123,863,945,488\"\n    },\n    {\n      \"label\": \"비지배지분순손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 25\",\n      \"2025\": \"(471,476,280)\",\n      \"2024\": \"(782,604,337)\",\n      \"2023\": \"309,553,297\"\n    },\n    {\n      \"label\": \"주당이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 26\",\n      \"2025\": \"\",\n      \"2024\": \"\",\n      \"2023\": \"\"\n    },\n    {\n      \"label\": \"기본주당이익 (단위 : 원)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 27\",\n      \"2025\": \"52,156\",\n      \"2024\": \"36,468\",\n      \"2023\": \"16,929\"\n    },\n    {\n      \"label\": \"희석주당이익 (단위 : 원)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 28\",\n      \"2025\": \"52,156\",\n      \"2024\": \"36,468\",\n      \"2023\": \"16,929\"\n    }\n  ]\n}\n","config":{"invert":["cost","sga","tax","otherCost","financeCost"]}},{"name":"오뚜기 · 007310","text":"{\n  \"defaults\": {\n    \"unit\": \"원\",\n    \"scope\": \"연결\",\n    \"source\": \"https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000621&dcmNo=11136867&eleId=21&offset=407474&length=30594&dtd=dart4.xsd\"\n  },\n  \"rows\": [\n    {\n      \"label\": \"매출 (주22,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 2\",\n      \"2025\": \"3,674,545,422,005\",\n      \"2024\": \"3,539,120,882,890\",\n      \"2023\": \"3,454,548,477,401\"\n    },\n    {\n      \"label\": \"매출원가 (주6,23,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 3\",\n      \"2025\": \"(3,082,903,690,714)\",\n      \"2024\": \"(2,935,729,162,991)\",\n      \"2023\": \"(2,849,433,404,995)\"\n    },\n    {\n      \"label\": \"매출총이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 4\",\n      \"2025\": \"591,641,731,291\",\n      \"2024\": \"603,391,719,899\",\n      \"2023\": \"605,115,072,406\"\n    },\n    {\n      \"label\": \"판매비와관리비 (주23,24,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 5\",\n      \"2025\": \"(414,390,433,563)\",\n      \"2024\": \"(381,377,210,836)\",\n      \"2023\": \"(350,221,228,846)\"\n    },\n    {\n      \"label\": \"영업이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 6\",\n      \"2025\": \"177,251,297,728\",\n      \"2024\": \"222,014,509,063\",\n      \"2023\": \"254,893,843,560\"\n    },\n    {\n      \"label\": \"금융수익 (주25,29,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 7\",\n      \"2025\": \"19,933,939,724\",\n      \"2024\": \"35,422,519,530\",\n      \"2023\": \"25,128,434,662\"\n    },\n    {\n      \"label\": \"금융비용 (주23,25,29)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 8\",\n      \"2025\": \"(35,965,377,004)\",\n      \"2024\": \"(39,753,379,307)\",\n      \"2023\": \"(52,385,578,549)\"\n    },\n    {\n      \"label\": \"기타수익 (주8,11,26,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 9\",\n      \"2025\": \"29,429,055,288\",\n      \"2024\": \"26,471,382,001\",\n      \"2023\": \"24,171,305,405\"\n    },\n    {\n      \"label\": \"기타비용 (주8,11,23,26,33)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 10\",\n      \"2025\": \"(81,384,763,046)\",\n      \"2024\": \"(56,122,532,264)\",\n      \"2023\": \"(33,241,789,299)\"\n    },\n    {\n      \"label\": \"지분법이익 (주7)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 11\",\n      \"2025\": \"2,563,032,452\",\n      \"2024\": \"1,021,248,987\",\n      \"2023\": \"1,418,907,627\"\n    },\n    {\n      \"label\": \"법인세비용차감전순이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 12\",\n      \"2025\": \"111,827,185,142\",\n      \"2024\": \"189,053,748,010\",\n      \"2023\": \"219,985,123,406\"\n    },\n    {\n      \"label\": \"법인세비용 (주14)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 13\",\n      \"2025\": \"(39,691,523,654)\",\n      \"2024\": \"(51,453,754,277)\",\n      \"2023\": \"(58,303,754,733)\"\n    },\n    {\n      \"label\": \"당기순이익 (주22)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 14\",\n      \"2025\": \"72,135,661,488\",\n      \"2024\": \"137,599,993,733\",\n      \"2023\": \"161,681,368,673\"\n    },\n    {\n      \"label\": \"지배기업 소유주지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 15\",\n      \"2025\": \"69,218,019,894\",\n      \"2024\": \"136,697,686,650\",\n      \"2023\": \"160,331,319,207\"\n    },\n    {\n      \"label\": \"비지배지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 16\",\n      \"2025\": \"2,917,641,594\",\n      \"2024\": \"902,307,083\",\n      \"2023\": \"1,350,049,466\"\n    },\n    {\n      \"label\": \"법인세비용차감후기타포괄손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 17\",\n      \"2025\": \"(18,391,133,486)\",\n      \"2024\": \"12,879,846,265\",\n      \"2023\": \"(13,023,992,764)\"\n    },\n    {\n      \"label\": \"후속적으로 당기손익으로 재분류되지 않는 항목\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 18\",\n      \"2025\": \"(16,351,178,206)\",\n      \"2024\": \"(8,645,093,800)\",\n      \"2023\": \"(13,760,338,419)\"\n    },\n    {\n      \"label\": \"확정급여부채의 재측정요소 (주16)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 19\",\n      \"2025\": \"(16,351,178,206)\",\n      \"2024\": \"(8,645,093,800)\",\n      \"2023\": \"(13,760,338,419)\"\n    },\n    {\n      \"label\": \"후속적으로 당기손익으로 재분류될 수 있는 항목\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 20\",\n      \"2025\": \"(2,039,955,280)\",\n      \"2024\": \"21,524,940,065\",\n      \"2023\": \"736,345,655\"\n    },\n    {\n      \"label\": \"파생상품평가손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 21\",\n      \"2025\": \"0\",\n      \"2024\": \"0\",\n      \"2023\": \"(361,242,094)\"\n    },\n    {\n      \"label\": \"기타포괄손익-공정가치측정금융자산평가이익(손실) (주4,19)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 22\",\n      \"2025\": \"36,898,580\",\n      \"2024\": \"(424,707,412)\",\n      \"2023\": \"139,293,640\"\n    },\n    {\n      \"label\": \"해외사업환산손익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 23\",\n      \"2025\": \"(2,076,853,860)\",\n      \"2024\": \"21,949,647,477\",\n      \"2023\": \"958,294,109\"\n    },\n    {\n      \"label\": \"총포괄이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 24\",\n      \"2025\": \"53,744,528,002\",\n      \"2024\": \"150,479,839,998\",\n      \"2023\": \"148,657,375,909\"\n    },\n    {\n      \"label\": \"지배기업 소유주지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 25\",\n      \"2025\": \"51,104,272,712\",\n      \"2024\": \"150,070,715,406\",\n      \"2023\": \"147,798,875,807\"\n    },\n    {\n      \"label\": \"비지배지분\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 26\",\n      \"2025\": \"2,640,255,290\",\n      \"2024\": \"409,124,592\",\n      \"2023\": \"858,500,102\"\n    },\n    {\n      \"label\": \"주당이익\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 27\",\n      \"2025\": \"\",\n      \"2024\": \"\",\n      \"2023\": \"\"\n    },\n    {\n      \"label\": \"기본주당이익 (단위 : 원) (주30)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 28\",\n      \"2025\": \"20,279.0\",\n      \"2024\": \"40,048.0\",\n      \"2023\": \"46,972.0\"\n    },\n    {\n      \"label\": \"희석주당이익 (단위 : 원) (주30)\",\n      \"locator\": \"연결 포괄손익계산서 · 표 2 · 행 29\",\n      \"2025\": \"20,279.0\",\n      \"2024\": \"40,048.0\",\n      \"2023\": \"46,972.0\"\n    }\n  ]\n}\n","config":{"invert":["cost","sga","tax","otherCost","financeCost"]}}]
-const transformText="/* @intent 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.\n비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.\n같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */\nexport function csv(text){\n const rows=[]\n let row=[],field='',quoted=false\n for(let i=0;i\u003ctext.length;i++){\n  const c=text[i]\n  if(quoted){\n   if(c!=='\"')field+=c\n   else if(text[i+1]==='\"'){field+='\"';i++}\n   else quoted=false\n  }else if(c==='\"'&&!field)quoted=true\n  else if(c===','){row.push(field);field=''}\n  else if(c==='\\r'||c==='\\n'){\n   if(row.length||field)rows.push([...row,field])\n   row=[];field=''\n  }else field+=c\n }\n if(quoted)throw Error('CSV 따옴표가 닫히지 않았습니다.')\n if(row.length||field)rows.push([...row,field])\n const header=rows.shift()?.map(x=>x.trim())\n if(!header||new Set(header).size!==header.length||header.includes(''))throw Error('CSV 열 이름 중복 또는 누락')\n return rows.map((r,i)=>{\n  if(r.length!==header.length)throw Error('CSV 열 개수 불일치 · 행 '+(i+2))\n  return Object.fromEntries(header.map((k,j)=>[k,r[j]]))\n })\n}\nexport function parse(text){\n text=text.replace(/^\\uFEFF/,'').trim()\n const raw=/^[\\[{]/.test(text)?JSON.parse(text):csv(text)\n const table=Array.isArray(raw)?{rows:raw}:raw\n if(!table.rows?.length||!Array.isArray(table.rows))throw Error('CSV 또는 JSON rows 배열 필요')\n return table\n}\nconst money={원:1e-8,천원:1e-5,백만원:.01,억원:1,KRW:1e-8}\nconst definitions=[\n ['sales','매출액','매출','Revenue'],['cost','매출원가','Cost of Revenue'],['grossProfit','매출총이익','Gross Profit'],\n ['sga','판매비와관리비','판매관리비'],['ebit','영업이익','영업이익(손실)','Operating Income'],\n ['pretax','법인세비용차감전순이익'],['tax','법인세비용'],['profit','당기순이익','당기순이익(손실)'],\n ['parent','지배기업 소유주지분','지배기업의 소유주지분'],['nci','비지배지분','비지배지분순손익'],\n ['assets','자산총계','Total Assets'],['liab','부채총계','Total Liabilities'],['eq','자본총계','Total Equity'],\n ['cfo','영업활동으로 인한 현금흐름','영업활동현금흐름'],['cash','현금및현금성자산'],\n ['totalSales','총매출액'],['deduct','매출에누리등'],['otherIncome','기타수익'],['otherCost','기타비용'],\n ['financeIncome','금융수익'],['financeCost','금융비용','금융원가'],['affiliate','지분법손익','지분법이익']\n]\nconst clean=s=>s.trim().replace(/\\s*\\(주[\\d, ]+\\)$/,'').replace(/\\s+/g,' ')\nconst names=new Map(definitions.flatMap(([k,...labels])=>labels.map(l=>[l,k])))\nfunction numeric(v){\n if(typeof v==='number')return Number.isFinite(v)&&(!Number.isInteger(v)||Number.isSafeInteger(v))?v:null\n if(typeof v!=='string')return null\n const s=v.trim().replace(/^\\((.+)\\)$/,'-$1')\n if(!/^[+-]?(?:\\d+|\\d{1,3}(?:,\\d{3})+)(?:\\.\\d+)?$/.test(s))return null\n return numeric(Number(s.replaceAll(',','')))\n}\nexport function transform(table,config={}){\n const {fields={},defaults={},aliases={},metrics={},invert=[],required=['sales','ebit','profit']}=config\n const specs=new Map(definitions.map(([key,name])=>[key,{name,unit:'억원'}]))\n for(const [key,spec] of Object.entries(metrics)){\n  if(specs.has(key)||!spec.name||!spec.unit||!/^\\w[\\w.-]*$/.test(key))throw Error('추가 지표 정의 확인 '+key)\n  specs.set(key,spec)\n }\n for(const k of required)if(!specs.has(k))throw Error('필수 계정 미등록 '+k)\n if(!Array.isArray(invert)||!Array.isArray(required))throw Error('invert와 required는 배열입니다.')\n for(const k of [...invert,...Object.values(aliases)])if(!specs.has(k))throw Error('표준 키 확인 '+k)\n const records=[],buckets=new Map()\n for(const [index,row] of table.rows.entries()){\n  if(!row||typeof row!=='object'||Array.isArray(row))throw Error('객체 행 필요 '+(index+1))\n  const get=k=>Object.hasOwn(row,fields[k]??k)?row[fields[k]??k]:table.defaults?.[k]??defaults[k]??''\n  const text=k=>String(get(k)??'').trim()\n  const label=String(get('label')??''),normalized=clean(label)\n  const scope=text('scope'),unit=text('unit')\n  const source=text('source'),locator=String(get('locator')||'입력 행 '+(index+1))\n  const years=Object.keys(row).filter(k=>/^(?:FY)?\\d{4}$/.test(k))\n  if(years.length&&(Object.hasOwn(row,fields.value??'value')||get('year')!==''))throw Error('연도 열과 단일 값 혼용 · '+locator)\n  const match=[scope+'|'+locator+'|'+label,scope+'|'+label,label].find(a=>Object.hasOwn(aliases,a))\n  const key=match!==undefined?aliases[match]:names.get(normalized)\n  const rule=match!==undefined?'지정 규칙 '+match:names.has(normalized)?'공통 사전 '+normalized:'미등록'\n  for(const col of years.length?years:[null]){\n   const year=String(col??get('year')).replace(/^FY/,'')\n   const raw=col?row[col]:get('value')\n   const n=numeric(raw),spec=specs.get(key)\n   const factor=spec?.unit==='억원'&&Object.hasOwn(money,unit)?money[unit]:unit&&unit===spec?.unit?1:null\n   const sign=invert.includes(key)?-1:1\n   const issues=[]\n   if(!/^\\d{4}$/.test(year))issues.push('연도 확인')\n   if(!scope)issues.push('범위 누락')\n   if(!source)issues.push('출처 누락')\n   if(!normalized||!spec)issues.push('미매핑')\n   if(n===null)issues.push(raw==null||['','-','—'].includes(String(raw).trim())?'결측':'숫자 형식')\n   if(!unit||spec&&factor===null)issues.push('단위 확인')\n   const r={index:index+1,year,scope,label,normalized,locator,source,raw,unit,key:key??'',rule,factor,sign,target:spec?.unit??'',value:null,issues}\n   if(spec){\n    const id=JSON.stringify([scope,year,key])\n    if(!buckets.has(id))buckets.set(id,[])\n    buckets.get(id).push(r)\n   }\n   if(!issues.length)r.value=n*factor*sign\n   records.push(r)\n  }\n }\n for(const group of buckets.values())if(group.length>1)for(const r of group){r.value=null;r.issues.push('중복 후보')}\n const sections=[]\n for(const scope of new Set(records.map(r=>r.scope))){\n  const subset=records.filter(r=>r.scope===scope)\n  const years=[...new Set(subset.map(r=>r.year).filter(y=>/^\\d{4}$/.test(y)))].sort()\n  const cells=new Map(subset.filter(r=>!r.issues.length).map(r=>[r.year+'/'+r.key,r]))\n  const checks=[],missing=[]\n  for(const year of years){\n   const get=k=>cells.get(year+'/'+k)?.value\n   for(const k of required)if(get(k)==null)missing.push(year+'/'+k)\n   for(const [name,keys] of [['매출 − 원가 − 매출총이익',['sales','cost','grossProfit']],['매출총이익 − 판관비 − 영업이익',['grossProfit','sga','ebit']],['세전이익 − 법인세 − 순이익',['pretax','tax','profit']],['순이익 − 지배 − 비지배',['profit','parent','nci']],['자산 − 부채 − 자본',['assets','liab','eq']]]){\n    const values=keys.map(get),gap=values.includes(undefined)?null:values[0]-values[1]-values[2]\n    checks.push({year,name,keys,gap,state:gap==null?'미검증':Math.abs(gap)\u003c1e-8?'일치':'불일치'})\n   }\n   if(get('sales')>0&&get('ebit')!=null)cells.set(year+'/!margin',{year,scope,key:'!margin',target:'%',value:100*get('ebit')/get('sales'),inputs:['ebit','sales']})\n  }\n  const lines=[...specs].filter(([k])=>required.includes(k)||subset.some(r=>r.key===k))\n  if(years.some(y=>cells.has(y+'/!margin')))lines.splice(lines.findIndex(([k])=>k==='ebit')+1,0,['!margin',{name:'영업이익률',unit:'%'}])\n  sections.push({scope,years,cells,lines,checks,missing})\n }\n return {records,sections}\n}\n"
-const intent="원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.\n비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.\n같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다."
+const bundles=JSON.parse(document.getElementById('payload').textContent)
+const transformText="/* @intent 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.\n비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.\n직접 제외한 행은 사유와 원문을 남기고 계산과 중복 판정에서 뺀다. 같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */\nexport function csv(text,delimiter=','){\n const rows=[]\n let row=[],field='',quoted=false\n for(let i=0;i\u003ctext.length;i++){\n  const c=text[i]\n  if(quoted){\n   if(c!=='\"')field+=c\n   else if(text[i+1]==='\"'){field+='\"';i++}\n   else quoted=false\n  }else if(c==='\"'&&!field)quoted=true\n  else if(c===delimiter){row.push(field);field=''}\n  else if(c==='\\r'||c==='\\n'){\n   if(row.length||field)rows.push([...row,field])\n   row=[];field=''\n  }else field+=c\n }\n if(quoted)throw Error('CSV 따옴표가 닫히지 않았습니다.')\n if(row.length||field)rows.push([...row,field])\n const header=rows.shift()?.map(x=>x.trim())\n if(!header||new Set(header).size!==header.length||header.includes(''))throw Error('CSV 열 이름 중복 또는 누락')\n return rows.map((r,i)=>{\n  if(r.length!==header.length)throw Error('CSV 열 개수 불일치 · 행 '+(i+2))\n  return Object.fromEntries(header.map((k,j)=>[k,r[j]]))\n })\n}\nexport function parse(text){\n text=text.replace(/^\\uFEFF/,'').trim()\n const raw=/^[\\[{]/.test(text)?JSON.parse(text):csv(text)\n const table=Array.isArray(raw)?{rows:raw}:raw\n if(!table.rows?.length||!Array.isArray(table.rows))throw Error('CSV 또는 JSON rows 배열 필요')\n return table\n}\nconst money={원:1e-8,천원:1e-5,백만원:.01,억원:1,KRW:1e-8}\nconst definitions=[\n ['sales','매출액','매출','Revenue'],['cost','매출원가','Cost of Revenue'],['grossProfit','매출총이익','Gross Profit'],\n ['sga','판매비와관리비','판매관리비'],['ebit','영업이익','영업이익(손실)','Operating Income'],\n ['pretax','법인세비용차감전순이익'],['tax','법인세비용'],['profit','당기순이익','당기순이익(손실)'],\n ['parent','지배기업 소유주지분','지배기업의 소유주지분'],['nci','비지배지분','비지배지분순손익'],\n ['assets','자산총계','Total Assets'],['liab','부채총계','Total Liabilities'],['eq','자본총계','Total Equity'],\n ['cfo','영업활동으로 인한 현금흐름','영업활동현금흐름'],['cash','현금및현금성자산'],\n ['totalSales','총매출액'],['deduct','매출에누리등'],['otherIncome','기타수익'],['otherCost','기타비용'],\n ['financeIncome','금융수익'],['financeCost','금융비용','금융원가'],['affiliate','지분법손익','지분법이익']\n]\nconst clean=s=>s.trim().replace(/\\s*\\(주[\\d, ]+\\)$/,'').replace(/\\s+/g,' ')\nconst names=new Map(definitions.flatMap(([k,...labels])=>labels.map(l=>[l,k])))\nfunction numeric(v){\n if(typeof v==='number')return Number.isFinite(v)&&(!Number.isInteger(v)||Number.isSafeInteger(v))?v:null\n if(typeof v!=='string')return null\n const s=v.trim().replace(/^\\((.+)\\)$/,'-$1')\n if(!/^[+-]?(?:\\d+|\\d{1,3}(?:,\\d{3})+)(?:\\.\\d+)?$/.test(s))return null\n return numeric(Number(s.replaceAll(',','')))\n}\nexport function transform(table,config={}){\n const {fields={},defaults={},aliases={},metrics={},exclude={},invert=[],required=['sales','ebit','profit']}=config\n const specs=new Map(definitions.map(([key,name])=>[key,{name,unit:'억원'}]))\n for(const [key,spec] of Object.entries(metrics)){\n  if(specs.has(key)||!spec.name||!spec.unit||!/^\\w[\\w.-]*$/.test(key))throw Error('추가 지표 정의 확인 '+key)\n  specs.set(key,spec)\n }\n for(const k of required)if(!specs.has(k))throw Error('필수 계정 미등록 '+k)\n if(!Array.isArray(invert)||!Array.isArray(required))throw Error('invert와 required는 배열입니다.')\n for(const k of [...invert,...Object.values(aliases)])if(!specs.has(k))throw Error('표준 키 확인 '+k)\n for(const reason of Object.values(exclude))if(typeof reason!=='string'||!reason.trim())throw Error('제외 사유가 필요합니다.')\n const records=[],buckets=new Map()\n for(const [index,row] of table.rows.entries()){\n  if(!row||typeof row!=='object'||Array.isArray(row))throw Error('객체 행 필요 '+(index+1))\n  const get=k=>fields[k]===null?defaults[k]??'':Object.hasOwn(row,fields[k]??k)?row[fields[k]??k]:table.defaults?.[k]??defaults[k]??''\n  const text=k=>String(get(k)??'').trim()\n  const label=String(get('label')??''),normalized=clean(label)\n  const scope=text('scope'),unit=text('unit')\n  const source=text('source'),locator=String(get('locator')||'입력 행 '+(index+1))\n  const years=Object.keys(row).filter(k=>/^(?:FY\\d{4}|\\d{4}년?)$/.test(k))\n  if(years.length&&(Object.hasOwn(row,fields.value??'value')||get('year')!==''))throw Error('연도 열과 단일 값 혼용 · '+locator)\n  const position=scope+'|'+locator+'|'+label\n  const reason=Object.hasOwn(exclude,position)?exclude[position]:''\n  const match=[position,scope+'|'+label,label].find(a=>Object.hasOwn(aliases,a))\n  const key=match!==undefined?aliases[match]:names.get(normalized)\n  const rule=match!==undefined?'지정 규칙 '+match:names.has(normalized)?'공통 사전 '+normalized:'미등록'\n  for(const col of years.length?years:[null]){\n   const year=String(col??get('year')).trim().replace(/^FY|년$/g,'')\n   const raw=col?row[col]:get('value')\n   const n=numeric(raw),spec=specs.get(key)\n   const factor=spec?.unit==='억원'&&Object.hasOwn(money,unit)?money[unit]:unit&&unit===spec?.unit?1:null\n   const sign=invert.includes(key)?-1:1\n   const issues=[]\n   if(!/^\\d{4}$/.test(year))issues.push('연도 확인')\n   if(!scope)issues.push('범위 누락')\n   if(!source)issues.push('출처 누락')\n   if(!normalized||!spec)issues.push('미매핑')\n   if(n===null)issues.push(raw==null||['','-','—'].includes(String(raw).trim())?'결측':'숫자 형식')\n   if(!unit||spec&&factor===null)issues.push('단위 확인')\n   const r={reason,index:index+1,year,scope,label,normalized,locator,source,raw,unit,key:key??'',rule,factor,sign,target:spec?.unit??'',value:null,issues}\n   if(spec&&!reason){\n    const id=JSON.stringify([scope,year,key])\n    if(!buckets.has(id))buckets.set(id,[])\n    buckets.get(id).push(r)\n   }\n   if(!reason&&!issues.length)r.value=n*factor*sign\n   records.push(r)\n  }\n }\n for(const group of buckets.values())if(group.length>1)for(const r of group){r.value=null;r.issues.push('중복 후보')}\n const sections=[]\n for(const scope of new Set(records.map(r=>r.scope))){\n  const subset=records.filter(r=>r.scope===scope)\n  const years=[...new Set(subset.map(r=>r.year).filter(y=>/^\\d{4}$/.test(y)))].sort()\n  const cells=new Map(subset.filter(r=>!r.reason&&!r.issues.length).map(r=>[r.year+'/'+r.key,r]))\n  const checks=[],missing=[]\n  for(const year of years){\n   const get=k=>cells.get(year+'/'+k)?.value\n   for(const k of required)if(get(k)==null)missing.push(year+'/'+k)\n   for(const [name,keys] of [['매출 − 원가 − 매출총이익',['sales','cost','grossProfit']],['매출총이익 − 판관비 − 영업이익',['grossProfit','sga','ebit']],['세전이익 − 법인세 − 순이익',['pretax','tax','profit']],['순이익 − 지배 − 비지배',['profit','parent','nci']],['자산 − 부채 − 자본',['assets','liab','eq']]]){\n    const values=keys.map(get),gap=values.includes(undefined)?null:values[0]-values[1]-values[2]\n    checks.push({year,name,keys,gap,state:gap==null?'미검증':Math.abs(gap)\u003c1e-8?'일치':'불일치'})\n   }\n   if(get('sales')>0&&get('ebit')!=null)cells.set(year+'/!margin',{year,scope,key:'!margin',target:'%',value:100*get('ebit')/get('sales'),inputs:['ebit','sales']})\n  }\n  const lines=[...specs].filter(([k])=>required.includes(k)||subset.some(r=>!r.reason&&r.key===k))\n  if(years.some(y=>cells.has(y+'/!margin')))lines.splice(lines.findIndex(([k])=>k==='ebit')+1,0,['!margin',{name:'영업이익률',unit:'%'}])\n  sections.push({scope,years,cells,lines,checks,missing})\n }\n return {records,sections}\n}\n\n/* @intent 표의 헤더만 보고 열을 연결한다. 표준 열 이름을 우선하고 후보가 여러 개인 별칭은 사용자가 고른다.\n붙여넣은 표에서 연도 앞 첫 칸이 비어 있으면 열 이름만 ‘항목’으로 붙인다. 원천값과 단위, 연결 범위는 추정하지 않는다. */\nconst yearColumn=/^(?:FY\\d{4}|\\d{4}년?)$/\nconst fieldLabels={\n label:['계정','계정명','계정과목','항목','항목명','지표','지표명','과목','account','accountname','item','metric','name'],\n year:['연도','년도','회계연도','사업연도','결산연도','기준연도','fiscalyear','fy'],\n value:['값','금액','수치','원본값','원천값','실적','amount','original','rawvalue'],\n scope:['범위','연결구분','연결여부','연결별도','연결별도구분','보고범위','구분','사업부','부문','segment','entity'],\n unit:['단위','금액단위','표시단위','원천단위','units','rawunit'],\n source:['출처','자료출처','원본','출처주소','출처url','원문url','url','sourceurl','파일명'],\n locator:['위치','원본위치','원문위치','행','행번호','표위치','row','location','rowid']\n}\nexport function guessFields(table){\n const headers=new Set()\n for(const row of table.rows){\n  if(!row||typeof row!=='object'||Array.isArray(row))throw Error('각 행에는 열 이름과 값이 필요합니다.')\n  for(const k of Object.keys(row))headers.add(k)\n }\n const years=[],columns=[],fields={}\n for(const k of headers)(yearColumn.test(k)?years:columns).push(k)\n const normalize=k=>k.normalize('NFKC').toLowerCase().replace(/[\\s_./·-]/g,'')\n for(const [key,aliases] of Object.entries(fieldLabels)){\n  const candidates=columns.filter(k=>normalize(k)===key||aliases.includes(normalize(k)))\n  if(headers.has(key))fields[key]=key\n  else if(candidates.length===1)fields[key]=candidates[0]\n }\n return {fields,columns,years}\n}\n\nexport function parsePaste(text,parseFn=parse,csvFn=csv){\n // 끝의 탭은 마지막 열의 결측을 보존하므로 trim()을 쓰지 않는다.\n const raw=text.replace(/^\\uFEFF/,'').replace(/^[\\r\\n]+/,'')\n if(!raw.trim())throw Error('첫 행의 열 이름과 데이터를 함께 붙여넣으세요.')\n if(/^[\\s]*[\\[{]/.test(raw))return parseFn(raw)\n const header=raw.split(/[\\r\\n]/,1)[0]\n const delimiter=header.replace(/\"(?:[^\"]|\"\")*\"/g,'').includes('\\t')?'\\t':','\n const cells=header.split(delimiter)\n const blankCorner=!cells[0].trim()&&cells.slice(1).some(c=>yearColumn.test(c.trim()))\n const source=blankCorner?'항목'+raw:raw\n if(delimiter===',')return parseFn(source)\n const rows=csvFn(source,delimiter)\n if(!rows.length)throw Error('열 이름 아래의 데이터 행도 선택해 주세요.')\n return {rows}\n}\n"
+const intent="원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.\n비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.\n직접 제외한 행은 사유와 원문을 남기고 계산과 중복 판정에서 뺀다. 같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다.\n표의 헤더만 보고 열을 연결한다. 표준 열 이름을 우선하고 후보가 여러 개인 별칭은 사용자가 고른다.\n붙여넣은 표에서 연도 앞 첫 칸이 비어 있으면 열 이름만 ‘항목’으로 붙인다. 원천값과 단위, 연결 범위는 추정하지 않는다."
 /* @intent 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.
 비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.
-같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */
-export function csv(text){
+직접 제외한 행은 사유와 원문을 남기고 계산과 중복 판정에서 뺀다. 같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */
+export function csv(text,delimiter=','){
  const rows=[]
  let row=[],field='',quoted=false
  for(let i=0;i<text.length;i++){
@@ -46,7 +193,7 @@ export function csv(text){
    else if(text[i+1]==='"'){field+='"';i++}
    else quoted=false
   }else if(c==='"'&&!field)quoted=true
-  else if(c===','){row.push(field);field=''}
+  else if(c===delimiter){row.push(field);field=''}
   else if(c==='\r'||c==='\n'){
    if(row.length||field)rows.push([...row,field])
    row=[];field=''
@@ -89,7 +236,7 @@ function numeric(v){
  return numeric(Number(s.replaceAll(',','')))
 }
 export function transform(table,config={}){
- const {fields={},defaults={},aliases={},metrics={},invert=[],required=['sales','ebit','profit']}=config
+ const {fields={},defaults={},aliases={},metrics={},exclude={},invert=[],required=['sales','ebit','profit']}=config
  const specs=new Map(definitions.map(([key,name])=>[key,{name,unit:'억원'}]))
  for(const [key,spec] of Object.entries(metrics)){
   if(specs.has(key)||!spec.name||!spec.unit||!/^\w[\w.-]*$/.test(key))throw Error('추가 지표 정의 확인 '+key)
@@ -98,21 +245,24 @@ export function transform(table,config={}){
  for(const k of required)if(!specs.has(k))throw Error('필수 계정 미등록 '+k)
  if(!Array.isArray(invert)||!Array.isArray(required))throw Error('invert와 required는 배열입니다.')
  for(const k of [...invert,...Object.values(aliases)])if(!specs.has(k))throw Error('표준 키 확인 '+k)
+ for(const reason of Object.values(exclude))if(typeof reason!=='string'||!reason.trim())throw Error('제외 사유가 필요합니다.')
  const records=[],buckets=new Map()
  for(const [index,row] of table.rows.entries()){
   if(!row||typeof row!=='object'||Array.isArray(row))throw Error('객체 행 필요 '+(index+1))
-  const get=k=>Object.hasOwn(row,fields[k]??k)?row[fields[k]??k]:table.defaults?.[k]??defaults[k]??''
+  const get=k=>fields[k]===null?defaults[k]??'':Object.hasOwn(row,fields[k]??k)?row[fields[k]??k]:table.defaults?.[k]??defaults[k]??''
   const text=k=>String(get(k)??'').trim()
   const label=String(get('label')??''),normalized=clean(label)
   const scope=text('scope'),unit=text('unit')
   const source=text('source'),locator=String(get('locator')||'입력 행 '+(index+1))
-  const years=Object.keys(row).filter(k=>/^(?:FY)?\d{4}$/.test(k))
+  const years=Object.keys(row).filter(k=>/^(?:FY\d{4}|\d{4}년?)$/.test(k))
   if(years.length&&(Object.hasOwn(row,fields.value??'value')||get('year')!==''))throw Error('연도 열과 단일 값 혼용 · '+locator)
-  const match=[scope+'|'+locator+'|'+label,scope+'|'+label,label].find(a=>Object.hasOwn(aliases,a))
+  const position=scope+'|'+locator+'|'+label
+  const reason=Object.hasOwn(exclude,position)?exclude[position]:''
+  const match=[position,scope+'|'+label,label].find(a=>Object.hasOwn(aliases,a))
   const key=match!==undefined?aliases[match]:names.get(normalized)
   const rule=match!==undefined?'지정 규칙 '+match:names.has(normalized)?'공통 사전 '+normalized:'미등록'
   for(const col of years.length?years:[null]){
-   const year=String(col??get('year')).replace(/^FY/,'')
+   const year=String(col??get('year')).trim().replace(/^FY|년$/g,'')
    const raw=col?row[col]:get('value')
    const n=numeric(raw),spec=specs.get(key)
    const factor=spec?.unit==='억원'&&Object.hasOwn(money,unit)?money[unit]:unit&&unit===spec?.unit?1:null
@@ -124,13 +274,13 @@ export function transform(table,config={}){
    if(!normalized||!spec)issues.push('미매핑')
    if(n===null)issues.push(raw==null||['','-','—'].includes(String(raw).trim())?'결측':'숫자 형식')
    if(!unit||spec&&factor===null)issues.push('단위 확인')
-   const r={index:index+1,year,scope,label,normalized,locator,source,raw,unit,key:key??'',rule,factor,sign,target:spec?.unit??'',value:null,issues}
-   if(spec){
+   const r={reason,index:index+1,year,scope,label,normalized,locator,source,raw,unit,key:key??'',rule,factor,sign,target:spec?.unit??'',value:null,issues}
+   if(spec&&!reason){
     const id=JSON.stringify([scope,year,key])
     if(!buckets.has(id))buckets.set(id,[])
     buckets.get(id).push(r)
    }
-   if(!issues.length)r.value=n*factor*sign
+   if(!reason&&!issues.length)r.value=n*factor*sign
    records.push(r)
   }
  }
@@ -139,7 +289,7 @@ export function transform(table,config={}){
  for(const scope of new Set(records.map(r=>r.scope))){
   const subset=records.filter(r=>r.scope===scope)
   const years=[...new Set(subset.map(r=>r.year).filter(y=>/^\d{4}$/.test(y)))].sort()
-  const cells=new Map(subset.filter(r=>!r.issues.length).map(r=>[r.year+'/'+r.key,r]))
+  const cells=new Map(subset.filter(r=>!r.reason&&!r.issues.length).map(r=>[r.year+'/'+r.key,r]))
   const checks=[],missing=[]
   for(const year of years){
    const get=k=>cells.get(year+'/'+k)?.value
@@ -150,129 +300,508 @@ export function transform(table,config={}){
    }
    if(get('sales')>0&&get('ebit')!=null)cells.set(year+'/!margin',{year,scope,key:'!margin',target:'%',value:100*get('ebit')/get('sales'),inputs:['ebit','sales']})
   }
-  const lines=[...specs].filter(([k])=>required.includes(k)||subset.some(r=>r.key===k))
+  const lines=[...specs].filter(([k])=>required.includes(k)||subset.some(r=>!r.reason&&r.key===k))
   if(years.some(y=>cells.has(y+'/!margin')))lines.splice(lines.findIndex(([k])=>k==='ebit')+1,0,['!margin',{name:'영업이익률',unit:'%'}])
   sections.push({scope,years,cells,lines,checks,missing})
  }
  return {records,sections}
 }
 
+/* @intent 표의 헤더만 보고 열을 연결한다. 표준 열 이름을 우선하고 후보가 여러 개인 별칭은 사용자가 고른다.
+붙여넣은 표에서 연도 앞 첫 칸이 비어 있으면 열 이름만 ‘항목’으로 붙인다. 원천값과 단위, 연결 범위는 추정하지 않는다. */
+const yearColumn=/^(?:FY\d{4}|\d{4}년?)$/
+const fieldLabels={
+ label:['계정','계정명','계정과목','항목','항목명','지표','지표명','과목','account','accountname','item','metric','name'],
+ year:['연도','년도','회계연도','사업연도','결산연도','기준연도','fiscalyear','fy'],
+ value:['값','금액','수치','원본값','원천값','실적','amount','original','rawvalue'],
+ scope:['범위','연결구분','연결여부','연결별도','연결별도구분','보고범위','구분','사업부','부문','segment','entity'],
+ unit:['단위','금액단위','표시단위','원천단위','units','rawunit'],
+ source:['출처','자료출처','원본','출처주소','출처url','원문url','url','sourceurl','파일명'],
+ locator:['위치','원본위치','원문위치','행','행번호','표위치','row','location','rowid']
+}
+export function guessFields(table){
+ const headers=new Set()
+ for(const row of table.rows){
+  if(!row||typeof row!=='object'||Array.isArray(row))throw Error('각 행에는 열 이름과 값이 필요합니다.')
+  for(const k of Object.keys(row))headers.add(k)
+ }
+ const years=[],columns=[],fields={}
+ for(const k of headers)(yearColumn.test(k)?years:columns).push(k)
+ const normalize=k=>k.normalize('NFKC').toLowerCase().replace(/[\s_./·-]/g,'')
+ for(const [key,aliases] of Object.entries(fieldLabels)){
+  const candidates=columns.filter(k=>normalize(k)===key||aliases.includes(normalize(k)))
+  if(headers.has(key))fields[key]=key
+  else if(candidates.length===1)fields[key]=candidates[0]
+ }
+ return {fields,columns,years}
+}
+
+export function parsePaste(text,parseFn=parse,csvFn=csv){
+ // 끝의 탭은 마지막 열의 결측을 보존하므로 trim()을 쓰지 않는다.
+ const raw=text.replace(/^\uFEFF/,'').replace(/^[\r\n]+/,'')
+ if(!raw.trim())throw Error('첫 행의 열 이름과 데이터를 함께 붙여넣으세요.')
+ if(/^[\s]*[\[{]/.test(raw))return parseFn(raw)
+ const header=raw.split(/[\r\n]/,1)[0]
+ const delimiter=header.replace(/"(?:[^"]|"")*"/g,'').includes('\t')?'\t':','
+ const cells=header.split(delimiter)
+ const blankCorner=!cells[0].trim()&&cells.slice(1).some(c=>yearColumn.test(c.trim()))
+ const source=blankCorner?'항목'+raw:raw
+ if(delimiter===',')return parseFn(source)
+ const rows=csvFn(source,delimiter)
+ if(!rows.length)throw Error('열 이름 아래의 데이터 행도 선택해 주세요.')
+ return {rows}
+}
+
 const $=id=>document.getElementById(id)
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const num=v=>v==null?'—':v!==0&&Math.abs(v)<.0001?String(v):v.toLocaleString('ko-KR',{maximumFractionDigits:4})
-const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
-function download(name,obj){
+const num=(v,n=2)=>v==null?'—':v!==0&&Math.abs(v)<10**-n?String(+v.toPrecision(4)):v.toLocaleString('ko-KR',{maximumFractionDigits:n})
+const icon=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>'
+const table=(head,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+head.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const option=(v,text,on=false)=>'<option value="'+esc(v)+'"'+(on?' selected':'')+'>'+esc(text)+'</option>'
+const badge=(s,kind='')=>'<span class="badge '+kind+'">'+esc(s)+'</span>'
+const nextIcon=icon('next')
+const freshPage='<!doctype html>\n'+document.documentElement.outerHTML
+const dlg=$('drawer')
+let input,config,model,groups=[],historyList=[],dirty=false
+const status=r=>r.reason?'excluded':r.issues.length?'issue':'ok'
+const labelFor=k=>definitions.find(d=>d[0]===k)?.[1]??config.metrics?.[k]?.name??k
+const samePosition=r=>r.scope+'|'+r.locator+'|'+r.label
+const allChecks=()=>model.sections.flatMap((s,i)=>s.checks.map(c=>({...c,scope:s.scope,i})))
+function error(message){
+ const el=dlg.open?$('warning'):$('error')
+ el.textContent=message;el.hidden=!message
+}
+function modal(title,content,foot=''){
+ $('dlgtitle').textContent=title
+ $('body').innerHTML=content
+ $('foot').innerHTML=foot
+ $('warning').hidden=true
+ $('body').scrollTop=0
+ if(!dlg.open)dlg.showModal()
+}
+$('close').onclick=()=>dlg.close()
+dlg.onclose=()=>{if(!dlg.open)$('body').replaceChildren()}
+function download(name,content,mime='application/json'){
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}))
- a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.href=URL.createObjectURL(new Blob([typeof content==='string'?content:JSON.stringify(content,null,2)],{type:mime}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-let input,config,model
-$('intent').textContent=intent
-$('code').textContent=transformText
-$('print').onclick=()=>window.print()
-$('sample').innerHTML=bundles.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('')
-function open(data){
- input=data
- $('config').value=JSON.stringify(input.config??{},null,2)
- render()
+function renderData(next,settings,remember=true,message=''){
+ const result=transform(next.data,settings)
+ if(remember){
+  historyList.push({name:input.name,config})
+  if(historyList.length>25)historyList.shift()
+ }else historyList=[]
+ input=next;config=settings;model=result;dirty=remember
+ if(dlg.open)dlg.close()
+ $('error').hidden=true
+ render(message)
 }
-$('sample').onchange=()=>open(bundles[Number($('sample').value)])
-$('file').onchange=async e=>{
- const f=e.target.files[0];if(!f)return
- e.target.value='';$('sample').selectedIndex=-1
- open({name:f.name,text:await f.text()})
+function edit(settings,msg){
+ try{renderData(input,settings,true,msg)}catch(e){error(e.message)}
 }
-$('apply').onclick=render
-$('config').oninput=()=>{$('output').innerHTML='';$('error').textContent='규칙 변경 중 · 적용 후 보고서를 확인하세요.'}
-$('rules').onclick=()=>{try{download('mapping.json',JSON.parse($('config').value))}catch(e){$('error').textContent=e.message}}
-$('rulefile').onchange=async e=>{
- const f=e.target.files[0];if(!f)return
- $('config').value=await f.text();e.target.value='';render()
+function render(message){
+ $('notice').textContent=message
+ $('undo').hidden=!historyList.length
+ $('save').innerHTML=icon('save')+(dirty?'변경 저장':'작업 저장')
+ const [name,...other]=input.name.split(' · ')
+ $('title').innerHTML=esc(name)+(other.length?'<small>'+esc(other.join(' · '))+'</small>':'')
+ $('sample').hidden=bundles.length===1&&!input.custom
+ $('sample').value=input.example??''
+ const records=model.records,first=model.sections[0],years=first.years
+ const latest=years.at(-1)
+ const cards=['sales','ebit','profit'].filter(k=>first.cells.has(latest+'/'+k))
+ if(!cards.length)cards.push(...first.lines.filter(([k])=>first.cells.has(latest+'/'+k)).slice(0,3).map(([k])=>k))
+ const summary=cards.map(k=>{
+  const line=years.map(y=>first.cells.get(y+'/'+k)?.value)
+  const v=line.at(-1),prev=first.cells.get((+latest-1)+'/'+k)?.value
+  const pct=prev>0?(v/prev-1)*100:null
+  const diff=pct==null?'전년 비교 불가':'전년 대비 '+(pct>0?'+':'')+num(pct,1)+'%'
+  const spark=line.length>1&&line.every(Number.isFinite)?sparkline(line):''
+  return '<button class="kpi" data-key="'+esc(k)+'" data-year="'+latest+'" data-section="0"><span>'+(model.sections.length>1?esc(first.scope)+' · ':'')+latest+' '+esc(labelFor(k))+'</span><strong>'+num(v)+'<i>'+esc(first.cells.get(latest+'/'+k).target)+'</i></strong><small class="'+(pct<0?'negative':pct>0?'positive':'')+'">'+diff+'</small>'+spark+'</button>'
+ }).join('')
+ const sheets=model.sections.map((s,i)=>{
+  const units=new Set(s.lines.map(([,v])=>v.unit).filter(u=>u!=='%'))
+  const unit=units.size===1?[...units][0]:''
+  const lines=s.lines.map(([k,spec])=>[
+   esc(spec.name)+(spec.unit===unit?'':' <small>('+esc(spec.unit)+')</small>'),
+   ...s.years.map(y=>'<button class="num" data-section="'+i+'" data-key="'+esc(k)+'" data-year="'+y+'">'+num(s.cells.get(y+'/'+k)?.value)+'</button>')
+  ])
+  return '<section class="panel"><div class="bar"><h2>'+esc(s.scope||'범위 미지정')+' 실적</h2><span class="muted">'+(unit?'단위 '+esc(unit)+' · ':'')+'숫자를 눌러 원문 확인</span></div>'+
+   (s.years.length&&lines.length?table(['항목',...s.years.map(y=>y+'년')],lines,'fin'):'<p class="pad">자료 설정에서 연도와 항목 열을 확인하세요.</p>')+
+   (s.lines.some(([k])=>s.years.some(y=>!s.cells.has(y+'/'+k)))?'<p class="note">— 는 사용할 값이 없어 계산에서 빠진 항목입니다.</p>':'')+'</section>'
+ }).join('')
+ const ok=records.filter(r=>status(r)==='ok').length,excluded=records.filter(r=>r.reason).length
+ groups=reviewGroups()
+ const checks=allChecks(),total=records.length
+ const side='<aside class="column side"><section class="panel review"><div class="pad"><h2>확인할 항목 '+badge(groups.length+'개',groups.length?'warn':'')+'</h2>'+
+ '<p class="hint">'+(groups.length?'같은 문제는 여러 해를 묶어 표시합니다.':'남은 입력 오류가 없습니다. 원문 대조는 별도입니다.')+'</p></div><div id="queue"></div></section>'+
+ '<section class="panel pad"><div class="bar"><h2>자료 반영 현황</h2><button class="link" id="all">원본 보기</button></div>'+
+ '<div class="track"><span style="width:'+100*ok/total+'%"></span><i style="width:'+100*(total-ok-excluded)/total+'%"></i></div>'+
+ '<div class="statline"><span>보고서 반영</span><b>'+ok+' / '+total+'개 값</b></div><div class="statline"><span>검토 대기</span><b class="bad">'+(total-ok-excluded)+'개 값</b></div>'+
+ '<div class="statline"><span>직접 제외</span><b>'+excluded+'개 값</b></div></section>'+
+ '<section class="panel"><div class="bar"><h2>계산 검증</h2><button id="checks" class="link">검증식 보기</button></div><div class="row pad" style="padding-top:0">'+
+ ['일치','불일치','미검증'].map((s,i)=>badge(s+' '+checks.filter(c=>c.state===s).length,['','warn','gray'][i])).join('')+'</div>'+
+ '<p class="note">필요한 값이 빠진 검증식은 미검증으로 남깁니다.</p></section></aside>'
+ $('output').innerHTML='<button id="jump" class="todo" '+(!groups.length?'hidden':'')+'>확인할 항목 '+groups.length+'개 보기 '+nextIcon+'</button><div class="column">'+(cards.length?'<section class="panel" id="summary" style="grid-template-columns:repeat('+cards.length+',minmax(0,1fr))">'+summary+'</section>':'')+sheets+
+ (config.invert?.length?'<p class="muted">부호 반전 적용 · '+config.invert.map(k=>esc(labelFor(k))).join(', ')+'</p>':'')+'</div>'+side+
+ '<section class="panel" id="audit"><div class="bar"><h2>원본 전체 <small id="total"></small></h2><div class="row"><select id="filter" aria-label="반영 상태"><option value="all">전체</option><option value="issue">검토 대기</option><option value="ok">보고서 반영</option><option value="excluded">직접 제외</option></select><input type="search" id="query" aria-label="원본 검색" placeholder="연도, 계정, 출처 검색"></div></div><div id="ledger"></div></section>'
+ for(const row of document.querySelectorAll('.fin tr'))if(['sales','ebit','profit'].includes(row.querySelector('button')?.dataset.key))row.classList.add('key')
+ $('jump').onclick=()=>document.querySelector('.review').scrollIntoView()
+ renderQueue()
+ $('checks').onclick=()=>showChecks(checks)
+ $('filter').onchange=$('query').oninput=()=>ledger()
+ $('all').onclick=()=>{$('filter').value='all';$('query').value='';ledger();$('audit').scrollIntoView()}
+ ledger()
 }
-function render(){
- $('output').innerHTML='';$('error').textContent=''
- try{
-  config=JSON.parse($('config').value)
-  model=transform(parse(input.text),config)
-  const {records,sections}=model
-  const count=records.filter(r=>r.issues.length).length
-  const checks=sections.flatMap(s=>s.checks)
-  const failed=checks.filter(c=>c.state==='불일치').length
-  const missing=sections.reduce((n,s)=>n+s.missing.length,0)
-  const stats=[['반영 / 전체',(records.length-count)+' / '+records.length],['검토할 값',count],['필수값 부재',missing],['대사 불일치',failed],['대사 미검증',checks.filter(c=>c.state==='미검증').length]]
-  let out='<h1>'+esc(input.name)+'</h1><div id="summary">'+stats.map(([l,n])=>'<div>'+l+'<b>'+n+'</b></div>').join('')+'</div>'+
-   (config.invert?.length?'<p><b>비용 부호 반전</b>　'+esc(config.invert.join(' · '))+'</p>':'')+
-   '<p>점선 숫자로 원본과 계산식을 확인하세요. —는 계산에 사용할 값이 없다는 뜻입니다. 자동 대사는 원문 확인이나 사용자 승인을 대신하지 않습니다.</p>'
-  for(const [i,s] of sections.entries()){
-   out+='<h2>'+esc(s.scope||'범위 미지정')+'　/　연간 실적</h2>'
-   out+=table(['계정',...s.years,'단위'],s.lines.map(([k,spec])=>[esc(spec.name),...s.years.map(y=>{
-    const cell=s.cells.get(y+'/'+k)
-    return '<button class="num" data-section="'+i+'" data-key="'+esc(k)+'" data-year="'+y+'">'+num(cell?.value)+'</button>'
-   }),esc(spec.unit)]))
-   if(s.missing.length)out+='<p class="bad">필수값 부재　'+esc(s.missing.join(' · '))+'</p>'
-   out+='<details '+(s.checks.some(c=>c.state==='불일치')?'open':'')+'><summary>재무제표 대사 · 차이 단위 억원</summary>'+table(['연도','검증식','차이','결과'],s.checks.map(c=>[c.year,c.name,c.gap==null?'—':Number(c.gap.toPrecision(7)),c.state]))+'</details>'
-  }
-  $('output').innerHTML=out+'<div id="audit"><h2>입력 감사　/　검토 필요 항목 우선</h2><div class="row"><select id="filter"><option value="issue">검토 필요</option><option value="all">전체</option><option value="ok">반영</option></select><input type="search" id="query" placeholder="연도 · 원문명 · 표준 키"><button id="export">근거 JSON ↓</button><span id="total"></span></div><div id="ledger"></div></div>'
-  $('filter').value=count?'issue':'all'
-  $('filter').onchange=$('query').oninput=ledger
-  $('export').onclick=()=>download('evidence.json',{name:input.name,config,intent,code:transformText,records,checks,missing:sections.map(s=>[s.scope,s.missing])})
-  ledger()
- }catch(e){$('error').textContent='보고서 중지 · '+e.message;$('setup').open=true}
+function sparkline(line){
+ const max=Math.max(...line),min=Math.min(...line)
+ const pts=line.map((v,i)=>[3+66*i/(line.length-1),max===min?15:26-21*(v-min)/(max-min)])
+ return '<svg viewBox="0 0 72 32" aria-hidden="true"><path fill="#dff1ea" d="M3 31 L'+pts.join(' ')+' L69 31 Z"/><polyline stroke="#368775" stroke-width="1.9" fill="none" points="'+pts.join(' ')+'"/><circle r="2.6" cx="69" cy="'+pts.at(-1)[1]+'" fill="#116955"/></svg>'
 }
-function ledger(){
+function ledger(limit=100){
  const q=$('query').value.toLowerCase(),filter=$('filter').value
  const rows=[]
+ let count=0
  model.records.forEach((r,i)=>{
-  if(filter!=='all'&&(filter==='issue')!==!!r.issues.length)return
-  if(![r.year,r.scope,r.label,r.key,r.locator,...r.issues].join(' ').toLowerCase().includes(q))return
-  rows.push(['<button class="num" data-index="'+i+'">'+esc(r.issues.join(' · ')||'반영')+'</button>',...[
-   r.scope,r.year,r.label,r.key||'—',r.raw,r.unit,num(r.value),r.target,r.locator].map(esc)])
+  if(filter!=='all'&&filter!==status(r))return
+  if(![r.year,r.scope,r.label,r.key,labelFor(r.key),r.locator,r.source,r.reason,...r.issues].join(' ').toLowerCase().includes(q))return
+  if(++count>limit)return
+  rows.push(['<button data-index="'+i+'">'+esc(r.reason?'직접 제외':r.issues.join(' · ')||'반영')+'</button>',...[
+   r.scope,r.year,r.label,r.key?labelFor(r.key):'—',r.raw,r.unit,num(r.value),r.target,r.locator].map(esc)])
  })
- $('total').textContent=rows.length+'건'
- $('ledger').innerHTML=table(['상태','범위','연도','원문명','표준 키','원본','단위','환산값','단위','위치'],rows)
-}
-function show(list,description){
- const d=$('drawer')
- const choices=[...definitions.map(([k,label])=>[k,label]),...Object.entries(config.metrics??{}).map(([k,v])=>[k,v.name])]
- const options=choices.map(([k,label])=>'<option value="'+esc(k)+'">'+esc(label+' · '+k)+'</option>').join('')
- const selectors=new Map()
- function choose(r){
-  const ruleKey=r.scope+'|'+r.locator+'|'+r.label
-  if(selectors.has(ruleKey))return ''
-  const id=selectors.size
-  selectors.set(ruleKey,id)
-  return '<div class="row"><select data-assign="'+id+'" aria-label="표준 계정 선택"><option value="">표준 계정 선택</option><option value="!reset">개별 지정 해제</option>'+options+'</select><button data-bind="'+id+'">이 위치에 적용</button></div>'
- }
- d.innerHTML='<button id="close">닫기 ×</button><h2>'+esc(description)+'</h2>'+(!list.length?'<p>해당 표준 계정에 연결된 입력이 없습니다.</p>':'')+list.map(r=>{
-  const src=/^https?:\/\//i.test(r.source)?'<a rel="noreferrer" target="_blank" href="'+esc(r.source)+'">원문 열기 ↗</a>':esc(r.source)
-  return '<article><b>'+esc(r.scope+' · '+r.year+' · '+r.label)+'</b><p>'+esc(r.locator)+' · 입력 행 '+r.index+'　'+src+'</p><p>앞 행　'+esc(model.records.find(t=>t.index===r.index-1&&t.year===r.year)?.label??'—')+'</p><p>정리 후　'+esc(r.normalized)+'<br>'+esc(r.rule)+' → '+esc(r.key||'미매핑')+'</p><p>'+esc(r.raw)+' '+esc(r.unit)+' × '+(r.factor??'—')+(r.sign===-1?' × (−1, 부호 규칙)':'')+' → '+(r.value??'—')+' '+esc(r.target)+'</p><p class="bad">'+esc(r.issues.join(' · '))+'</p><small>개별 규칙 키　'+esc(r.scope+'|'+r.locator+'|'+r.label)+'</small>'+choose(r)+'</article>'
- }).join('')+'<h2>전처리 의도</h2><p>'+esc(intent)+'</p>'
- d.onclick=e=>{
-  const id=e.target.dataset.bind
-  if(id===undefined)return
-  const k=d.querySelector('[data-assign="'+id+'"]').value
-  if(!k)return
-  const alias=[...selectors.keys()][Number(id)]
-  config.aliases??={}
-  if(k==='!reset')delete config.aliases[alias]
-  else config.aliases[alias]=k
-  $('config').value=JSON.stringify(config,null,2)
-  d.close()
-  render()
-  $('error').textContent='매핑 변경 적용 · 같은 범위, 위치, 원문명의 모든 연도에 적용됩니다. 재사용하려면 규칙 저장을 누르세요.'
- }
- $('close').onclick=()=>d.close();d.showModal();d.scrollTop=0
+ $('total').textContent='· '+count+'개 값'
+ $('ledger').innerHTML=table(['상태','범위','연도','원문명','보고서 항목','원본','단위','환산값','단위','위치'],rows)+(count>limit?'<button id="moreRows">다음 100개 보기</button>':'')
+ if($('moreRows'))$('moreRows').onclick=()=>ledger(limit+100)
 }
 $('output').onclick=e=>{
- const {index,section,key,year}=e.target.dataset
+ const el=e.target.closest('button')
+ if(!el)return
+ const {index,section,key,year,group}=el.dataset
+ if(group!=null)return openGroup(groups[group])
  if(index!=null){
-  const r=model.records[index]
-  show(model.records.filter(t=>t.scope===r.scope&&(r.issues.includes('중복 후보')?t.year===r.year&&t.key===r.key:t.label===r.label&&t.key===r.key)),'입력 근거 · 동일 규칙 묶음')
- }else if(section!=null){
+  const row=model.records[index]
+  const group=groups.find(g=>g.records.includes(row))
+  return group?openGroup(group):showEvidence([row],'원본 확인')
+ }
+ if(section!=null){
   const s=model.sections[section],deps=s.cells.get(year+'/'+key)?.inputs??[key]
-  show(model.records.filter(r=>r.scope===s.scope&&r.year===year&&deps.includes(r.key)),key==='!margin'?'영업이익 ÷ 매출액 × 100':year+' · '+key)
+  const rows=model.records.filter(r=>r.scope===s.scope&&r.year===year&&deps.includes(r.key))
+  if(!rows.length)return missingInfo(s.scope,key,[year])
+  showEvidence(rows,key==='!margin'?'영업이익 ÷ 매출액 × 100':year+'년 '+labelFor(key))
  }
 }
-open(bundles[0])
 
-</script></html>
+const issueLabel={'미매핑':'항목 선택','결측':'빈 값','중복 후보':'중복 후보','단위 확인':'단위 확인','연도 확인':'연도 확인','숫자 형식':'숫자 확인','범위 누락':'범위 확인','출처 누락':'출처 확인'}
+function reviewGroups(){
+ const groups=new Map()
+ function add(id,item,y,r){
+  const k=JSON.stringify(id)
+  if(!groups.has(k))groups.set(k,{...item,years:new Set(),records:[]})
+  const g=groups.get(k)
+  if(y)g.years.add(y)
+  if(r)g.records.push(r)
+ }
+ for(const c of allChecks())if(c.state==='불일치')add(['check',c.scope,c.name],{check:c,title:c.name,scope:c.scope,kind:'금액 차이'},c.year)
+ for(const r of model.records){
+  if(status(r)!=='issue')continue
+  const dup=r.issues.includes('중복 후보')
+  const reason=dup?'중복 후보':r.issues[0]
+  add(['row',r.scope,dup?r.key:r.label,reason,r.unit],{scope:r.scope,title:dup?labelFor(r.key):r.label||'계정명 없음',kind:issueLabel[reason],priority:dup?1:3},r.year,r)
+ }
+ for(const s of model.sections)for(const m of s.missing){
+  const [y,k]=m.split('/')
+  if(!model.records.some(r=>r.scope===s.scope&&r.key===k&&r.year===y&&status(r)==='issue'))
+   add(['missing',s.scope,k],{scope:s.scope,missing:k,title:labelFor(k),kind:'필수값 없음',priority:2},y)
+ }
+ return [...groups.values()].sort((a,b)=>(a.priority??0)-(b.priority??0))
+}
+function renderQueue(expanded=false){
+ $('queue').innerHTML=groups.slice(0,expanded?groups.length:5).map((g,i)=>
+  '<button class="todo" data-group="'+i+'"><span><span class="mainline">'+esc(g.title)+'</span><small>'+badge(g.kind,'warn')+' '+esc(g.scope)+' · '+(g.years.size>1?g.years.size+'개 연도':esc([...g.years][0]||'연도 없음'))+'</small></span>'+nextIcon+'</button>'
+ ).join('')+(groups.length>5?'<button id="expand" class="todo">'+(expanded?'접기':(groups.length-5)+'개 더 보기')+'</button>':'')
+ if($('expand'))$('expand').onclick=()=>renderQueue(!expanded)
+}
+function openGroup(g){
+ if(g.check)return showChecks(allChecks().filter(c=>c.scope===g.scope&&c.name===g.title))
+ if(g.missing)return missingInfo(g.scope,g.missing,[...g.years])
+ showEvidence(g.records,g.title)
+}
+function showChecks(checks){
+ const rows=checks.map((c,i)=>{
+  const cells=model.sections[c.i].cells
+  const absent=c.keys.filter(k=>!cells.has(c.year+'/'+k))
+  return [esc(c.scope),c.year,'<button data-check="'+i+'">'+esc(c.name)+'</button>',c.gap==null?'—':c.state==='일치'?'0':num(c.gap,8),badge(c.state,c.state==='불일치'?'warn':c.state==='미검증'?'gray':'')+(absent.length?' '+esc(absent.map(labelFor).join(', '))+' 없음':'')]
+ })
+ modal('계산 검증','<p>검증식을 누르면 계산에 사용한 값을 볼 수 있습니다. 차이가 1원 미만이면 일치로 표시합니다.</p>'+table(['범위','연도','검증식','차이 (억원)','검증 결과'],rows),'<button id="signs">비용 부호 설정</button>')
+ $('signs').onclick=()=>setup(input,config,true,'sign')
+ for(const el of dlg.querySelectorAll('[data-check]'))el.onclick=()=>{
+  const c=checks[el.dataset.check]
+  const list=model.records.filter(r=>r.scope===c.scope&&r.year===c.year&&c.keys.includes(r.key))
+  if(list.length)showEvidence(list,c.name)
+  else error('이 검증식에 사용할 입력이 없습니다.')
+ }
+}
+function missingInfo(scope,k,years){
+ modal(labelFor(k)+' 입력 필요','<p>'+esc(scope)+' · '+esc(years.join(', '))+'년에 사용할 값이 없습니다.</p><p>원본에 다른 이름으로 있는 경우 해당 행을 눌러 연결하세요. 원본에도 없다면 결측으로 남겨두세요.</p>',
+ '<button id="optional">필수 항목 설정</button><button class="primary" id="find">원본에서 찾기</button>')
+ $('optional').onclick=()=>setup(input,config,true,'required')
+ $('find').onclick=()=>{dlg.close();$('all').click();$('query').focus()}
+}
+function showEvidence(list,title){
+ const locations=[...new Map(list.map(r=>[samePosition(r),r])).values()]
+ const all=model.records
+ const blocks=locations.map((r,i)=>{
+  const same=all.filter(t=>samePosition(t)===samePosition(r))
+  const prev=all.find(t=>t.index===r.index-1&&t.year===r.year)
+  const url=/^https?:\/\//i.test(r.source)?'<a target="_blank" rel="noreferrer" href="'+esc(r.source)+'">원문 열기 ↗</a>':esc(r.source||'출처 없음')
+  const years=same.map(t=>[list.length===1&&t===list[0]?'<b>'+esc(t.year)+' ◀</b>':esc(t.year),esc(t.raw??'—')+' '+esc(t.unit),t.value==null?'—':num(t.value,10)+' '+esc(t.target),esc(t.reason?'직접 제외':t.issues.join(' · ')||'반영')])
+  return '<article><h3>'+esc(r.label||'계정명 없음')+'</h3><p class="hint">'+esc(r.scope)+' · '+esc(r.locator)+' · '+url+'</p>'+
+   (prev?'<p class="hint">바로 앞 행　'+esc(prev.label)+'</p>':'')+
+   table(['연도','원본','보고서','상태'],years)+
+   '<p>'+esc(r.rule)+' → <b>'+esc(r.key?labelFor(r.key):'항목 미지정')+'</b></p>'+
+   (r.reason?'<p class="bad">제외 사유　'+esc(r.reason)+'</p>':'')+
+   '<p class="hint">환산 배율 '+(r.factor??'미정')+(r.sign===-1?' × (−1, 부호 규칙)':'')+'</p>'+
+   '<div class="row" style="margin:12px 0"><button data-edit="'+i+'">'+(r.reason?'제외 취소':r.key?'연결 변경':'보고서 항목 선택')+'</button>'+
+   (!r.reason?'<button data-skip="'+i+'">이 위치 제외</button>':'')+'</div></article>'
+ }).join('')
+ modal(title,(list.some(r=>r.issues.includes('중복 후보'))?'<p>같은 이름의 항목은 원문의 위치와 앞 행을 확인하세요. 중복 후보를 하나로 좁혀야 값이 반영됩니다.</p>':'')+blocks+
+ '<details><summary>전처리 의도</summary><p>'+esc(intent)+'</p></details>',
+ '<button id="adjust">열·단위 설정</button><button id="done" class="primary">확인</button>')
+ $('done').onclick=()=>dlg.close()
+ $('adjust').onclick=()=>setup(input,config,true)
+ for(const btn of dlg.querySelectorAll('[data-edit]'))btn.onclick=()=>{
+  const r=locations[btn.dataset.edit]
+  if(r.reason){
+   const cfg=structuredClone(config)
+   delete cfg.exclude[samePosition(r)]
+   edit(cfg,'제외를 취소하고 중복 여부를 다시 검사했습니다.')
+  }else bind(r,false)
+ }
+ for(const btn of dlg.querySelectorAll('[data-skip]'))btn.onclick=()=>bind(locations[btn.dataset.skip],true)
+}
+function bind(r,skip){
+ const pos=samePosition(r),scopeName=r.scope+'|'+r.label
+ const same=model.records.filter(t=>samePosition(t)===pos)
+ const similar=model.records.filter(t=>t.scope===r.scope&&t.label===r.label&&!t.reason&&!Object.hasOwn(config.aliases??{},samePosition(t)))
+ const choices=[...definitions.map(([k,label])=>[k,label]),...Object.entries(config.metrics??{}).map(([k,v])=>[k,v.name])]
+ const canGroup=!skip&&!Object.hasOwn(config.aliases??{},pos)&&similar.length>same.length&&
+  new Set(similar.map(t=>t.year)).size===similar.length&&similar.every(t=>t.unit===r.unit)
+ const form=skip?'<label>제외 사유<input id="reason" placeholder="예: 총포괄이익 귀속액으로 순이익과 중복"></label>':
+  '<div class="grid"><label>적용 범위<select id="range">'+(canGroup?option('scope','같은 범위와 이름 전체'):'')+option('row','이 위치만')+'</select></label>'+
+  '<label>보고서 항목<select id="target">'+option('','항목 선택')+option('!new','＋ 새 지표 만들기')+choices.map(([k,l])=>option(k,l,k===r.key)).join('')+option('!reset','직접 지정 해제')+'</select></label></div>'+
+  '<div id="newMetric" class="grid" hidden><label>표시 이름<input id="newName" value="'+esc(r.label)+'"></label><label>표시 단위<input id="newUnit" value="'+esc(r.unit)+'"></label></div>'
+ modal(skip?'보고서에서 제외':'보고서 항목 연결','<p>'+esc(r.scope)+'　/　<b>'+esc(r.label)+'</b>　/　'+esc(r.locator)+'</p>'+form+'<div class="box" id="impact"></div>',
+ '<button id="back">이전</button><button id="bind" class="primary">'+(skip?'사유를 남기고 제외':'적용')+'</button>')
+ $('back').onclick=()=>showEvidence([r],r.label)
+ function impact(){
+  const list=$('range')?.value==='scope'?similar:same
+  $('impact').textContent=list.length+'개 값에 적용 · '+[...new Set(list.map(t=>t.year))].join(', ')+'년'
+  if(!skip)$('newMetric').hidden=$('target').value!=='!new'
+ }
+ if(!skip)$('range').onchange=$('target').onchange=impact
+ impact()
+ $('bind').onclick=()=>{
+  const cfg=structuredClone(config)
+  if(skip){
+   const reason=$('reason').value.trim()
+   if(!reason)return error('제외하는 이유를 입력하세요.')
+   cfg.exclude={...cfg.exclude,[pos]:reason}
+  }else{
+   let key=$('target').value
+   if(!key)return error('보고서에 표시할 항목을 선택하세요.')
+   if(key==='!new'){
+    const name=$('newName').value.trim(),unit=$('newUnit').value.trim()
+    if(!name||!unit)return error('이름과 표시 단위를 입력하세요.')
+    if(choices.some(([,l])=>l===name))return error('같은 이름의 지표가 있습니다. 기존 항목을 선택하세요.')
+    let n=1
+    while(Object.hasOwn(cfg.metrics??{},'custom'+n))n++
+    key='custom'+n
+    cfg.metrics={...cfg.metrics,[key]:{name,unit}}
+   }
+   const rule=$('range').value==='scope'?scopeName:pos
+   cfg.aliases={...cfg.aliases,[rule]:key}
+   if(key==='!reset'){
+    if(!Object.hasOwn(cfg.aliases,rule))return error('이 범위에 직접 지정한 규칙이 없습니다. 보고서에서 빼려면 이전 화면에서 이 위치 제외를 선택하세요.')
+    delete cfg.aliases[rule]
+   }
+  }
+  edit(cfg,skip?'원본과 제외 사유를 보존했습니다.':'규칙을 적용하고 단위와 중복을 다시 검사했습니다.')
+ }
+}
+
+const fieldsUI={label:'항목명',year:'연도',value:'금액 또는 값',scope:'범위',unit:'단위',source:'출처',locator:'원문 위치'}
+function setup(item,cfg,existing=false,focus=''){
+ const {columns,years}=guessFields(item.data)
+ const rows=item.data.rows
+ const choices=Object.keys(fieldsUI).filter(k=>!years.length||!['year','value'].includes(k))
+ const titles={scope:'연결, 별도, 국내 사업 등',unit:'원, 백만원, 억원, 개 등',source:'공시명, 파일명 또는 URL'}
+ const units=['원','천원','백만원','억원','주','개','%']
+ function field(k){
+  const current=cfg.fields?.[k]===null?'':cfg.fields?.[k]??(columns.includes(k)?k:'')
+  const fixed=Object.hasOwn(titles,k)
+  const fallback=(cfg.fields?.[k]===null?cfg.defaults?.[k]:item.data.defaults?.[k]??cfg.defaults?.[k])??''
+  return '<div><label>'+fieldsUI[k]+'<select id="col-'+k+'">'+option('',fixed?'직접 입력':k==='locator'?'입력 행 번호':'열 선택')+
+    columns.map(c=>option(c,c,current===c)).join('')+'</select></label>'+
+    (fixed?'<div id="fixedBox-'+k+'"><input id="fixed-'+k+'" aria-label="'+fieldsUI[k]+' 직접 입력" placeholder="'+titles[k]+'" value="'+esc(fallback)+'" list="opts-'+k+'">'+
+    (k==='source'?'':'<div class="quick">'+(k==='unit'?['원','백만원','억원']:['연결','별도']).map(v=>'<button data-field="'+k+'">'+v+'</button>').join('')+'</div>')+'</div>':'')+'</div>'
+ }
+ const rules=[...definitions.map(d=>[d[0],d[1]]),...Object.entries(cfg.metrics??{}).map(([k,v])=>[k,v.name])]
+ const checks=(name,list,values)=>'<div class="checks">'+list.map(([k,l])=>'<label><input type="checkbox" name="'+name+'" value="'+esc(k)+'" '+(values.includes(k)?'checked':'')+'>'+esc(l)+'</label>').join('')+'</div>'
+ const header=[...columns,...years]
+ const preview=table(header,rows.slice(0,3).map(row=>header.map(k=>esc(row[k]))))
+ modal(existing?'자료 설정':'열과 단위 확인',
+ '<p class="muted">'+rows.length+'행 · '+(years.length?esc(years.join(', '))+' 연도 열':'한 행에 값 하나')+' · 원본 미리보기</p>'+preview+
+ '<label>보고서 이름<input id="name" value="'+esc(item.name)+'"></label>'+
+ '<div class="grid">'+choices.map(field).join('')+'</div>'+
+ '<datalist id="opts-scope"><option>연결</option><option>별도</option></datalist><datalist id="opts-unit">'+units.map(u=>option(u,u)).join('')+'</datalist>'+
+ '<p class="hint">출처에 파일명을 사용하면 원본 링크 없이 파일명으로 기록합니다. 금액은 억원으로 환산합니다.</p>'+
+ '<details id="required"><summary>필수 항목 선택</summary><p class="hint">값이 없을 때 경고할 항목을 고르세요. 일반 지표만 분석할 때는 선택을 해제할 수 있습니다.</p>'+
+ '<button class="link" id="none">모두 해제</button>'+checks('required',rules,cfg.required??['sales','ebit','profit'])+'</details>'+
+ '<details id="sign"><summary>비용 부호 반전</summary><p class="hint">음수로 표시된 비용을 양의 지출 기준으로 바꿉니다. 선택한 지표의 모든 연도와 범위에 적용됩니다.</p>'+
+ checks('invert',rules.filter(([k])=>['cost','sga','tax','otherCost','financeCost',...(cfg.invert??[])].includes(k)),cfg.invert??[])+'</details>',
+ '<button id="loadConfig">저장한 규칙 열기</button><input id="rulefile" type="file" hidden accept=".json"><button class="primary" id="apply">'+(existing?'변경 적용':'보고서 만들기')+'</button>')
+ for(const k of Object.keys(titles)){
+  const col=$('col-'+k)
+  col.onchange=()=>$('fixedBox-'+k).hidden=!!col.value
+  col.onchange()
+ }
+ for(const el of dlg.querySelectorAll('[data-field]'))el.onclick=()=>$('fixed-'+el.dataset.field).value=el.textContent
+ $('none').onclick=()=>dlg.querySelectorAll('[name=required]').forEach(el=>el.checked=false)
+ if(focus){$(focus).open=true;$(focus).scrollIntoView({block:'start'})}
+ $('loadConfig').onclick=()=>$('rulefile').click()
+ $('rulefile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return
+  try{
+   const rule=JSON.parse(await file.text())
+   if(!existing&&rule.defaults?.source)rule.defaults.source=cfg.defaults?.source??''
+   transform(item.data,rule)
+   setup(item,{...rule,fields:{...guessFields(item.data).fields,...rule.fields}},existing)
+  }catch(err){error('규칙 확인 · '+err.message)}
+ }
+ $('apply').onclick=()=>{
+  const name=$('name').value.trim()
+  if(!name)return error('보고서 이름을 입력하세요.')
+  const fields={},defaults={},selected=new Set()
+  for(const k of choices){
+   const v=$('col-'+k).value
+   if(v){
+    if(selected.has(v))return error('같은 열이 두 번 선택됐습니다. '+v)
+    fields[k]=v;selected.add(v)
+   }else{
+    if(k!=='locator'){
+     const value=$('fixed-'+k)?.value.trim()
+     if(!value){($('fixed-'+k)||$('col-'+k)).focus();return error('입력이 필요합니다 · '+fieldsUI[k])}
+     defaults[k]=value
+    }
+    fields[k]=null
+   }
+  }
+  const values=k=>Array.from(dlg.querySelectorAll('[name="'+k+'"]:checked'),el=>el.value)
+  const next={...cfg,fields,defaults,invert:values('invert'),required:values('required')}
+  if(!existing&&Object.keys(next.exclude??{}).length&&!confirm('불러온 규칙에 직접 제외한 위치가 있습니다. 이 자료에도 제외를 적용할까요? 취소하면 제외 없이 진행합니다.'))delete next.exclude
+  try{
+   if(!existing&&!canLeave())return
+   renderData({...item,name},next,existing,'자료 설정을 적용했습니다. 숫자를 누르면 원문과 변환 내역이 열립니다.')
+   if(!existing){dirty=true;window.scrollTo(0,0)}
+  }catch(e){error(e.message)}
+ }
+}
+function canLeave(){return !dirty||confirm('저장하지 않은 변경 내용이 사라집니다. 자료를 바꿀까요?')}
+function ingest(text,name,pasted=false){
+ const data=parsePaste(text)
+ const {fields}=guessFields(data)
+ const cfg={fields,defaults:{}}
+ if(!fields.source&&!data.defaults?.source&&!pasted)cfg.defaults.source=name
+ const item={name,text,data,custom:true}
+ setup(item,cfg)
+}
+function pasteDialog(){
+ modal('엑셀 표 붙여넣기','<p>열 이름을 포함해 한 기업의 표를 복사하세요. 연도별 표와 한 행에 한 값이 있는 표 모두 가능합니다.</p>'+
+ '<textarea id="clipboard" rows="7" aria-label="복사한 표" placeholder="항목&#9;2024&#9;2025&#10;매출액&#9;1,200&#9;1,500&#10;영업이익&#9;120&#9;180"></textarea>',
+ '<button class="primary" id="read">다음 · 표 확인</button>')
+ $('clipboard').focus()
+ $('read').onclick=()=>{
+  try{ingest($('clipboard').value,'붙여넣은 표',true)}catch(e){error(e.message)}
+ }
+}
+async function loadFile(file){
+ if(!file)return
+ try{
+  if(/\.xlsx?$/i.test(file.name))throw Error('엑셀에서 제목 행까지 복사해 표 붙여넣기를 사용하세요.')
+  const text=await file.text()
+  if(/\.html$/i.test(file.name)){
+   const payload=text.match(/<script id="payload" type="application\/json">([\s\S]*?)<\/script>/)?.[1]
+   if(!payload)throw Error('작업 저장으로 받은 HTML을 열어주세요.')
+   const [item]=JSON.parse(payload)
+   if(typeof item?.name!=='string'||typeof item.text!=='string')throw Error('작업 파일의 자료가 없습니다.')
+   if(canLeave())renderData({name:item.name,text:item.text,data:parsePaste(item.text),custom:true},item.config??{},false,'저장한 원본과 규칙을 불러왔습니다.')
+  }else{
+   if(text.includes('\uFFFD'))throw Error('문자 인코딩을 확인하세요. CSV를 UTF-8로 저장하거나 엑셀에서 표를 복사하세요.')
+   ingest(text,file.name)
+  }
+ }catch(e){error('파일을 열 수 없습니다. '+e.message)}
+}
+function openSample(i){
+ const b=bundles[i]
+ renderData({name:b.name,text:b.text,data:parsePaste(b.text),example:i},b.config??{},false)
+}
+$('sample').innerHTML=option('','예시 열기')+bundles.map((s,i)=>option(i,'예시 · '+s.name.split(' · ')[0])).join('')
+$('sample').onchange=()=>{
+ const id=$('sample').value
+ if(id===''||!canLeave())$('sample').value=input.example??''
+ else openSample(+id)
+}
+$('settings').onclick=()=>setup(input,config,true)
+$('paste').onclick=pasteDialog
+$('upload').onclick=()=>$('file').click()
+$('file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''}
+document.addEventListener('paste',e=>{
+ if(dlg.open||e.target.closest?.('textarea,input,select'))return
+ const text=e.clipboardData.getData('text/plain')
+ if(!text.trim())return
+ e.preventDefault()
+ try{ingest(text,'붙여넣은 표',true)}catch(err){error(err.message)}
+})
+document.addEventListener('dragover',e=>{e.preventDefault();if(!dlg.open)$('dropOverlay').hidden=false})
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('dropOverlay').hidden=true})
+document.addEventListener('drop',e=>{
+ e.preventDefault();$('dropOverlay').hidden=true
+ if(dlg.open)return error('먼저 이 창을 닫고 파일을 놓으세요.')
+ if(e.dataTransfer.files.length!==1)return error('파일을 한 개씩 열어주세요.')
+ loadFile(e.dataTransfer.files[0])
+})
+$('example').onclick=()=>download('연간실적-양식.csv','\uFEFF항목,2023,2024,2025,단위,범위,출처\r\n매출액,1000,1200,1500,억원,연결,예시 결산표\r\n영업이익,100,130,180,억원,연결,예시 결산표\r\n당기순이익,80,100,140,억원,연결,예시 결산표','text/csv')
+$('undo').onclick=()=>{
+ const prev=historyList.pop()
+ if(!prev)return
+ input={...input,name:prev.name};config=prev.config;model=transform(input.data,config)
+ dirty=true;render('마지막 변경을 되돌렸습니다.')
+}
+$('save').onclick=()=>{
+ const payload=JSON.stringify([{name:input.name,text:input.text,config}]).replaceAll('<','\\u003c')
+ const doc=freshPage.replace(/(<script id="payload" type="application\/json">)[\s\S]*?(<\/script>)/,(_,start,end)=>start+payload+end)
+ download(input.name+'-작업.html',doc,'text/html;charset=utf-8')
+ dirty=false
+ $('save').innerHTML=icon('save')+'작업 저장'
+ $('notice').textContent='작업 HTML을 내려받습니다. 원본이 들어 있으니 개인 보관하세요. 다음에는 파일 열기에서 이어갈 수 있습니다.'
+}
+$('inspect').onclick=()=>{
+ modal('전처리 기준과 코드','<p>'+esc(intent)+'</p><details><summary>적용된 규칙</summary><pre>'+esc(JSON.stringify(config,null,2))+'</pre></details><details><summary>실행 코드</summary><pre>'+esc(transformText)+'</pre></details>')
+}
+$('more').onclick=()=>{
+ modal('저장 및 인쇄','<p class="muted">작업 저장으로 원본과 규칙을 한 파일에 보관할 수 있습니다.</p>'+
+ '<button class="todo" id="print">보고서 인쇄 · PDF 저장</button><button class="todo" id="rules">다른 자료에 쓸 규칙 저장</button>'+
+ '<button class="todo" id="export">검토 근거 내려받기</button><details><summary>고급 · 규칙 직접 편집</summary><textarea id="config" rows="10" aria-label="매핑 설정">'+esc(JSON.stringify(config,null,2))+'</textarea><button id="advanced">규칙 적용</button></details>')
+ $('print').onclick=()=>{dlg.close();window.print()}
+ $('rules').onclick=()=>download('mapping.json',config)
+ $('export').onclick=()=>download('evidence.json',{name:input.name,config,intent,code:transformText,records:model.records,checks:allChecks(),missing:model.sections.map(s=>[s.scope,s.missing])})
+ $('advanced').onclick=()=>{
+  try{edit(JSON.parse($('config').value),'규칙을 적용했습니다.')}catch(e){error(e.message)}
+ }
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
+openSample(0)
+
+</script>
+</body></html>

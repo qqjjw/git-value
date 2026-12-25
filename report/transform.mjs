@@ -1,7 +1,7 @@
 /* @intent 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.
 비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.
-같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */
-export function csv(text){
+직접 제외한 행은 사유와 원문을 남기고 계산과 중복 판정에서 뺀다. 같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */
+export function csv(text,delimiter=','){
  const rows=[]
  let row=[],field='',quoted=false
  for(let i=0;i<text.length;i++){
@@ -11,7 +11,7 @@ export function csv(text){
    else if(text[i+1]==='"'){field+='"';i++}
    else quoted=false
   }else if(c==='"'&&!field)quoted=true
-  else if(c===','){row.push(field);field=''}
+  else if(c===delimiter){row.push(field);field=''}
   else if(c==='\r'||c==='\n'){
    if(row.length||field)rows.push([...row,field])
    row=[];field=''
@@ -54,7 +54,7 @@ function numeric(v){
  return numeric(Number(s.replaceAll(',','')))
 }
 export function transform(table,config={}){
- const {fields={},defaults={},aliases={},metrics={},invert=[],required=['sales','ebit','profit']}=config
+ const {fields={},defaults={},aliases={},metrics={},exclude={},invert=[],required=['sales','ebit','profit']}=config
  const specs=new Map(definitions.map(([key,name])=>[key,{name,unit:'억원'}]))
  for(const [key,spec] of Object.entries(metrics)){
   if(specs.has(key)||!spec.name||!spec.unit||!/^\w[\w.-]*$/.test(key))throw Error('추가 지표 정의 확인 '+key)
@@ -63,21 +63,24 @@ export function transform(table,config={}){
  for(const k of required)if(!specs.has(k))throw Error('필수 계정 미등록 '+k)
  if(!Array.isArray(invert)||!Array.isArray(required))throw Error('invert와 required는 배열입니다.')
  for(const k of [...invert,...Object.values(aliases)])if(!specs.has(k))throw Error('표준 키 확인 '+k)
+ for(const reason of Object.values(exclude))if(typeof reason!=='string'||!reason.trim())throw Error('제외 사유가 필요합니다.')
  const records=[],buckets=new Map()
  for(const [index,row] of table.rows.entries()){
   if(!row||typeof row!=='object'||Array.isArray(row))throw Error('객체 행 필요 '+(index+1))
-  const get=k=>Object.hasOwn(row,fields[k]??k)?row[fields[k]??k]:table.defaults?.[k]??defaults[k]??''
+  const get=k=>fields[k]===null?defaults[k]??'':Object.hasOwn(row,fields[k]??k)?row[fields[k]??k]:table.defaults?.[k]??defaults[k]??''
   const text=k=>String(get(k)??'').trim()
   const label=String(get('label')??''),normalized=clean(label)
   const scope=text('scope'),unit=text('unit')
   const source=text('source'),locator=String(get('locator')||'입력 행 '+(index+1))
-  const years=Object.keys(row).filter(k=>/^(?:FY)?\d{4}$/.test(k))
+  const years=Object.keys(row).filter(k=>/^(?:FY\d{4}|\d{4}년?)$/.test(k))
   if(years.length&&(Object.hasOwn(row,fields.value??'value')||get('year')!==''))throw Error('연도 열과 단일 값 혼용 · '+locator)
-  const match=[scope+'|'+locator+'|'+label,scope+'|'+label,label].find(a=>Object.hasOwn(aliases,a))
+  const position=scope+'|'+locator+'|'+label
+  const reason=Object.hasOwn(exclude,position)?exclude[position]:''
+  const match=[position,scope+'|'+label,label].find(a=>Object.hasOwn(aliases,a))
   const key=match!==undefined?aliases[match]:names.get(normalized)
   const rule=match!==undefined?'지정 규칙 '+match:names.has(normalized)?'공통 사전 '+normalized:'미등록'
   for(const col of years.length?years:[null]){
-   const year=String(col??get('year')).replace(/^FY/,'')
+   const year=String(col??get('year')).trim().replace(/^FY|년$/g,'')
    const raw=col?row[col]:get('value')
    const n=numeric(raw),spec=specs.get(key)
    const factor=spec?.unit==='억원'&&Object.hasOwn(money,unit)?money[unit]:unit&&unit===spec?.unit?1:null
@@ -89,13 +92,13 @@ export function transform(table,config={}){
    if(!normalized||!spec)issues.push('미매핑')
    if(n===null)issues.push(raw==null||['','-','—'].includes(String(raw).trim())?'결측':'숫자 형식')
    if(!unit||spec&&factor===null)issues.push('단위 확인')
-   const r={index:index+1,year,scope,label,normalized,locator,source,raw,unit,key:key??'',rule,factor,sign,target:spec?.unit??'',value:null,issues}
-   if(spec){
+   const r={reason,index:index+1,year,scope,label,normalized,locator,source,raw,unit,key:key??'',rule,factor,sign,target:spec?.unit??'',value:null,issues}
+   if(spec&&!reason){
     const id=JSON.stringify([scope,year,key])
     if(!buckets.has(id))buckets.set(id,[])
     buckets.get(id).push(r)
    }
-   if(!issues.length)r.value=n*factor*sign
+   if(!reason&&!issues.length)r.value=n*factor*sign
    records.push(r)
   }
  }
@@ -104,7 +107,7 @@ export function transform(table,config={}){
  for(const scope of new Set(records.map(r=>r.scope))){
   const subset=records.filter(r=>r.scope===scope)
   const years=[...new Set(subset.map(r=>r.year).filter(y=>/^\d{4}$/.test(y)))].sort()
-  const cells=new Map(subset.filter(r=>!r.issues.length).map(r=>[r.year+'/'+r.key,r]))
+  const cells=new Map(subset.filter(r=>!r.reason&&!r.issues.length).map(r=>[r.year+'/'+r.key,r]))
   const checks=[],missing=[]
   for(const year of years){
    const get=k=>cells.get(year+'/'+k)?.value
@@ -115,7 +118,7 @@ export function transform(table,config={}){
    }
    if(get('sales')>0&&get('ebit')!=null)cells.set(year+'/!margin',{year,scope,key:'!margin',target:'%',value:100*get('ebit')/get('sales'),inputs:['ebit','sales']})
   }
-  const lines=[...specs].filter(([k])=>required.includes(k)||subset.some(r=>r.key===k))
+  const lines=[...specs].filter(([k])=>required.includes(k)||subset.some(r=>!r.reason&&r.key===k))
   if(years.some(y=>cells.has(y+'/!margin')))lines.splice(lines.findIndex(([k])=>k==='ebit')+1,0,['!margin',{name:'영업이익률',unit:'%'}])
   sections.push({scope,years,cells,lines,checks,missing})
  }
