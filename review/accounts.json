@@ -1,0 +1,393 @@
+{
+  "income-statement": {
+    "Revenue": {
+      "key": "is.revenue",
+      "name": "매출액",
+      "unit": "억원"
+    },
+    "Cost of Revenue": {
+      "key": "is.cost_of_revenue",
+      "name": "매출원가",
+      "unit": "억원"
+    },
+    "Gross Profit": {
+      "key": "is.gross_profit",
+      "name": "매출총이익",
+      "unit": "억원"
+    },
+    "Operating Expenses": {
+      "key": "is.operating_expenses",
+      "name": "영업비용",
+      "unit": "억원"
+    },
+    "Selling, General & Administrative": {
+      "key": "is.sga",
+      "name": "판매관리비",
+      "unit": "억원"
+    },
+    "R&D": {
+      "key": "is.rd",
+      "name": "연구개발비",
+      "unit": "억원"
+    },
+    "Depreciation & Amortization": {
+      "key": "is.depreciation",
+      "name": "감가상각비",
+      "unit": "억원"
+    },
+    "Operating Income": {
+      "key": "is.operating_income",
+      "name": "영업이익",
+      "unit": "억원"
+    },
+    "Net Interest Income (Expense)": {
+      "key": "is.net_interest",
+      "name": "순이자손익",
+      "unit": "억원"
+    },
+    "Interest Expense": {
+      "key": "is.interest_expense",
+      "name": "이자비용",
+      "unit": "억원"
+    },
+    "Non-Recurring Items": {
+      "key": "is.nonrecurring",
+      "name": "비경상항목",
+      "unit": "억원"
+    },
+    "Gain/Loss on Disposition of Assets": {
+      "key": "is.disposal",
+      "name": "자산처분손익",
+      "unit": "억원"
+    },
+    "Total Other Income": {
+      "key": "is.other_income",
+      "name": "기타손익합계",
+      "unit": "억원"
+    },
+    "Pre-Tax Income": {
+      "key": "is.pretax",
+      "name": "세전이익",
+      "unit": "억원"
+    },
+    "Tax Provision": {
+      "key": "is.tax",
+      "name": "법인세비용",
+      "unit": "억원"
+    },
+    "Income from Continuing Operations": {
+      "key": "is.continuing_income",
+      "name": "계속사업이익",
+      "unit": "억원"
+    },
+    "Income to Minority Interest": {
+      "key": "is.minority_income",
+      "name": "비지배지분귀속손익",
+      "unit": "억원"
+    },
+    "Net Income": {
+      "key": "is.net_income",
+      "name": "당기순이익",
+      "unit": "억원"
+    },
+    "EPS (Diluted)": {
+      "key": "is.eps_diluted",
+      "name": "희석주당이익",
+      "unit": "원/주"
+    }
+  },
+  "balance-sheet": {
+    "Cash & Cash Equivalents": {
+      "key": "bs.cash_equivalents_total",
+      "name": "현금및현금성자산",
+      "unit": "억원"
+    },
+    "Cash": {
+      "key": "bs.cash",
+      "name": "현금",
+      "unit": "억원"
+    },
+    "Cash Equivalents": {
+      "key": "bs.cash_equivalents",
+      "name": "현금성자산",
+      "unit": "억원"
+    },
+    "Short-Term Investments": {
+      "key": "bs.investments_short",
+      "name": "단기투자자산",
+      "unit": "억원"
+    },
+    "Total Receivables": {
+      "key": "bs.receivables",
+      "name": "수취채권합계",
+      "unit": "억원"
+    },
+    "Accounts Receivables": {
+      "key": "bs.trade_receivables",
+      "name": "매출채권",
+      "unit": "억원"
+    },
+    "Other Receivables": {
+      "key": "bs.other_receivables",
+      "name": "기타수취채권",
+      "unit": "억원"
+    },
+    "Inventory": {
+      "key": "bs.inventory",
+      "name": "재고자산",
+      "unit": "억원"
+    },
+    "Other Current Assets": {
+      "key": "bs.current_other",
+      "name": "기타유동자산",
+      "unit": "억원"
+    },
+    "Total Current Assets": {
+      "key": "bs.current_assets",
+      "name": "유동자산",
+      "unit": "억원"
+    },
+    "PP&E Net": {
+      "key": "bs.ppe_net",
+      "name": "유형자산순액",
+      "unit": "억원"
+    },
+    "PP&E Gross": {
+      "key": "bs.ppe_gross",
+      "name": "유형자산총액",
+      "unit": "억원"
+    },
+    "Accumulated Depreciation": {
+      "key": "bs.accumulated_depreciation",
+      "name": "감가상각누계액",
+      "unit": "억원"
+    },
+    "Intangible Assets": {
+      "key": "bs.intangibles",
+      "name": "무형자산",
+      "unit": "억원"
+    },
+    "Goodwill": {
+      "key": "bs.goodwill",
+      "name": "영업권",
+      "unit": "억원"
+    },
+    "Note Receivable": {
+      "key": "bs.note_receivable",
+      "name": "받을어음",
+      "unit": "억원"
+    },
+    "Long-Term Investments": {
+      "key": "bs.investments_long",
+      "name": "장기투자자산",
+      "unit": "억원"
+    },
+    "Other Long-Term Assets": {
+      "key": "bs.other_long_assets",
+      "name": "기타장기자산",
+      "unit": "억원"
+    },
+    "Other Assets": {
+      "key": "bs.other_assets",
+      "name": "기타자산",
+      "unit": "억원"
+    },
+    "Total Assets": {
+      "key": "bs.assets",
+      "name": "자산총계",
+      "unit": "억원"
+    },
+    "Accounts Payable": {
+      "key": "bs.trade_payables",
+      "name": "매입채무",
+      "unit": "억원"
+    },
+    "Short-Term Debt": {
+      "key": "bs.debt_short",
+      "name": "단기차입금",
+      "unit": "억원"
+    },
+    "Current Portion of Long-Term Debt": {
+      "key": "bs.debt_current",
+      "name": "유동성장기차입금",
+      "unit": "억원"
+    },
+    "Other Current Liabilities": {
+      "key": "bs.other_current_liabilities",
+      "name": "기타유동부채",
+      "unit": "억원"
+    },
+    "Deferred Revenue": {
+      "key": "bs.deferred_revenue",
+      "name": "이연수익",
+      "unit": "억원"
+    },
+    "Total Current Liabilities": {
+      "key": "bs.current_liabilities",
+      "name": "유동부채",
+      "unit": "억원"
+    },
+    "Long-Term Debt": {
+      "key": "bs.debt_long",
+      "name": "장기차입금",
+      "unit": "억원"
+    },
+    "Deferred Income Tax": {
+      "key": "bs.deferred_tax",
+      "name": "이연법인세",
+      "unit": "억원"
+    },
+    "Minority Interest": {
+      "key": "bs.minority_interest",
+      "name": "비지배지분",
+      "unit": "억원"
+    },
+    "Other Liabilities": {
+      "key": "bs.other_liabilities",
+      "name": "기타부채",
+      "unit": "억원"
+    },
+    "Total Liabilities": {
+      "key": "bs.liabilities",
+      "name": "부채총계",
+      "unit": "억원"
+    },
+    "Common Stock": {
+      "key": "bs.common_stock",
+      "name": "보통주자본금",
+      "unit": "억원"
+    },
+    "Retained Earnings": {
+      "key": "bs.retained_earnings",
+      "name": "이익잉여금",
+      "unit": "억원"
+    },
+    "Additional Paid In Capital": {
+      "key": "bs.capital_surplus",
+      "name": "주식발행초과금",
+      "unit": "억원"
+    },
+    "Unrealized Security Profit/Loss": {
+      "key": "bs.unrealized",
+      "name": "미실현증권손익",
+      "unit": "억원"
+    },
+    "Treasury Stock": {
+      "key": "bs.treasury_stock",
+      "name": "자기주식",
+      "unit": "억원"
+    },
+    "Other Equity": {
+      "key": "bs.other_equity",
+      "name": "기타자본",
+      "unit": "억원"
+    },
+    "Total Equity": {
+      "key": "bs.equity",
+      "name": "자본총계",
+      "unit": "억원"
+    },
+    "Total Liabilities & Equity": {
+      "key": "bs.liabilities_equity",
+      "name": "부채및자본총계",
+      "unit": "억원"
+    },
+    "Common Shares Outstanding": {
+      "key": "bs.shares",
+      "name": "보통주유통주식수",
+      "unit": "주"
+    }
+  },
+  "cash-flow-statement": {
+    "Net Income": {
+      "key": "cf.net_income",
+      "name": "당기순이익",
+      "unit": "억원"
+    },
+    "Depreciation & Amortization": {
+      "key": "cf.depreciation",
+      "name": "감가상각비",
+      "unit": "억원"
+    },
+    "Other Non-Cash Items": {
+      "key": "cf.other_noncash",
+      "name": "기타비현금항목",
+      "unit": "억원"
+    },
+    "Cash Taxes Paid": {
+      "key": "cf.taxes_paid",
+      "name": "법인세납부액",
+      "unit": "억원"
+    },
+    "Cash Interest Paid": {
+      "key": "cf.interest_paid",
+      "name": "이자지급액",
+      "unit": "억원"
+    },
+    "Change in Working Capital": {
+      "key": "cf.wc_change",
+      "name": "운전자본변동",
+      "unit": "억원"
+    },
+    "Cash from Operating Activities": {
+      "key": "cf.cfo",
+      "name": "영업현금흐름",
+      "unit": "억원"
+    },
+    "Capital Expenditures": {
+      "key": "cf.capex",
+      "name": "자본적지출",
+      "unit": "억원"
+    },
+    "Other Items": {
+      "key": "cf.investing_other",
+      "name": "기타투자항목",
+      "unit": "억원"
+    },
+    "Cash from Investing Activities": {
+      "key": "cf.cfi",
+      "name": "투자현금흐름",
+      "unit": "억원"
+    },
+    "Net Issuance of Common Stock": {
+      "key": "cf.stock_issuance",
+      "name": "보통주순발행",
+      "unit": "억원"
+    },
+    "Net Issuance of Debt": {
+      "key": "cf.debt_issuance",
+      "name": "차입금순발행",
+      "unit": "억원"
+    },
+    "Cash Paid for Dividends": {
+      "key": "cf.dividends",
+      "name": "배당금지급",
+      "unit": "억원"
+    },
+    "Other": {
+      "key": "cf.financing_other",
+      "name": "기타재무항목",
+      "unit": "억원"
+    },
+    "Cash from Financing Activities": {
+      "key": "cf.cff",
+      "name": "재무현금흐름",
+      "unit": "억원"
+    },
+    "Effect of Foreign Exchange Rates": {
+      "key": "cf.fx",
+      "name": "환율변동효과",
+      "unit": "억원"
+    },
+    "Net Change in Cash": {
+      "key": "cf.cash_change",
+      "name": "현금순증감",
+      "unit": "억원"
+    },
+    "Free Cash Flow": {
+      "key": "cf.free_cash_flow",
+      "name": "잉여현금흐름",
+      "unit": "억원"
+    }
+  }
+}

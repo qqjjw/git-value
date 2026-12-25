@@ -1,0 +1,4333 @@
+[
+  {
+    "id": "income-statement",
+    "url": "https://www.alphaspread.com/security/krx/004370/financials/income-statement",
+    "sha256": "6caf0e019fe790b6ee255f3b4d30906219718c6cbbeaf6e9b82140c6cd1c0ca2",
+    "currency": "KRW",
+    "years": [
+      "FY2016",
+      "FY2017",
+      "FY2018",
+      "FY2019",
+      "FY2020",
+      "FY2021",
+      "FY2022",
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "dates": [
+      "2016-12-31",
+      "2017-12-31",
+      "2018-12-31",
+      "2019-12-31",
+      "2020-12-31",
+      "2021-12-31",
+      "2022-12-31",
+      "2023-12-31",
+      "2024-12-31",
+      "2025-12-31"
+    ],
+    "rows": [
+      {
+        "label": "Revenue",
+        "cells": [
+          {
+            "display": "2.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.3T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.7T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.4T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.4T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.5T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cost of Revenue",
+        "cells": [
+          {
+            "display": "(1.5T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.5T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.6T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.6T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.8T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.8T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(2.2T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(2.4T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(2.5T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(2.5T)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Gross Profit",
+        "cells": [
+          {
+            "display": "713.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "734.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "671.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "717.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "837.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "818.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "899.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "965.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Operating Expenses",
+        "cells": [
+          {
+            "display": "(623.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(638B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(583.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(639.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(676.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(712B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(787.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(823.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(802.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(835B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Selling, General & Administrative",
+        "cells": [
+          {
+            "display": "(588.7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(602.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(548.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(600.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(634.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(667.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(740.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(776.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(755.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(785.9B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "R&D",
+        "cells": [
+          {
+            "display": "(5.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(5.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(5.3B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(5.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(5.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(6.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(6.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(6.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(6B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Depreciation & Amortization",
+        "cells": [
+          {
+            "display": "(29B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(29.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(29.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(33B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(37.7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(39.3B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(40.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(40.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(41.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(43.1B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Operating Income",
+        "cells": [
+          {
+            "display": "89.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "96.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "88.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "78.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "160.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "106.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "112.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "212.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "163.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "183.9B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Net Interest Income (Expense)",
+        "cells": [
+          {
+            "display": "8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "11B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "14.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "18.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "27.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "26.1B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Interest Expense",
+        "cells": [
+          {
+            "display": "3.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "5.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "6.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.3B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Non-Recurring Items",
+        "cells": [
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "(3.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(327.8m)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "0",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Gain/Loss on Disposition of Assets",
+        "cells": [
+          {
+            "display": "2.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "316m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1m)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(2.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "361m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "366m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "4.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(536m)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Total Other Income",
+        "cells": [
+          {
+            "display": "133B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "11.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "18.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "19B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "45.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "23.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.6B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Pre-Tax Income",
+        "cells": [
+          {
+            "display": "233.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "119.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "112.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "103.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "190.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "136.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "158.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "231.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "217.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "218.1B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Tax Provision",
+        "cells": [
+          {
+            "display": "(34.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(28.7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(28B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(32.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(41.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(37.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(42.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(59.7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(60.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(48.1B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Income from Continuing Operations",
+        "cells": [
+          {
+            "display": "199.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "90.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "84.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "71.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "149B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "99.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "116B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "171.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "157.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "170.1B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Income to Minority Interest",
+        "cells": [
+          {
+            "display": "60m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(25m)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(9m)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(73m)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(537m)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "190.6m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "88.5m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "435.3m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(328.8m)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "78.5m",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Net Income",
+        "cells": [
+          {
+            "display": "199.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "90.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "84.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "71B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "148.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "99.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "116.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "171.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "157.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "170.1B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "EPS (Diluted)",
+        "cells": [
+          {
+            "display": "33 215.00",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15 110.16",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "14 048.66",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "11 832.50",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "24 751.83",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "17 263.44",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "20 081.21",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "29 727.78",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "26 747.46",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "27 970.25",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "balance-sheet",
+    "url": "https://www.alphaspread.com/security/krx/004370/financials/balance-sheet",
+    "sha256": "b5e543c0f28035f8e1175191b19a4829e4169643f3cc77c30b3a280f63a214ef",
+    "currency": "KRW",
+    "years": [
+      "FY2016",
+      "FY2017",
+      "FY2018",
+      "FY2019",
+      "FY2020",
+      "FY2021",
+      "FY2022",
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "dates": [
+      "2016-12-31",
+      "2017-12-31",
+      "2018-12-31",
+      "2019-12-31",
+      "2020-12-31",
+      "2021-12-31",
+      "2022-12-31",
+      "2023-12-31",
+      "2024-12-31",
+      "2025-12-31"
+    ],
+    "rows": [
+      {
+        "label": "Cash & Cash Equivalents",
+        "cells": [
+          {
+            "display": "179.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "155.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "167.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "317.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "321.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "157.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "127.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "142.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "140.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "253.5B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cash",
+        "cells": [
+          {
+            "display": "74.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "78.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "81.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "224.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "237.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "157.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "127.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "142.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "140.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "253.5B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cash Equivalents",
+        "cells": [
+          {
+            "display": "105B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "77B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "86B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "93B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "84.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "0",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          }
+        ]
+      },
+      {
+        "label": "Short-Term Investments",
+        "cells": [
+          {
+            "display": "443B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "396.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "454.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "309.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "272.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "398.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "451.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "617.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "912.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "965.7B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Total Receivables",
+        "cells": [
+          {
+            "display": "243.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "244.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "215.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "230.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "229.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "242.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "303.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "318.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "335.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "350.7B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Accounts Receivables",
+        "cells": [
+          {
+            "display": "222.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "223.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "196.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "210.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "211.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "224B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "279.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "292.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "308.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "322.7B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Receivables",
+        "cells": [
+          {
+            "display": "21.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "21.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "18.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "19.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "18.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "18.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "24.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "26.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "27.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "28B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Inventory",
+        "cells": [
+          {
+            "display": "169.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "172B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "202.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "208.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "228.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "256B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "296.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "318.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "323.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "353.3B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Current Assets",
+        "cells": [
+          {
+            "display": "21.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "17.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "13.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "22B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "33.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "28.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "22.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "31.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "36.9B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Total Current Assets",
+        "cells": [
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "985.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.4T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.7T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "PP&E Net",
+        "cells": [
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.3T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.5T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "PP&E Gross",
+        "cells": [
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.3T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.5T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Accumulated Depreciation",
+        "cells": [
+          {
+            "display": "(832.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(895.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(966.7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.1T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.2T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.3T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.4T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.6T)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.7T)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Intangible Assets",
+        "cells": [
+          {
+            "display": "51.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "53B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "51.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "51.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "37.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "35.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "34.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "53.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "65.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "56.9B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Goodwill",
+        "cells": [
+          {
+            "display": "7.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.9B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Note Receivable",
+        "cells": [
+          {
+            "display": "12.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "10.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "9.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.7B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Long-Term Investments",
+        "cells": [
+          {
+            "display": "260.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "248.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "234.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "271.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "256.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "256B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "140.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "137.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "121.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "130.1B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Long-Term Assets",
+        "cells": [
+          {
+            "display": "261m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "20.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "14.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "18.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "28.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "54.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "22.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "11.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "22B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Assets",
+        "cells": [
+          {
+            "display": "7.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "7.9B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Total Assets",
+        "cells": [
+          {
+            "display": "2.5T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.4T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.5T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.7T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.7T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.9T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.8T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Accounts Payable",
+        "cells": [
+          {
+            "display": "452.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "420B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "414.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "250.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "275.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "282.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "320.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "371.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "359.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "366.3B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Short-Term Debt",
+        "cells": [
+          {
+            "display": "39.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "11.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "35.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "81.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "20.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "21.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "25.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "26.5B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Current Portion of Long-Term Debt",
+        "cells": [
+          {
+            "display": "28m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "20m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "22m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "6.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "9.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "9.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "10.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "13.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "122.4B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Current Liabilities",
+        "cells": [
+          {
+            "display": "57B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "57.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "72.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "247.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "234.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "242.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "265.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "293.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "279.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "317.9B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Deferred Revenue",
+        "cells": [
+          {
+            "display": "8.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "6.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "31.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "34.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "9.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "18B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.3B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Total Current Liabilities",
+        "cells": [
+          {
+            "display": "549.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "489.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "522.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "585B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "522.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "537.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "616.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "696.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "678.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "833.1B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Long-Term Debt",
+        "cells": [
+          {
+            "display": "59.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "56.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "53.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "66.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "81.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "93.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "34.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "29.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "163.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "27.7B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Deferred Income Tax",
+        "cells": [
+          {
+            "display": "52.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "47.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "42.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "38.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "38.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "41.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "45.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "41.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "40.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "41.6B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Minority Interest",
+        "cells": [
+          {
+            "display": "12.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "16.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "11.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "10.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "559.9m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "481.4m",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Liabilities",
+        "cells": [
+          {
+            "display": "17.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "16.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "22B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "34.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "26.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "23.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "26.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "42.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "88.5B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Total Liabilities",
+        "cells": [
+          {
+            "display": "691.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "621.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "647.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "725.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "691.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "715.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "730.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "804.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "925.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "991.4B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Common Stock",
+        "cells": [
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Retained Earnings",
+        "cells": [
+          {
+            "display": "1.5T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.8T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.9T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.1T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.3T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.4T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.6T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Additional Paid In Capital",
+        "cells": [
+          {
+            "display": "121.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "120.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "120.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "120.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "120.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "120.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "121.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "121.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "130.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "130.3B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Unrealized Security Profit/Loss",
+        "cells": [
+          {
+            "display": "239.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "238.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "167.9m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "4.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.3B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Treasury Stock",
+        "cells": [
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(80.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(66.9B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Equity",
+        "cells": [
+          {
+            "display": "(5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(31.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(30.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(24.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(40.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "28.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "35.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "38.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "149.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "155.4B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Total Equity",
+        "cells": [
+          {
+            "display": "1.8T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.8T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.9T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "1.9T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.3T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.4T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.7T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.8T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Total Liabilities & Equity",
+        "cells": [
+          {
+            "display": "2.5T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.4T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.5T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.7T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.7T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.9T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.2T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.6T",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.8T",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Common Shares Outstanding",
+        "cells": [
+          {
+            "display": "6m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "6m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "6m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "6m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "6m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "5.8m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "5.8m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "5.8m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "5.8m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "5.8m",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cash-flow-statement",
+    "url": "https://www.alphaspread.com/security/krx/004370/financials/cash-flow-statement",
+    "sha256": "d7305a165ffac90bebf18dac4ce3869a7c0e1cae7bf12bf2607e10fc9339bf6d",
+    "currency": "KRW",
+    "years": [
+      "FY2016",
+      "FY2017",
+      "FY2018",
+      "FY2019",
+      "FY2020",
+      "FY2021",
+      "FY2022",
+      "FY2023",
+      "FY2024",
+      "FY2025"
+    ],
+    "dates": [
+      "2016-12-31",
+      "2017-12-31",
+      "2018-12-31",
+      "2019-12-31",
+      "2020-12-31",
+      "2021-12-31",
+      "2022-12-31",
+      "2023-12-31",
+      "2024-12-31",
+      "2025-12-31"
+    ],
+    "rows": [
+      {
+        "label": "Net Income",
+        "cells": [
+          {
+            "display": "199.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "90.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "84.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "71.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "149B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "99.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "116B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "171.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "157.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "170.1B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Depreciation & Amortization",
+        "cells": [
+          {
+            "display": "85.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "83.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "84.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "96B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "101.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "105.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "116.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "118.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "122.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "127.4B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Non-Cash Items",
+        "cells": [
+          {
+            "display": "61.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "47.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "49.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "62.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "71.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "65.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "33.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "72.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "82.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "82.9B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cash Taxes Paid",
+        "cells": [
+          {
+            "display": "52.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "30.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "33.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "39B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "36.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "52.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "38B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "49.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "63.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "52.9B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cash Interest Paid",
+        "cells": [
+          {
+            "display": "2.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "4.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "820.8m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.2B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Change in Working Capital",
+        "cells": [
+          {
+            "display": "(125.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(118B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(71.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(67.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(90.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(107.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(105.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(35.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(90.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(111.7B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cash from Operating Activities",
+        "cells": [
+          {
+            "display": "221B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "103.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "146.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "162.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "231.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "162.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "159.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "327.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "272.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "268.7B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Capital Expenditures",
+        "cells": [
+          {
+            "display": "(61.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(133.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(88.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(154.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(180.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(195.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(94.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(108.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(125.3B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(67.9B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other Items",
+        "cells": [
+          {
+            "display": "(74.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "54B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(40.3B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "123.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "48.6B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(123.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(12B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(159.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(256.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(49B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cash from Investing Activities",
+        "cells": [
+          {
+            "display": "(135.7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(79.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(128.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(30.7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(132B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(318.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(106.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(267.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(381.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(116.8B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Net Issuance of Common Stock",
+        "cells": [
+          {
+            "display": "831m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          }
+        ]
+      },
+      {
+        "label": "Net Issuance of Debt",
+        "cells": [
+          {
+            "display": "(54.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(23.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "17.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "40.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(71.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(2.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(59.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(16.4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "129.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(12.5B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cash Paid for Dividends",
+        "cells": [
+          {
+            "display": "(23.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(23.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(23.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(23.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(23.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(23.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(23.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(28.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(28.9B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(28.9B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Other",
+        "cells": [
+          {
+            "display": "1.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "—",
+            "missing": true,
+            "note": "Not reported"
+          },
+          {
+            "display": "(4B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "513.6m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(5.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "187.1m",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Cash from Financing Activities",
+        "cells": [
+          {
+            "display": "(76B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(47B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(5.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "17.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(94.3B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(25.3B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(86.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(44.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "95.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(41.2B)",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Effect of Foreign Exchange Rates",
+        "cells": [
+          {
+            "display": "1.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "105m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "577m",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(1.5B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "17.4B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(18.1m)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "2B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Net Change in Cash",
+        "cells": [
+          {
+            "display": "10.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(24B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "12.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "150.1B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "3.7B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(164.1B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(29.6B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "15B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(2B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "112.6B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "label": "Free Cash Flow",
+        "cells": [
+          {
+            "display": "159.5B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(29.8B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "58.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "8.3B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "50.9B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "(32.7B)",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "64.8B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "219B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "147.2B",
+            "missing": false,
+            "note": ""
+          },
+          {
+            "display": "200.8B",
+            "missing": false,
+            "note": ""
+          }
+        ]
+      }
+    ]
+  }
+]
