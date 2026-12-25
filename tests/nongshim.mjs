@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {prepare,analyze} from '../nongshim/model.mjs'
+const src=JSON.parse(fs.readFileSync('nongshim/source.json'))
+const years=prepare(src.entries)
+const {v,x,cases,rows,w}=analyze(years)
+const near=(a,b,t=1e-6)=>assert(Math.abs(a-b)<t,a+' vs '+b)
+const val=(y,k)=>src.entries.find(e=>e[0]===y&&e[1]===k)[4]
+for(let y=2021;y<=2025;y++){
+ assert.equal(val(y,'profit'),val(y,'parent')+val(y,'nci'))
+ assert.equal(val(y,'sales'),val(y,'cost')+val(y,'sga')+val(y,'ebit'))
+ assert.equal(val(y,'assets'),val(y,'eq')+val(y,'liab'))
+}
+const alpha=JSON.parse(fs.readFileSync('review/004370/report.json'))
+const flagged=alpha.checks.filter(c=>c.state==='검토')
+assert.equal(flagged.length,13)
+for(const c of flagged){
+ const y=+c.year.slice(2),r=years[y-2016]
+ if(c.keys.includes('bs.ppe_net')){
+  assert.equal(c.values[0],c.values[1])
+  assert(r.gross>r.net&&r.acc<0)
+  near(r.net,r.gross+r.acc+r.grant,.00003)
+ }else{
+  near(c.values[0],r.parent,.5);near(c.values[1],r.profit,.5)
+ }
+}
+for(const r of rows){
+ near(r.ebit,r.kop+r.fop+r.elim)
+ near(r.sales,r.foreign+r.korea)
+ near(r.sales,r.ramen+r.snack+r.other+r.deduct,.02)
+ near(r.fcff,r.ebit*(1-r.rate)+r.da-r.capex-r.lease-r.delta)
+}
+near(rows[4].sales,35143.15500097)
+near(rows[4].ebit,1839.33032197)
+near(x.debt,1766.37799394)
+near(v.price,460600.05487,.001)
+near(analyze(years,{depositRate:0}).v.price,v.price-100*years[9].deposit/x.shares)
+assert(analyze(years,{growth:w}).v===null)
+assert(cases[0].price<v.price&&v.price<cases[2].price)
+const cash=v.flows.map(t=>t.fcff)
+cash[cash.length-1]+=v.normalized/(w-x.growth)
+near(cash.reduceRight((sum,f)=>(sum+f)/(1+w),0),v.ev)
+console.log('13 reviews and valuation checks passed')
