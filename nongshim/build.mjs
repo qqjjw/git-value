@@ -1,14 +1,26 @@
-/* @intent 원천 단위와 모델 단위를 한 행에 보관한다. 원본 자료 버전이 달라지면 이전 검토 메모를 자동 승계하지 않는다. */
+/* @intent 원천 단위와 모델 단위를 한 행에 보관한다. 데이터와 계산 코드의 버전을 분리해 변경 원인을 구분한다. */
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {prepare,analyze} from './model.mjs'
+import {units} from '../core/audit.mjs'
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')
-const save=(f,s)=>fs.writeFileSync(new URL(f,import.meta.url),s)
-const src=JSON.parse(read('source.json')),a=prepare(src.entries)
+const hash=s=>createHash('sha256').update(s).digest('hex')
+const src=JSON.parse(read('source.json')),a=prepare(src.entries,src.sources??null)
 const model=analyze(a)
-const rules=['model.mjs','build.mjs'].map(file=>({file,intent:read(file).match(/^\/\* @intent ([\s\S]+?)\*\//)[1].trim()}))
-const version=createHash('sha256').update(read('source.json')+read('model.mjs')+read('../engine/valuation.mjs')).digest('hex')
-const entries=src.entries.map(([y,k,id,label,v,u])=>[y,k,id,label,v,u,a[y-2016][k],({'원':'억원','천원':'억원','백만원':'억원','주':'백만 주','%':'비율'})[u]||u,src.sources[id]])
-save('mapped.csv','\uFEFF'+[['year','key','source','account','original','unit','mapped','target_unit','url'],...entries].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'))
-save('meta.json',JSON.stringify({rules,version}))
+if(!model.v)throw Error('DCF 산출 실패')
+const rules=['../core/audit.mjs','contract.mjs','model.mjs','build.mjs'].map(file=>{
+ const intent=read(file).match(/^\/\* @intent ([\s\S]+?)\*\//)?.[1].trim()
+ if(!intent)throw Error(file+' @intent 누락')
+ return {file,intent}
+})
+const files=['../core/audit.mjs','contract.mjs','model.mjs','../engine/valuation.mjs']
+const version=hash(read('source.json')),engine=hash(files.map(read).join('\n'))
+const summary={price:model.v.price,quote:model.x.quote,mos:model.v.mos,accounts:new Set(src.entries.map(r=>r[1])).size}
+const entries=src.entries.map(([y,k,id,label,v,u])=>[y,k,id,label,v,u,a[y-2016][k],units[u]?.[1]??u,src.sources[id]])
+const csv='\uFEFF'+[['year','key','source','account','original','unit','mapped','target_unit','url'],...entries].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
+for(const [file,body] of Object.entries({'mapped.csv':csv,'meta.json':JSON.stringify({rules,version,engine,files,summary})})){
+ if(process.argv.includes('--check')){
+  if(body!==read(file))throw Error(file+' 재생성 필요')
+ }else fs.writeFileSync(new URL(file,import.meta.url),body)
+}
 console.log(entries.length,model.v.price)

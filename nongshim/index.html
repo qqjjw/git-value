@@ -1,14 +1,27 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>농심 004370 | 기업가치 연구</title><link rel="stylesheet" href="../paper.css">
+<link rel="stylesheet" href="research.css">
 <style>.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));padding:12px}.controls label{display:flex;justify-content:space-between;align-items:center}.controls input{width:76px}summary{padding:9px;font-weight:bold;cursor:pointer}#evidence{max-height:490px;overflow:auto}#evidence th{position:sticky;top:0}#evidence td{text-align:left}details{border:1px solid #aaa;margin-bottom:14px}.intent{white-space:pre-line;padding:10px;background:#edf5f6}#sources select{max-width:48%}.mast>div:first-child b{letter-spacing:2px}#alert{color:#8b2d16}.bar{background:#eef3f6;margin:8px 0 14px}header{gap:6px}nav{gap:12px}@media print{summary,details,#sources{display:none}}</style>
-<header><strong>VALUE RECORD</strong><nav><a href="#report">농심</a><a href="#parameters">가정 실험</a><a href="#valuation">DCF</a><a href="#operations">제품·지역</a><a href="#review">검토 13건</a><a href="#sources">출처</a><a href="../review/">10년 원장 ↗</a></nav><button onclick="window.print()">인쇄 / PDF</button></header>
+<header><strong><a href="../#research">VALUE RECORD</a></strong><nav><a href="#report">농심</a><a href="#desk">내 기록</a><a href="#parameters">가정 실험</a><a href="#valuation">DCF</a><a href="#operations">제품·지역</a><a href="#review">검토 13건</a><a href="#sources">출처</a><a href="../review/">10년 원장 ↗</a></nav><button onclick="window.print()">인쇄 / PDF</button></header>
 <main>
 <div class="tools"><b>농심 연결 기준　 /　 FY2021–25 실적　 FY2026–28 추정</b><div><a href="mapped.csv" download>근거 CSV ↓</a>　<button id="save">실적·추정 CSV ↓</button></div></div>
 <p class="bar">2025년 말 기준 사후 평가입니다. 2026년 3월 공시된 결산 실적을 사용하며, 비교 주가는 2025년 12월 30일 종가입니다. E는 자체 추정입니다. 별도 표시가 없는 금액은 억원입니다.</p>
-<p role="alert" id="alert">실적 검증 중…</p><div id="report"></div>
+<p role="alert" id="alert">실적 검증 중…</p><div id="focus" hidden></div><div id="report"></div>
+<details id="desk" class="private">
+<summary>내 투자 기록　 /　 가정 저장 · 변경 비교 · 백업</summary>
+<textarea rows="5" id="journal" aria-label="투자 메모" placeholder="투자 근거, 반대 근거, 다음 공시에서 확인할 사항"></textarea>
+<div class="tools"><button id="pin">적용 가정 기억</button><button id="checkpoint">현재 결과를 비교 기준으로</button><button id="exportReview">개인 기록 백업 ↓</button><label class="upload">백업 복원<input type="file" accept=".json" id="restore" hidden></label><span id="saved" role="status"></span></div>
+<p>이 브라우저에만 저장됩니다. 다른 기기에서는 JSON 백업을 복원하세요. 메모는 자동 저장되며 가정은 ‘적용 가정 기억’을 눌러야 유지됩니다. 비교 기준 저장은 계정 승인과 별개입니다.</p>
+<div id="changes"></div></details>
 <div id="parameters"><h2>가정 실험 <small>MODEL INPUTS</small></h2>
 <form id="form" class="controls"></form>
 <p id="active"></p></div>
 <div id="detail"></div><div id="sources"></div>
 <footer>농심 분석용 추정치　 /　 <a href="../">기존 가상 모델</a>　 /　 <a href="source.json">출처별 입력 JSON</a>　 /　 <a href="model.mjs">계산 코드</a></footer></main>
-<script type="module" src="page.mjs"></script></html>
+<dialog id="drawer" aria-label="계산과 원천 근거"></dialog>
+<script type="module">
+import('./page.mjs').catch(e=>{
+ document.querySelector('#alert').textContent='보고서 중지 · '+e.message
+ document.querySelector('#save').disabled=true
+})
+</script></html>

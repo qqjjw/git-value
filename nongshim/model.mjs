@@ -2,19 +2,18 @@
 라면은 가격·수량 성장지수, 스낵은 시장·점유율 지수로 총매출을 추정하고 에누리를 차감한다. 해외 매출 추정 후 잔액은 한국에 배분한다.
 FCFF에는 유·무형 현금 지출과 사용권자산 취득·변경액을 포함한다. 확인되지 않은 미래 변수는 가정으로만 관리한다. */
 import {value} from '../engine/valuation.mjs'
+import {units,validate} from '../core/audit.mjs'
+import {contract} from './contract.mjs'
 export {value}
 export const defaults={fade:4,growth:.018,roic:.09,margin:.05,beta:.8,erp:.06,kd:.045,debt_weight:.07,price:.018,volume:.021,snackMarket:.025,shareDelta:0,otherGrowth:.025,foreignGrowth:.055,capexRate:.045,keep:.75,depositRate:1,shock:.015,spread:.01,hurdle:.25,opShift:0}
-export function prepare(entries){
+export function prepare(entries,sources){
+ validate(entries,contract,sources)
  const years=Array.from({length:10},(_,i)=>({year:2016+i}))
- const factors={'원':1e-8,'천원':1e-5,'백만원':.01,'%':.01,'주':1e-6,'원/상자':1,'원/주':1,'백만 식':1,'USD/t':1,'명':1}
- for(const [y,k,,,v,u] of entries){
-  const row=years[y-2016]
-  if(!row||k in row||!Number.isFinite(v*factors[u]))throw Error('입력 오류 '+y+k)
-  row[k]=v*factors[u]
- }
+ for(const [y,k,,,v,u] of entries)years[y-2016][k]=v*(units[u]?.[0]??1)
  for(const r of years){
   if(!(Math.abs(r.gross+r.acc+r.grant-r.net)<.00003))throw Error('유형자산 대사 '+r.year)
   if(r.year<2021)continue
+  if(r.korea>=r.sales)throw Error('해외 매출 범위 '+r.year)
   for(const gap of [r.sales-r.cost-r.sga-r.ebit,r.profit-r.parent-r.nci,r.assets-r.eq-r.liab,r.pretax-r.tax-r.profit]){
    if(!(Math.abs(gap)<.00001))throw Error('연결 대사 '+r.year)
   }

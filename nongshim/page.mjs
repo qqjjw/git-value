@@ -1,11 +1,30 @@
 import {analyze,prepare,defaults,value} from './model.mjs'
-const source=await (await fetch('source.json')).json()
-const years=prepare(source.entries)
+import {snapshot,units,validate} from '../core/audit.mjs'
+import {contract} from './contract.mjs'
+import {notebook} from './notebook.mjs'
+import {trace} from './trace.mjs'
+const load=async path=>{
+ const response=await fetch(path,{cache:'no-cache'})
+ if(!response.ok)throw Error('파일 읽기 실패 '+path)
+ return response.text()
+}
+async function hash(s){
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))
+ return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('')
+}
+const [raw,metadata]=await Promise.all([load('source.json'),load('meta.json')])
+const meta=JSON.parse(metadata),source=JSON.parse(raw)
+const missing=validate(source.entries,contract,source.sources??null)
+const years=prepare(source.entries,source.sources)
+const code=await Promise.all(meta.files.map(load))
+if(await hash(raw)!==meta.version||await hash(code.join('\n'))!==meta.engine)throw Error('데이터와 계산 파일 버전 불일치 · 새로고침 후 확인하세요')
+const data=snapshot(source)
+const link=(y,k,v)=>v==='—'?v:'<button class="trace" data-year="'+y+'" data-metric="'+k+'">'+v+'</button>'
 let current,marks={}
 const $=s=>document.querySelector(s)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const f=(v,n=1)=>Number.isFinite(v)?v.toLocaleString('ko-KR',{minimumFractionDigits:n,maximumFractionDigits:n}):'—'
-const pct=v=>v==null?'—':f(v*100,2)+'%',num=v=>f(v,0)
+const pct=v=>!Number.isFinite(v)?'—':f(v*100,2)+'%',num=v=>f(v,0)
 function table(head,body,cl='plain'){
  const tr=(r,t)=>'<tr>'+r.map(v=>'<'+t+'>'+v+'</'+t+'>').join('')+'</tr>'
  return '<div class="scroll"><table class="'+cl+'">'+(head?'<thead>'+tr(head,'th')+'</thead>':'')+'<tbody>'+body.map(r=>tr(r,'td')).join('')+'</tbody></table></div>'
@@ -13,7 +32,7 @@ function table(head,body,cl='plain'){
 const block=(title,html)=>'<div><h3>'+title+'</h3>'+html+'</div>'
 const pair=(...items)=>'<div class="'+(items.length===3?'three':'duo')+'">'+items.join('')+'</div>'
 const section=(id,title,subtitle,html)=>'<section id="'+id+'"><h2>'+title+'<small>'+subtitle+'</small></h2>'+html+'</section>'
-const annual=(rows,labels)=>table([...rows.map(r=>r.year+(r.year<2026?'A':'E')),'계정 / 억원'],Object.entries(labels).map(([k,l])=>[...rows.map(r=>l.endsWith('%')?pct(r[k]):f(r[k],2)),l.replace('%','')]),'annual')
+const annual=(rows,labels)=>table([...rows.map(r=>r.year+(r.year<2026?'A':'E')),'계정 / 억원'],Object.entries(labels).map(([k,l])=>[...rows.map(r=>link(r.year,k,l.endsWith('%')?pct(r[k]):f(r[k],2))),l.replace('%','')]),'annual')
 function chart(rows){
  const points=rows.map(r=>r.sales),max=Math.max(1,Math.ceil(Math.max(...points)/500)*500)
  const fc=Math.max(1,...rows.map(r=>Math.abs(r.fcff))),X=i=>41+i*81,Y=y=>165-142*y/max
@@ -30,11 +49,11 @@ function chart(rows){
 function render(){
  const {v,rows:r,w,x,cases,tax,holds,notes,reverse}=current
  const a=r[4],z=r[7],low=cases[0],high=cases[2]
- const stat=holds.length||Object.values(marks).includes('보류')?'평가 보류':notes.length?'가정 검토':'검토 가능'
+ const stat=holds.length||Object.values(marks).some(v=>['보류','오류','재검토'].includes(v))?'평가 보류':notes.length?'가정 검토':'검토 가능'
  const annualGrowth=(start,end,n)=>start>0&&end>=0?(end/start)**(1/n)-1:null
  const price=v=>v?num(v.price):'—'
  const mast=[['KRX　004370','농심'],['연말 종가 ₩',num(x.quote)],['DCF 주당 ₩',price(v)],['안전마진',pct(v?.mos)],['WACC',pct(w)],['영구성장률',pct(x.growth)]]
- const report='<div class="mast">'+mast.map(([l,n])=>'<div><small>'+l+'</small><b>'+n+'</b></div>').join('')+'<div>VALUE<br>RECORD</div></div>'
+ const report='<div class="mast">'+mast.map(([l,n],i)=>'<div><small>'+l+'</small><b>'+(i>0&&i<5?link(2025,['','quote','dcf','mos','wacc'][i],n):n)+'</b></div>').join('')+'<div>VALUE<br>RECORD</div></div>'
  const left=block('평가 기준　2025.12',table(null,[['판정',stat],['가정 경고',notes.length+'건'],['실적 / 추정','5년 / 3년'],['전환 구간',x.fade+'년'],['안정기',2029+x.fade+'년']]))+block('주당가치 범위 / 원',table(null,cases.map((q,i)=>[['비관','기준','낙관'][i],price(q)])))
  const right=block('자본 구조 / 억원',table(null,[['차입·리스',num(x.debt)],['현금 등',num(x.cash)],['비지배지분',num(x.minority)],['주식 수 / 백만',f(x.shares,3)],['기업가치',num(v?.ev)],['주주가치',num(v?.equity)]]))+block('시장 내재 기대', '<p>3년 FCFF 성장률 <b class="blue">'+pct(reverse)+'</b><br>모델 성장률 '+pct(annualGrowth(a.fcff,z.fcff,3))+'</p>')
  $('#report').innerHTML=report+'<div class="hero"><div>'+left+'</div><div><p><b>━ 매출　 ▮ FCFF</b>　각각 별도 척도 / 억원　 <span class="blue">점선과 음영은 추정 기간</span></p>'+chart(r)+'</div><div>'+right+'</div></div>'+
@@ -86,15 +105,19 @@ const params={
  price:['라면 단가 성장',-15,30],volume:['라면 물량 성장',-15,30],snackMarket:['스낵 시장 성장',-15,30],shareDelta:['스낵 점유율 증감 %p',-5,5],otherGrowth:['기타 성장',-15,30],foreignGrowth:['해외 성장',-15,30],opShift:['지역 마진 증감 %p',-3,5],capexRate:['매출 대비 현금 투자',0,20],keep:['유지투자 비중',0,100],depositRate:['단기금융상품 인정',0,100],beta:['베타 (배)',0,3],erp:['주식 위험 프리미엄',0,15],kd:['세전 차입비용',0,20],debt_weight:['목표 부채 비중',0,80],growth:['영구성장률',0,8],margin:['정상 영업이익률',1,15],roic:['정상 증분 ROIC',1,30],fade:['전환 기간 (년)',0,15],hurdle:['요구 안전마진',0,80]}
 const scale=k=>['fade','beta'].includes(k)?1:100
 $('#form').innerHTML=Object.entries(params).map(([k,[name,min,max]])=>'<label>'+name+(name.includes('%')||scale(k)===1?'':' %')+'<input name="'+k+'" type="number" min="'+min+'" max="'+max+'" required step="'+(k==='fade'?1:'any')+'" value="'+Number((defaults[k]*scale(k)).toFixed(5))+'"></label>').join('')+'<button id="apply">다시 계산</button><button type="reset">기본 가정 복원</button>'
+let applied
 function run(){
+ $('#pin').textContent='적용 가정 기억'
  try{
  const settings=Object.fromEntries([...new FormData($('#form'))].map(([k,v])=>[k,Number(v)/scale(k)]))
  current=analyze(years,settings)
  if(!current.v)throw Error('영구성장률은 WACC와 정상 증분 ROIC보다 낮아야 합니다.')
+ applied=Object.fromEntries([...new FormData($('#form'))].map(([k,v])=>[k,Number(v)]))
  render()
+ focusPanel()
  $('#alert').textContent=''
  $('#save').disabled=false
- }catch(e){$('#alert').textContent=e.message;$('#report').innerHTML=$('#detail').innerHTML=$('#active').innerHTML='';$('#save').disabled=true}
+ }catch(e){$('#focus').hidden=true;$('#alert').textContent=e.message;$('#report').innerHTML=$('#detail').innerHTML=$('#active').innerHTML='';$('#save').disabled=true}
 }
 $('#form').onsubmit=e=>{e.preventDefault();run()}
 $('#form').onreset=()=>setTimeout(run,0)
@@ -104,32 +127,124 @@ $('#save').onclick=()=>{
  const csv=[keys,...current.rows.map(r=>keys.map(k=>r[k]))].map(row=>row.join(',')).join('\r\n')
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='004370-2021-2028-100mKRW.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-run()
-const meta=await (await fetch('meta.json')).json()
-const storage='ns-'+meta.version
-try{marks=JSON.parse(localStorage.getItem(storage)||'{}')}catch{}
+
 const inputs=source.entries
 const groups=[...new Set(inputs.map(r=>r[1]))]
 $('#sources').innerHTML=section('ledgerNS','06　입력 감사와 출처','SOURCE REVIEW',
  '<p>실적은 연결 재무제표와 주석을 우선했습니다. 매출 품목별 반올림 차이는 0.02억원 이내로 확인했습니다. 전환기, 베타, ERP, 미래 영업 변수와 단기금융상품 인정 비율은 공시값이 아닌 자체 가정입니다.</p>'+
  '<details><summary>전처리 의도와 범위</summary>'+meta.rules.map(t=>'<p class="intent">'+esc(t.intent)+'　<a href="'+t.file+'">'+t.file+'</a></p>').join('')+'</details>'+
- '<div class="tools"><select id="group"><option value="">전체 입력 '+inputs.length+'건</option>'+groups.map(k=>'<option value="'+k+'">'+k+' · '+esc(inputs.find(e=>e[1]===k)[3])+'</option>').join('')+'</select><input id="find" placeholder="연도, 계정명, 출처 검색"><span id="total"></span></div><div id="evidence"></div><div class="tools"><select id="memoKey">'+groups.map(k=>'<option>'+k+'</option>').join('')+'</select><input id="memoText" placeholder="선택 계정의 검토 메모" style="flex:1"><button id="memoSave">메모 저장</button></div><p>동일 키의 모든 연도에 판정이 적용됩니다. 계정 단위 검토 기록은 현재 브라우저와 자료 버전에 저장됩니다.　<button id="exportReview">검토 기록 저장</button></p>')
+ '<div class="tools"><select id="group"><option value="">전체 입력 '+inputs.length+'건</option>'+groups.map(k=>'<option value="'+k+'">'+k+' · '+esc(inputs.find(e=>e[1]===k)[3])+'</option>').join('')+'</select><input id="find" placeholder="연도, 계정명, 출처 검색"><span id="total"></span></div><div id="evidence"></div><div class="tools"><select id="memoKey">'+groups.map(k=>'<option>'+k+'</option>').join('')+'</select><input id="memoText" placeholder="선택 계정의 검토 메모" style="flex:1"><button id="memoSave">메모 저장</button></div><p>승인은 같은 키의 표시된 전체 연도 묶음에 적용됩니다. 원문 대조 여부는 메모에 남겨주세요. 값·근거·단위가 바뀌면 해당 묶음만 재검토합니다.</p>')
 function audit(){
  const key=$('#group').value,q=$('#find').value.trim().toLowerCase()
  const list=inputs.filter(t=>(!key||t[1]===key)&&t.join(' ').toLowerCase().includes(q)).sort((a,b)=>b[0]-a[0])
  $('#total').textContent=list.length+'건 / 보류 '+Object.values(marks).filter(x=>x==='보류').length+'개 계정'
  $('#evidence').innerHTML=table(['연도','계정 판정','표준 키','원문 항목','원천값','단위','모델 값','원문'],list.map(([y,k,id,label,v,u])=>[
- y,'<select aria-label="'+k+'" data-key="'+k+'">'+['미검토','승인','보류'].map(s=>'<option '+(marks[k]===s?'selected':'')+'>'+s+'</option>').join('')+'</select>',k,esc(label),v.toLocaleString('ko-KR',{maximumFractionDigits:10}),u,years[y-2016][k].toLocaleString('ko-KR',{maximumFractionDigits:10})+' '+(({'원':'억','천원':'억','백만원':'억','주':'백만주','%':'비율'})[u]||u),'<a target="_blank" rel="noreferrer" href="'+esc(source.sources[id])+'">'+id+' ↗</a>']))
+ y,'<select aria-label="'+k+'" data-key="'+k+'">'+['미검토','승인','보류','오류',...(marks[k]==='재검토'?['재검토']:[])].map(s=>'<option '+(marks[k]===s?'selected':'')+'>'+s+'</option>').join('')+'</select>',k,esc(label),v.toLocaleString('ko-KR',{maximumFractionDigits:10}),u,years[y-2016][k].toLocaleString('ko-KR',{maximumFractionDigits:10})+' '+(({'원':'억','천원':'억','백만원':'억','주':'백만주','%':'비율'})[u]||u),'<a target="_blank" rel="noreferrer" href="'+esc(source.sources[id])+'">'+id+' ↗</a>']))
 }
 $('#group').onchange=$('#find').oninput=audit
-$('#evidence').onchange=e=>{marks[e.target.dataset.key]=e.target.value;try{localStorage.setItem(storage,JSON.stringify(marks))}catch{alert('저장 제한. 기록을 내려받으세요.')}audit();if(!$('#save').disabled)render()}
-let memos={}
-try{memos=JSON.parse(localStorage.getItem(storage+'-notes')||'{}')}catch{}
-$('#memoKey').onchange=()=>{$('#memoText').value=memos[$('#memoKey').value]||'';$('#memoSave').textContent='메모 저장'}
+const desk=notebook({data,keys:[...new Set([...contract.keys()].map(id=>id.split('/')[1]))],params,engine:meta.engine,refresh})
+const {book}=desk
+marks=desk.marks()
+function refresh(){
+ marks=desk.marks()
+ audit()
+ if(!$('#save').disabled){render();focusPanel()}
+}
+function focusPanel(){
+ const {x,v,rows}=current,base=book.base,diff=desk.diff()
+ const effect=years[9].deposit*100/x.shares,low=v.price-effect*x.depositRate
+ const threshold=(x.quote-low)/effect
+ const pending=groups.filter(k=>['보류','오류','재검토'].includes(marks[k]))
+ const unreviewed=groups.filter(k=>!marks[k]||marks[k]==='미검토')
+ const changed=base?Object.keys(applied).filter(k=>base.settings[k]!==applied[k]):[]
+ const changeText=base?esc(base.date.slice(0,10))+' 대비 입력 '+diff.length+'건 · 가정 '+changed.length+'건 · 주당 '+(v.price>=base.price?'+':'')+num(v.price-base.price)+'원'+(base.engine!==meta.engine?' · 계산 코드 변경':''):'비교 기준 미지정'
+ const gap=v.flows[3]?.fcff/rows[7].fcff-1
+ let bridge=''
+ if(base&&changed.length){
+  try{
+   const settings=Object.fromEntries(Object.keys(params).map(k=>[k,base.settings[k]/scale(k)]))
+   const fixed=analyze(years,settings).v
+   if(fixed){
+    const signed=n=>(n>0?'+':'')+num(n)+'원'
+    bridge='<p>저장 당시 '+num(base.price)+'원 → 이전 가정으로 재계산 '+num(fixed.price)+'원 → 현재 '+num(v.price)+'원　 /　입력·모델 효과 '+signed(fixed.price-base.price)+' · 가정 효과 '+signed(v.price-fixed.price)+'</p>'
+   }
+  }catch{bridge='<p>이전 가정으로 재계산할 수 없습니다.</p>'}
+ }
+ $('#focus').hidden=false
+ const customized=Object.keys(applied).filter(k=>Math.abs(applied[k]/scale(k)-defaults[k])>1e-10)
+ $('#focus').innerHTML='<div class="tools"><b>검토함　'+pending.length+'건 우선 · 미검토 '+unreviewed.length+'개 계정 · 참고 결측 '+missing.length+'건</b><button id="queue">계정 검토 →</button><button id="compare">'+changeText+'</button></div>'+
+ (customized.length?'<p><strong>개인 가정 적용</strong>　'+customized.map(k=>params[k][0]+' '+applied[k]+(scale(k)===1?'':'%')).join(' · ')+'</p>':'')+
+ '<p><strong>단기금융상품</strong>　'+link(2025,'deposit',f(years[9].deposit)+'억원')+' 중 '+pct(x.depositRate)+' 인정 · 전액 제외 '+num(low)+'원 ↔ 전액 인정 '+num(low+effect)+'원　'+(threshold>=0&&threshold<=1?'기준가와 같아지는 비율 <b>'+pct(threshold)+'</b>':'범위 내 기준가 교차 없음')+'　<button id="adjust">가정 조정</button></p>'+
+ '<p>실판매량 미확보 · 국내 점유율 대용 · 유지투자 추정　'+(Math.abs(gap)>.2?' / 전환 첫해 FCFF '+pct(gap)+' 변동 · <a href="#valuation">재투자 방식 확인</a>':'')+(missing.length?' / 결측 '+esc(missing.join(', ')):'')+'</p>'
+ $('#queue').onclick=()=>openDrawer(2025,pending[0]||(unreviewed.includes(book.last)?book.last:null)||unreviewed[0]||'deposit',true)
+ $('#compare').onclick=openDesk
+ $('#adjust').onclick=()=>{$('[name=depositRate]').focus();$('[name=depositRate]').select()}
+ $('#changes').innerHTML='<h3>'+changeText+'</h3>'+bridge+changed.map(k=>'<p>'+params[k][0]+'　'+esc(base.settings[k])+' → '+applied[k]+'</p>').join('')+
+ diff.map(d=>'<p>'+esc(d.key)+'　'+d.kind+'　'+esc(d.before?.slice(0,d.kind==='근거·단위 변경'?5:4).join(' ')??'—')+' → '+esc(d.after?.slice(0,d.kind==='근거·단위 변경'?5:4).join(' ')??'—')+'</p>').join('')
+}
+function openDesk(){$('#desk').open=true;$('#desk').scrollIntoView()}
+$('a[href="#desk"]').onclick=openDesk
+function valid(){
+ if($('#save').disabled||$('#alert').textContent){alert('유효한 가정으로 다시 계산 후 저장하세요.');return false}
+ return true
+}
+$('#pin').onclick=()=>{if(valid()){book.settings=applied;desk.save();$('#pin').textContent='적용 가정 기억 ✓'}}
+$('#checkpoint').onclick=()=>{if(valid())desk.checkpoint(current.v.price,applied)}
+$('#evidence').onchange=e=>desk.decide(e.target.dataset.key,e.target.value)
+$('#memoKey').onchange=()=>{$('#memoText').value=book.memos[$('#memoKey').value]||'';$('#memoSave').textContent='메모 저장'}
+if(groups.includes(book.last))$('#memoKey').value=$('#group').value=book.last
 $('#memoKey').onchange()
 $('#memoText').oninput=()=>$('#memoSave').textContent='메모 저장'
-$('#memoSave').onclick=()=>{memos[$('#memoKey').value]=$('#memoText').value;try{localStorage.setItem(storage+'-notes',JSON.stringify(memos));$('#memoSave').textContent='저장됨'}catch{alert('기록을 내려받으세요.')}}
-$('#exportReview').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:meta.version,marks,memos},null,2)]));a.download='nongshim-verdict.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#memoSave').onclick=()=>{book.last=$('#memoKey').value;book.memos[$('#memoKey').value]=$('#memoText').value;desk.save();$('#memoSave').textContent=$('#saved').textContent}
+$('#group').onchange=()=>{book.last=$('#group').value;desk.save();audit();if($('#group').value){$('#memoKey').value=$('#group').value;$('#memoKey').onchange()}}
+const drawer=$('#drawer')
+function openDrawer(y,key,queue=false){
+ const {facts,steps,assumptions}=trace(y,key)
+ const keys=queue?[key]:[...new Set(facts.map(id=>id.split('/')[1]))]
+ const order=['오류','보류','재검토','미검토','승인']
+ const sorted=[...groups].sort((a,b)=>order.indexOf(marks[a]||'미검토')-order.indexOf(marks[b]||'미검토'))
+ const status=k=>marks[k]||'미검토'
+ const kind=queue?'계정별 검토':y>2025?'자체 추정':steps.length?'모델 계산':'수집 입력'
+ drawer.innerHTML='<h2>'+kind+'　'+(queue?'':y+' · ')+esc(key)+'<button id="closeDrawer">닫기 ×</button></h2>'+
+ (queue?'<div class="tools"><select id="jump">'+sorted.map(k=>'<option value="'+k+'" '+(k===key?'selected':'')+'>'+status(k)+' · '+k+'</option>').join('')+'</select><button id="next">다음 미검토 →</button></div>':'')+
+ (steps.length?'<p>'+esc(steps[0])+'</p>':'')+
+ (steps.length>1?'<details><summary>계산 경로 '+steps.length+'개</summary>'+steps.map(s=>'<p>'+esc(s)+'</p>').join('')+'</details>':'')+
+ (assumptions.length?'<h3>사용 중인 가정</h3><p>'+assumptions.map(k=>(params[k]?.[0]||'전환기 출발 증분 ROIC')+' '+(scale(k)===1?f(current.x[k],2):pct(current.x[k]))).join(' · ')+'</p>':'')+
+ '<p>단위·기간·필수값 검사 통과. 원문은 직접 대조하세요. <b>판정은 각 계정의 전체 연도 묶음에 적용</b>되며 개별 수치 확인과 구분됩니다. 굵은 연도는 선택한 계산에 쓰인 입력입니다.</p>'+
+ keys.map(k=>{
+ const rows=inputs.filter(r=>r[1]===k).sort((a,b)=>b[0]-a[0])
+ return '<article><div class="tools"><b>'+k+' · '+rows.length+'건</b><select data-rule="'+k+'" aria-label="'+k+' 판정">'+[...new Set([status(k),'미검토','승인','보류','오류'])].map(v=>'<option>'+v+'</option>').join('')+'</select></div>'+
+ rows.map(([year,,id,label,v,u])=>{
+ const [factor,target]=units[u]??[1,u]
+ return '<p>'+(!queue&&facts.includes(year+'/'+k)?'<strong>'+year+'</strong>':year)+'　'+esc(label)+' · <a target="_blank" rel="noreferrer" href="'+esc(source.sources[id])+'">'+esc(id)+' ↗</a><br>'+esc(v)+' '+u+' × '+factor+' → '+(v*factor).toLocaleString('ko-KR',{maximumFractionDigits:10})+' '+target+'</p>'
+ }).join('')+'<textarea rows="2" placeholder="계정 메모 · 자동 저장" data-note="'+k+'">'+esc(book.memos[k]||'')+'</textarea>'+
+ (book.history.some(r=>r.k===k)?'<details><summary>판정 이력</summary>'+book.history.filter(r=>r.k===k).slice().reverse().map(r=>'<p>'+esc(r.date)+' · '+esc(r.status)+'</p>').join('')+'</details>':'')+'</article>'
+ }).join('')+'<details><summary>전처리 의도와 코드</summary>'+meta.rules.map(t=>'<p class="intent">'+esc(t.intent)+' <a target="_blank" href="'+esc(t.file)+'">'+esc(t.file)+'</a></p>').join('')+'</details>'
+ $('#closeDrawer').onclick=()=>drawer.close()
+ if(queue){
+  book.last=key;desk.save()
+  $('#jump').onchange=e=>openDrawer(y,e.target.value,true)
+  const index=sorted.indexOf(key)
+  const next=[...sorted.slice(index+1),...sorted.slice(0,index)].find(k=>status(k)==='미검토')
+  $('#next').disabled=!next
+  $('#next').onclick=()=>openDrawer(y,next,true)
+ }
+ drawer.oninput=e=>{
+  const k=e.target.dataset.note
+  if(k){book.last=k;book.memos[k]=e.target.value;desk.save();if($('#memoKey').value===k)$('#memoKey').onchange()}
+ }
+ drawer.onchange=e=>{
+  const k=e.target.dataset.rule
+  if(k){const pos=drawer.scrollTop;desk.decide(k,e.target.value);openDrawer(y,key,queue);drawer.scrollTop=pos}
+ }
+ if(!drawer.open)drawer.showModal()
+ drawer.scrollTop=0
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-metric]')
+ if(b)openDrawer(Number(b.dataset.year),b.dataset.metric)
+})
 audit()
-if(!$('#save').disabled)render()
-if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+run()
+if(location.hash==='#desk')openDesk()
+else if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
