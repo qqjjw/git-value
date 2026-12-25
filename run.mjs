@@ -1,12 +1,15 @@
+import {build as report} from './report/build.mjs'
 import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {prepare,analyze} from './nongshim/model.mjs'
 import {contract} from './nongshim/contract.mjs'
 import {snapshot,changes,validate} from './core/audit.mjs'
-process.chdir(fileURLToPath(new URL('.',import.meta.url)))
+
 const [command='status',company='004370',arg]=process.argv.slice(2)
 function run(){
+ if(command==='report')return report(process.argv.slice(3))
+ process.chdir(fileURLToPath(new URL('.',import.meta.url)))
  if(company!=='004370')throw Error('등록된 기업은 농심 004370입니다.')
  const file='nongshim/source.json',src=JSON.parse(fs.readFileSync(file)),data=snapshot(src)
  const missing=validate(src.entries,contract,src.sources??null)
@@ -20,7 +23,8 @@ function run(){
  }
  if(command==='build'||command==='check'){
   execFileSync(process.execPath,['nongshim/build.mjs',...(command==='check'?['--check']:[])],{stdio:'inherit'})
-  if(command==='check')for(const test of ['check','audit','review','nongshim','workspace'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
+  if(command==='check')report(['--check'])
+  if(command==='check')for(const test of ['check','audit','review','nongshim','workspace','mapping'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
   return
  }
  if(command!=='status'&&command!=='diff')throw Error('status | diff | inspect | build | check')

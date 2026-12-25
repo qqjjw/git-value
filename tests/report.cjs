@@ -1,0 +1,37 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path')
+;(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+ try{
+  const p=await browser.newPage({viewport:{width:390,height:844}})
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.setDefaultTimeout(6000)
+  if(!process.env.LIVE)await p.route('https://example.test/report/',r=>r.fulfill({path:path.resolve('report/index.html')}))
+  await p.goto(process.env.LIVE||'https://example.test/report/')
+  await p.waitForSelector('#summary')
+  assert.match(await p.innerText('#output'),/35,143/)
+  for(const i of ['1','2']){
+   await p.selectOption('#sample',i)
+   await p.click('[data-key=cost][data-year="2025"]')
+   assert.match(await p.innerText('#drawer'),/부호 규칙/)
+   await p.keyboard.press('Escape')
+   await p.click('#ledger button')
+   assert.match(await p.innerText('#drawer'),/중복 후보/)
+   await p.keyboard.press('Escape')
+  }
+  await p.setInputFiles('#file',{name:'test.csv',mimeType:'text/csv',buffer:Buffer.from('label,unit,scope,source,2025\n수량,개,국내,판매표,121')})
+  await p.waitForSelector('h1:has-text("test.csv")')
+  await p.click('#ledger button')
+  await p.selectOption('[data-assign="0"]','sales')
+  await p.click('[data-bind="0"]')
+  assert.match(await p.inputValue('#config'),/국내.*수량/)
+  assert.match(await p.innerText('#ledger'),/단위 확인/)
+  await p.click('#setup summary')
+  await p.fill('#config',JSON.stringify({aliases:{수량:'qty'},required:['qty'],metrics:{qty:{name:'출하량',unit:'개'}}}))
+  await p.click('#apply')
+  assert.equal(await p.innerText('[data-key=qty]'),'121')
+  assert.equal(await p.evaluate(()=>document.body.scrollWidth),390)
+  assert.deepEqual(errors,[])
+  console.log('Browser report checks passed')
+ }finally{await browser.close()}
+})()
