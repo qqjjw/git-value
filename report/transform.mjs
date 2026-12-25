@@ -41,6 +41,8 @@ const definitions=[
  ['parent','지배기업 소유주지분','지배기업의 소유주지분'],['nci','비지배지분','비지배지분순손익'],
  ['assets','자산총계','Total Assets'],['liab','부채총계','Total Liabilities'],['eq','자본총계','Total Equity'],
  ['cfo','영업활동으로 인한 현금흐름','영업활동현금흐름'],['cash','현금및현금성자산'],
+ ['comprehensive','총포괄손익','총포괄이익'],['comprehensiveParent','총포괄이익 중 지배기업'],['comprehensiveNci','총포괄이익 중 비지배지분'],
+ ['oci','기타포괄손익','법인세비용차감후기타포괄손익'],
  ['totalSales','총매출액'],['deduct','매출에누리등'],['otherIncome','기타수익'],['otherCost','기타비용'],
  ['financeIncome','금융수익'],['financeCost','금융비용','금융원가'],['affiliate','지분법손익','지분법이익']
 ]
@@ -112,7 +114,7 @@ export function transform(table,config={}){
   for(const year of years){
    const get=k=>cells.get(year+'/'+k)?.value
    for(const k of required)if(get(k)==null)missing.push(year+'/'+k)
-   for(const [name,keys] of [['매출 − 원가 − 매출총이익',['sales','cost','grossProfit']],['매출총이익 − 판관비 − 영업이익',['grossProfit','sga','ebit']],['세전이익 − 법인세 − 순이익',['pretax','tax','profit']],['순이익 − 지배 − 비지배',['profit','parent','nci']],['자산 − 부채 − 자본',['assets','liab','eq']]]){
+   for(const [name,keys] of [['매출 − 원가 − 매출총이익',['sales','cost','grossProfit']],['매출총이익 − 판관비 − 영업이익',['grossProfit','sga','ebit']],['세전이익 − 법인세 − 순이익',['pretax','tax','profit']],['순이익 − 지배 − 비지배',['profit','parent','nci']],...(get('comprehensive')!=null?[['총포괄이익 − 지배 − 비지배',['comprehensive','comprehensiveParent','comprehensiveNci']]]:[]),['자산 − 부채 − 자본',['assets','liab','eq']]]){
     const values=keys.map(get),gap=values.includes(undefined)?null:values[0]-values[1]-values[2]
     checks.push({year,name,keys,gap,state:gap==null?'미검증':Math.abs(gap)<1e-8?'일치':'불일치'})
    }

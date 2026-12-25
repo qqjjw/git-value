@@ -3,12 +3,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {parse,transform,csv} from './transform.mjs'
-import {parsePaste,guessFields} from './input.mjs'
+import {automate} from './auto.mjs'
+import {parsePaste} from './input.mjs'
 const here=fileURLToPath(new URL('.',import.meta.url))
 const read=f=>fs.readFileSync(path.resolve(here,f),'utf8')
 const literal=v=>JSON.stringify(v).replaceAll('<','\\u003c')
 export function html(bundles){
- const files=['transform.mjs','input.mjs'].map(read)
+ const files=['transform.mjs','input.mjs','auto.mjs'].map(f=>read(f).replace(/^import .*$/gm,''))
  const intent=files.map(src=>{
   const note=src.match(/^\/\* @intent ([\s\S]+?)\*\//)?.[1].trim()
   if(!note)throw Error('@intent 누락')
@@ -21,11 +22,11 @@ export function html(bundles){
 export function build(args){
  const [file,rules,out]=args
  const sample=!file||file==='--check'||file==='--examples'
- const bundles=sample?[['농심 · 004370','IS2025'],['삼양식품 · 003230','peer003230'],['오뚜기 · 007310','peer007310']].map(([name,f])=>({name,text:read('examples/'+f+'.json'),config:f==='IS2025'?{}:JSON.parse(read('examples/signed.json'))})):
+ const bundles=sample?[['농심 · 004370','IS2025'],['삼양식품 · 003230','peer003230'],['오뚜기 · 007310','peer007310']].map(([name,f])=>({name,text:read('examples/'+f+'.json')})):
  [{name:path.basename(file),text:fs.readFileSync(file,'utf8'),config:rules&&rules!=='-'?JSON.parse(fs.readFileSync(rules,'utf8')):{}}]
  for(const b of bundles){
   const data=parsePaste(b.text,parse,csv)
-  if(!sample)b.config={...b.config,fields:{...guessFields(data).fields,...b.config.fields}}
+  b.config=automate(data,b.name,b.config)
   const {records,sections}=transform(data,b.config)
   const excluded=records.filter(r=>!r.reason&&r.issues.length)
   const errors=sections.flatMap(s=>s.checks).filter(c=>c.state==='불일치')

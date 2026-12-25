@@ -44,6 +44,7 @@ function renderData(next,settings,remember=true,message=''){
  render(message)
 }
 function edit(settings,msg){
+ delete settings.automaticBase
  try{renderData(input,settings,true,msg)}catch(e){error(e.message)}
 }
 function render(message){
@@ -82,6 +83,7 @@ function render(message){
  const checks=allChecks(),total=records.length
  const side='<aside class="column side"><section class="panel review"><div class="pad"><h2>확인할 항목 '+badge(groups.length+'개',groups.length?'warn':'')+'</h2>'+
  '<p class="hint">'+(groups.length?'같은 문제는 여러 해를 묶어 표시합니다.':'남은 입력 오류가 없습니다. 원문 대조는 별도입니다.')+'</p></div><div id="queue"></div></section>'+
+ (config.decisions?.length?'<section class="panel pad"><h2>자동 처리 근거</h2>'+config.decisions.map(d=>'<p class="hint">'+esc(d)+'</p>').join('')+'</section>':'')+
  '<section class="panel pad"><div class="bar"><h2>자료 반영 현황</h2><button class="link" id="all">원본 보기</button></div>'+
  '<div class="track"><span style="width:'+100*ok/total+'%"></span><i style="width:'+100*(total-ok-excluded)/total+'%"></i></div>'+
  '<div class="statline"><span>보고서 반영</span><b>'+ok+' / '+total+'개 값</b></div><div class="statline"><span>검토 대기</span><b class="bad">'+(total-ok-excluded)+'개 값</b></div>'+

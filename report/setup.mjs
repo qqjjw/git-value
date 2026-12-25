@@ -67,6 +67,8 @@ function setup(item,cfg,existing=false,focus=''){
   }
   const values=k=>Array.from(dlg.querySelectorAll('[name="'+k+'"]:checked'),el=>el.value)
   const next={...cfg,fields,defaults,invert:values('invert'),required:values('required')}
+  delete next.automaticBase
+  if(cfg.decisions?.length)next.decisions=[...cfg.decisions,'이후 자료 설정 변경 · 현재 적용값은 규칙 참조']
   if(!existing&&Object.keys(next.exclude??{}).length&&!confirm('불러온 규칙에 직접 제외한 위치가 있습니다. 이 자료에도 제외를 적용할까요? 취소하면 제외 없이 진행합니다.'))delete next.exclude
   try{
    if(!existing&&!canLeave())return
@@ -78,11 +80,12 @@ function setup(item,cfg,existing=false,focus=''){
 function canLeave(){return !dirty||confirm('저장하지 않은 변경 내용이 사라집니다. 자료를 바꿀까요?')}
 function ingest(text,name,pasted=false){
  const data=parsePaste(text)
- const {fields}=guessFields(data)
- const cfg={fields,defaults:{}}
- if(!fields.source&&!data.defaults?.source&&!pasted)cfg.defaults.source=name
+ const cfg=automate(data,pasted?'':name)
  const item={name,text,data,custom:true}
- setup(item,cfg)
+ if(!canLeave())return
+ renderData(item,cfg,false,'자동 처리 완료 · 확인할 값은 계산에서 제외했습니다. 자료 설정에서 보완할 수 있습니다.')
+ dirty=true
+ window.scrollTo(0,0)
 }
 function pasteDialog(){
  modal('엑셀 표 붙여넣기','<p>열 이름을 포함해 한 기업의 표를 복사하세요. 연도별 표와 한 행에 한 값이 있는 표 모두 가능합니다.</p>'+
@@ -162,7 +165,7 @@ $('more').onclick=()=>{
  '<button class="todo" id="print">보고서 인쇄 · PDF 저장</button><button class="todo" id="rules">다른 자료에 쓸 규칙 저장</button>'+
  '<button class="todo" id="export">검토 근거 내려받기</button><details><summary>고급 · 규칙 직접 편집</summary><textarea id="config" rows="10" aria-label="매핑 설정">'+esc(JSON.stringify(config,null,2))+'</textarea><button id="advanced">규칙 적용</button></details>')
  $('print').onclick=()=>{dlg.close();window.print()}
- $('rules').onclick=()=>download('mapping.json',config)
+ $('rules').onclick=()=>download('mapping.json',config.automaticBase??config)
  $('export').onclick=()=>download('evidence.json',{name:input.name,config,intent,code:transformText,records:model.records,checks:allChecks(),missing:model.sections.map(s=>[s.scope,s.missing])})
  $('advanced').onclick=()=>{
   try{edit(JSON.parse($('config').value),'규칙을 적용했습니다.')}catch(e){error(e.message)}
