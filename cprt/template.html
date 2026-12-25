@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copart · 현금창출력과 장기 위험</title>
+<style>
+body{max-width:980px;margin:20px auto;background:#edf1ee;color:#163633;font:15px/1.7 Arial,sans-serif;word-break:keep-all}main{background:white;padding:3.5%}nav,form{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}a{color:#065847}h1{font-size:30px;line-height:1.2}h2{font-size:16px;background:#133c35;color:white;padding:6px 10px}small{font-size:13px;color:#46665c}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px 10px;text-align:right;border-bottom:1px solid #dbe3de}td:first-child,th:first-child{text-align:left}th,.focus{background:#eaf4ee}.focus{padding:12px;border-left:4px solid #278369}input{width:60px;padding:5px;font:inherit}output{display:block;margin:10px 0;font-weight:bold;color:#005a49}button{padding:7px 13px}
+</style>
+<main><nav><strong>VALUE RECORD　/　미국 경매업</strong><a href="audit.html">세 기업 원본 검토 ↗</a><a href="../">기업 목록</a></nav>
+<h1>Copart　<small>NASDAQ · CPRT</small></h1>
+<p class="focus"><b>2026.12.24 기준 5년 이상 관찰 후보　·　종가 $34.14</b><br>보험사에서 사고차를 받아 견인·보관·서류 처리 후 입찰자에게 팔고 수수료를 받는다. 에이전트가 입찰을 대신해도 차량과 서류를 실제로 인도하는 비용은 남는다. 좋은 입지의 허가받은 부지와 많은 구매자가 보험사의 순회수액을 높이는지가 관건이다.</p>
+<h2>01　투자 후 남은 현금 비교　/　백만 달러</h2>
+<div class="scroll"><table><tr><th>기업</th><th>5개 결산</th><th>누적 FCF</th><th>누적 FCF / 매출</th><th>인수 순지출</th><th>흑자 연수</th></tr>@rows</table></div>
+<p>FCF는 영업현금 − 현금 투자지출이다. 인수 대금은 별도로 표시했다. WM은 생산자산 취득, RSG·CPRT는 유형자산 취득 기준이다. CPRT는 7월, 다른 두 회사는 12월 결산이다. 수수료 중심 순액 매출과 폐기물 처리 매출은 인식 구조가 다르므로 마진의 절대 비교에는 한계가 있다.</p>
+<div class="scroll"><table><tr><th>CPRT</th><th>매출</th><th>영업이익</th><th>영업현금</th><th>투자</th><th>FCF</th></tr>@history</table></div>
+<small>최근 12개월은 2026년 10월 말까지다. 세 회사의 102개 입력값을 공통 엔진으로 환산했다. 이 표는 현금창출력 비교용으로 전체 재무제표 대사는 미완료다. <a href="audit.html">공시 원장</a> · <a href="extract.py">추출 기준</a></small>
+<h2>02　기본 사업 가치　/　추가 AI 효과 0</h2>
+<p>최근 영업이익에 정상 세율 24%를 적용한다. 향후 5년 동안 세후영업이익 성장률을 증분 ROIC 25%로 나눈 비율만큼 재투자한다고 가정한다. 안정기 성장률 2.5%, 증분 ROIC 15%다. 성장률·할인율 등은 분석 가정이며 실제로 지출한 시설투자를 다시 차감하지 않는다.</p>
+<form id="base"><label>5년 성장률 <input name="growth" type="number" min="0" max="20" step="any" value="7" required> %</label><label>WACC <input name="wacc" type="number" min="4" max="18" step="any" value="8.5" required> %</label><label>유보 현금 등 <input name="reserve" type="number" min="0" max="1086" step="any" value="500" required> 백만 달러</label></form>
+<div class="scroll"><table id="flows"></table></div><output id="value"></output>
+<small>10월 말 현금·제한 현금 1,478.319 및 매도가능증권 773.694에서 12월 8일까지 자사주 매입 1,165.8, 상환 가능 비지배지분 15.419, 유보 현금 등 추정액을 뺀다. 12월 8일 발행주식 872.26244백만 주 기준이다. 12월 18일 인출한 대출 1,750은 같은 금액의 현금 유입과 상계했다. 이후 사용처·현금 변동·추가 희석은 미반영이다.</small>
+<h2>03　AI 손실의 현재가치　/　주주가치에서만 차감</h2>
+<p>AI가 수수료를 압박하거나 자율주행이 장기 사고차 유입을 줄이는 상황을 따로 시험한다. 6년 차부터 영구적으로 잃는 분량을 안정기 가치에 곱한다. 두 위험을 합친 시나리오이며 실제 발생 확률은 확인되지 않았다. 손실을 끄면 기본 가치로 돌아간다.</p>
+<form id="risk"><label>발생 확률 <input name="prob" type="number" min="0" max="100" value="0" step="any" required> %</label><label>발생 시 손실률 <input name="loss" type="number" min="0" max="100" value="20" step="any" required> %</label><button type="button" id="stress">30% × 20% 시험</button><button type="reset">위험 끄기</button></form>
+<output class="focus" id="net"></output>
+<h2>04　현금이 깨지는 조건</h2>
+<p>2026년 7월 결산 기준 처리 차량의 79%가 보험사에서 왔다. 사고 빈도 하락을 수리비 상승과 전손 판정률 증가가 얼마나 상쇄하는지 확인한다. 차량 한 대당 수수료, 보험사 물량, 부지 투자 후 현금이 함께 악화되면 재검토한다.</p>
+<p>2026년 10월 ACV 인수로 순현금 약 17.17억 달러가 지출됐다. 최근 분기 영업이익은 전년 대비 약 15.4% 감소했다. 과거 인수 전의 현금창출력을 그대로 연장하기 어렵다. 향후 2년간 인수 후 영업마진, 투자지출, 순차입금과 주당 FCF를 우선 추적한다.</p>
+<nav><a href="https://www.sec.gov/Archives/edgar/data/900075/000119312526405731/cprt-20260731.htm">사업·위험 10-K</a><a href="https://www.sec.gov/Archives/edgar/data/900075/000119312526492197/cprt-20261031.htm">10-Q 및 후속 사건</a><a href="https://www.sec.gov/Archives/edgar/data/900075/000119312526503454/d198529d8k.htm">12월 대출</a><a href="https://stockanalysis.com/stocks/cprt/">시세</a><a href="build.mjs">계산 근거</a></nav>
+</main>
+<script>
+const el=k=>document.getElementById(k),base=el('base'),risk=el('risk'),n=(form,key)=>form.elements[key].valueAsNumber
+function update(){
+ el('net').textContent=el('value').textContent=el('flows').textContent=''
+ if(!base.checkValidity()||!risk.checkValidity()){el('net').textContent='입력 범위를 확인하세요.';return}
+ const w=n(base,'wacc')/100,g=n(base,'growth')/100,shares=872.26244
+ let nopat=@op*.76,pv=0
+ el('flows').innerHTML='<tr><th>기간</th><th>NOPAT</th><th>재투자</th><th>FCFF</th><th>현재가치</th></tr>'
+ for(let i=1;i<=5;i++){
+  nopat*=1+g
+  const inv=nopat*g/.25,f=nopat-inv,d=f/(1+w)**i
+  pv+=d
+  el('flows').insertAdjacentHTML('beforeend','<tr><td>'+i+'년 차</td>'+[nopat,inv,f,d].map(x=>'<td>'+x.toFixed(1)+'</td>').join('')+'</tr>')
+ }
+ const tv=nopat*1.025*(1-.025/.15)/(w-.025)/(1+w)**5
+ const ev=pv+tv,equity=ev+1478.319+773.694-1165.8-15.419-n(base,'reserve')
+ el('value').textContent='영업가치 '+ev.toFixed(0)+'백만 달러 · 잔존가치 비중 '+(100*tv/ev).toFixed(1)+'% · 기본 주당가치 $'+(equity/shares).toFixed(2)
+ const loss=tv*n(risk,'prob')*n(risk,'loss')/10000
+ el('net').textContent='기본 주주가치 '+equity.toFixed(0)+' − AI 손실 '+loss.toFixed(0)+' = '+(equity-loss).toFixed(0)+'백만 달러　/　주당 $'+((equity-loss)/shares).toFixed(2)
+}
+el('stress').onclick=()=>{risk.elements.prob.value=30;risk.elements.loss.value=20;update()}
+risk.onreset=()=>setTimeout(update,0);base.oninput=risk.oninput=update;base.onsubmit=risk.onsubmit=e=>e.preventDefault();update()
+</script></html>

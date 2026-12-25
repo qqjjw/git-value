@@ -1,0 +1,272 @@
+[
+ {
+  "year": 2021,
+  "scope": "연간",
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "locator": "2021-01-01 ~ 2021-12-31 / RevenueFromContractWithCustomerExcludingAssessedTax",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837024001049/0001558370-24-001049-index.html",
+  "value": 17931000000
+ },
+ {
+  "year": 2021,
+  "scope": "연간",
+  "label": "PaymentsToAcquireProductiveAssets",
+  "locator": "2021-01-01 ~ 2021-12-31 / PaymentsToAcquireProductiveAssets",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837024001049/0001558370-24-001049-index.html",
+  "value": 1904000000
+ },
+ {
+  "year": 2021,
+  "scope": "연간",
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "locator": "2021-01-01 ~ 2021-12-31 / NetCashProvidedByUsedInOperatingActivities",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837024001049/0001558370-24-001049-index.html",
+  "value": 4338000000
+ },
+ {
+  "year": 2021,
+  "scope": "연간",
+  "label": "OperatingIncomeLoss",
+  "locator": "2021-01-01 ~ 2021-12-31 / OperatingIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837024001049/0001558370-24-001049-index.html",
+  "value": 2965000000
+ },
+ {
+  "year": 2021,
+  "scope": "연간",
+  "label": "NetIncomeLoss",
+  "locator": "2021-01-01 ~ 2021-12-31 / NetIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837024001049/0001558370-24-001049-index.html",
+  "value": 1816000000
+ },
+ {
+  "year": 2021,
+  "scope": "연간",
+  "label": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "locator": "2021-01-01 ~ 2021-12-31 / PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837024001049/0001558370-24-001049-index.html",
+  "value": 75000000
+ },
+ {
+  "year": 2022,
+  "scope": "연간",
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "locator": "2022-01-01 ~ 2022-12-31 / RevenueFromContractWithCustomerExcludingAssessedTax",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837025001132/0001558370-25-001132-index.html",
+  "value": 19698000000
+ },
+ {
+  "year": 2022,
+  "scope": "연간",
+  "label": "PaymentsToAcquireProductiveAssets",
+  "locator": "2022-01-01 ~ 2022-12-31 / PaymentsToAcquireProductiveAssets",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837025001132/0001558370-25-001132-index.html",
+  "value": 2587000000
+ },
+ {
+  "year": 2022,
+  "scope": "연간",
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "locator": "2022-01-01 ~ 2022-12-31 / NetCashProvidedByUsedInOperatingActivities",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837025001132/0001558370-25-001132-index.html",
+  "value": 4536000000
+ },
+ {
+  "year": 2022,
+  "scope": "연간",
+  "label": "OperatingIncomeLoss",
+  "locator": "2022-01-01 ~ 2022-12-31 / OperatingIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837025001132/0001558370-25-001132-index.html",
+  "value": 3365000000
+ },
+ {
+  "year": 2022,
+  "scope": "연간",
+  "label": "NetIncomeLoss",
+  "locator": "2022-01-01 ~ 2022-12-31 / NetIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837025001132/0001558370-25-001132-index.html",
+  "value": 2238000000
+ },
+ {
+  "year": 2022,
+  "scope": "연간",
+  "label": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "locator": "2022-01-01 ~ 2022-12-31 / PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000155837025001132/0001558370-25-001132-index.html",
+  "value": 377000000
+ },
+ {
+  "year": 2023,
+  "scope": "연간",
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "locator": "2023-01-01 ~ 2023-12-31 / RevenueFromContractWithCustomerExcludingAssessedTax",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 20426000000
+ },
+ {
+  "year": 2023,
+  "scope": "연간",
+  "label": "PaymentsToAcquireProductiveAssets",
+  "locator": "2023-01-01 ~ 2023-12-31 / PaymentsToAcquireProductiveAssets",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 2895000000
+ },
+ {
+  "year": 2023,
+  "scope": "연간",
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "locator": "2023-01-01 ~ 2023-12-31 / NetCashProvidedByUsedInOperatingActivities",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 4719000000
+ },
+ {
+  "year": 2023,
+  "scope": "연간",
+  "label": "OperatingIncomeLoss",
+  "locator": "2023-01-01 ~ 2023-12-31 / OperatingIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 3575000000
+ },
+ {
+  "year": 2023,
+  "scope": "연간",
+  "label": "NetIncomeLoss",
+  "locator": "2023-01-01 ~ 2023-12-31 / NetIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 2304000000
+ },
+ {
+  "year": 2023,
+  "scope": "연간",
+  "label": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "locator": "2023-01-01 ~ 2023-12-31 / PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 170000000
+ },
+ {
+  "year": 2024,
+  "scope": "연간",
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "locator": "2024-01-01 ~ 2024-12-31 / RevenueFromContractWithCustomerExcludingAssessedTax",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 22063000000
+ },
+ {
+  "year": 2024,
+  "scope": "연간",
+  "label": "PaymentsToAcquireProductiveAssets",
+  "locator": "2024-01-01 ~ 2024-12-31 / PaymentsToAcquireProductiveAssets",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 3231000000
+ },
+ {
+  "year": 2024,
+  "scope": "연간",
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "locator": "2024-01-01 ~ 2024-12-31 / NetCashProvidedByUsedInOperatingActivities",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 5390000000
+ },
+ {
+  "year": 2024,
+  "scope": "연간",
+  "label": "OperatingIncomeLoss",
+  "locator": "2024-01-01 ~ 2024-12-31 / OperatingIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 4063000000
+ },
+ {
+  "year": 2024,
+  "scope": "연간",
+  "label": "NetIncomeLoss",
+  "locator": "2024-01-01 ~ 2024-12-31 / NetIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 2746000000
+ },
+ {
+  "year": 2024,
+  "scope": "연간",
+  "label": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "locator": "2024-01-01 ~ 2024-12-31 / PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 7488000000
+ },
+ {
+  "year": 2025,
+  "scope": "연간",
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "locator": "2025-01-01 ~ 2025-12-31 / RevenueFromContractWithCustomerExcludingAssessedTax",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 25204000000
+ },
+ {
+  "year": 2025,
+  "scope": "연간",
+  "label": "PaymentsToAcquireProductiveAssets",
+  "locator": "2025-01-01 ~ 2025-12-31 / PaymentsToAcquireProductiveAssets",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 3227000000
+ },
+ {
+  "year": 2025,
+  "scope": "연간",
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "locator": "2025-01-01 ~ 2025-12-31 / NetCashProvidedByUsedInOperatingActivities",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 6043000000
+ },
+ {
+  "year": 2025,
+  "scope": "연간",
+  "label": "OperatingIncomeLoss",
+  "locator": "2025-01-01 ~ 2025-12-31 / OperatingIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 4308000000
+ },
+ {
+  "year": 2025,
+  "scope": "연간",
+  "label": "NetIncomeLoss",
+  "locator": "2025-01-01 ~ 2025-12-31 / NetIncomeLoss",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 2708000000
+ },
+ {
+  "year": 2025,
+  "scope": "연간",
+  "label": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "locator": "2025-01-01 ~ 2025-12-31 / PaymentsToAcquireBusinessesNetOfCashAcquired",
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.html",
+  "value": 395000000
+ }
+]

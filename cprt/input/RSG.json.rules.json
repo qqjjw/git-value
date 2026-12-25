@@ -1,0 +1,29 @@
+{
+ "currency": "USD",
+ "aliases": {
+  "Revenues": "sales",
+  "PaymentsToAcquirePropertyPlantAndEquipment": "capex",
+  "NetCashProvidedByUsedInOperatingActivities": "cfo",
+  "OperatingIncomeLoss": "ebit",
+  "NetIncomeLoss": "profit",
+  "PaymentsToAcquireBusinessesNetOfCashAcquired": "buy"
+ },
+ "required": [
+  "sales",
+  "capex",
+  "cfo",
+  "ebit",
+  "profit",
+  "buy"
+ ],
+ "metrics": {
+  "capex": {
+   "name": "투자 지출",
+   "unit": "백만 USD"
+  },
+  "buy": {
+   "name": "기업 인수 순지출",
+   "unit": "백만 USD"
+  }
+ }
+}
