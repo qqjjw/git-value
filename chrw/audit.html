@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재무 보고서 · Value Record</title>
+<style>:root{--ink:#172e2d;--pine:#0b5547;--hint:#5c716f;--rule:#dce4e1;--tint:#edf5f1;--warn:#934412;--amber:#fff1db;--paper:#fff;--bg:#f4f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+[hidden],.symbols,:empty#notice{display:none!important}
+.wrap{width:min(1220px,94%);margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-1px;line-height:1.25}h2{font-size:18px;letter-spacing:-.55px}h3{font-size:15px}
+.bar,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{justify-content:space-between}
+button,input,select,textarea{font:inherit;border-radius:7px;border:1px solid #ccd8d4;color:inherit;background:white;padding:8px 11px;max-width:100%;min-width:0}
+button,summary,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;line-height:1.4}
+button:hover,select:hover{background:#f1f6f4;border-color:#799f91}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #38997a;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button svg,.row>svg,.jump svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.primary{background:var(--pine);color:white;border-color:var(--pine)}.primary:hover{background:#063e34}
+.link,a{color:var(--pine);font-weight:600}.link{background:none;border:none;padding:3px}
+header{background:#113733;color:white}header .bar{min-height:68px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:7px;font:bold 23px Georgia,serif;letter-spacing:-.7px}
+header button{background:none;border-color:#61867e;color:white}header button:hover{background:#275048}
+#upload{color:var(--ink);background:#e4faf1;border-color:transparent}#upload:hover{background:white}
+#drop{color:var(--hint);font-size:13px;padding:12px 0;border-bottom:1px solid var(--rule)}
+#drop .link{margin-left:auto}kbd{font-family:inherit;border:1px solid #d4dfda;background:#fff;padding:1px 5px;border-radius:4px}
+#dropOverlay{position:fixed;inset:10px;display:grid;place-items:center;background:#e8fbf6f5;z-index:4;border:3px dashed #458d7a;font-size:23px;font-weight:bold;pointer-events:none}
+.title{padding:21px 0 18px}.name{gap:14px;min-width:0}.name h1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.name small{font-size:15px;letter-spacing:.3px;font-weight:500}
+#sample{font-size:13px;border:1px solid var(--rule);padding:5px 8px;color:var(--hint)}
+#more{padding:8px 12px;height:37px}#notice{margin-bottom:12px;color:var(--pine)}
+#warning,#error,#notice{background:#e0f1e8;padding:10px 14px;border-radius:6px}
+#warning,#error{background:var(--amber);color:var(--warn);margin:10px 0}#warning{margin:8px 20px}
+#output{display:grid;grid-template-columns:minmax(0,1fr) minmax(304px,29%);align-items:start;gap:20px}
+.column{display:grid;min-width:0;gap:16px}
+.panel{background:white;border:1px solid var(--rule);border-radius:11px;min-width:0;overflow:hidden;box-shadow:0 2px 3px #06291b03}
+.pad,.panel>.bar{padding:15px 18px}
+small,.muted,footer{font-size:13px;color:var(--hint)}
+#summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--pine)}
+.kpi{display:block;text-align:left;background:none;border:none;border-radius:0;position:relative;padding:15px 18px 16px}
+.kpi+.kpi{border-left:1px solid var(--rule)}
+.kpi span,.kpi small{display:block;font-size:13px;font-weight:500;color:var(--hint)}
+.kpi strong{display:block;font-size:clamp(23px,2.1vw,30px);font-family:Arial,sans-serif;letter-spacing:-.7px;margin:7px 0 6px}
+.kpi strong i{font-size:13px;font-style:normal;letter-spacing:0;margin-left:4px;color:var(--hint)}
+.kpi svg{height:30px;width:30%;position:absolute;right:7%;bottom:15px;stroke:none}
+.positive{color:#0a7055!important}.negative,.bad{color:var(--warn)!important}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap}
+.scroll{overflow:auto;max-width:100%;overscroll-behavior-inline:contain}
+th,td{padding:7px 16px;text-align:right;border-bottom:1px solid #e6ebe9}
+th{text-align:right;color:var(--hint);font-weight:600;font-size:13px;background:#f5f8f7;border-block:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}
+.fin :is(th,td):first-child{position:sticky;left:0;z-index:1;min-width:150px}
+.fin td:first-child{background:white}
+.fin td:last-child{font-weight:600;background:#f7fbf9}
+.fin tr.key td{background:#ebf4ef;font-weight:700}
+.fin tbody tr:hover td{background:#e2f1eb}
+td button{font:inherit;padding:0;background:none;border:none;border-radius:2px;color:var(--pine);text-decoration:underline dotted #a1b4ad;text-underline-offset:4px}
+td button:hover{background:#d3ebe1;text-decoration:underline}.fin td button{width:100%;justify-content:flex-end;min-height:23px}
+table tr:last-child td{border-bottom:none}
+.note{font-size:13px;color:var(--hint);padding:11px 18px;border-top:1px solid var(--rule)}
+.badge{display:inline-block;border-radius:5px;padding:2px 7px;vertical-align:middle;font-size:12px;font-weight:600;color:#17604e;background:var(--tint);white-space:nowrap}
+.badge.warn{color:var(--warn);background:var(--amber)}.badge.gray{color:#566963;background:#edf0ef}
+.todo{display:flex;align-items:center;text-align:left;gap:10px;justify-content:space-between;padding:13px 18px;background:white;width:100%;border:none;border-top:1px solid #e5eae8;border-radius:0}
+.todo span:first-child{min-width:0}.todo small{font-weight:400;display:block;margin-top:3px}.todo svg{color:#75908a}
+.todo:hover,.todo:hover+.todo{border-color:var(--rule)}
+.todo .mainline{font-weight:600}
+.todo .badge{margin-right:4px}.hint{color:var(--hint);font-size:13px;margin:5px 0 0}.hint+p{margin-top:10px}
+.bar h2 .badge{margin-left:5px}
+.track{display:flex;height:6px;overflow:hidden;border-radius:5px;background:#cfd6d1;margin:12px 0}.track span{background:#23866b}.track i{background:#e5a34c}
+.statline{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0}
+#ledger{max-height:450px}#ledger td{text-align:left;font-size:13px}
+#ledger thead{position:sticky;top:0;z-index:1}#ledger td button{text-align:left}
+#audit{grid-column:1/-1}#audit .row{gap:8px}
+footer{padding:15px 0 30px}
+dialog{color:inherit;width:min(620px,96%);max-height:94dvh;border:0;border-radius:14px;padding:0;box-shadow:0 18px 60px #142c2833}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#102c2a6b}
+.dlghead,#foot{padding:14px 20px;flex:none}.dlghead{border-bottom:1px solid var(--rule)}
+.dlghead h2{flex:1}#close{border:0;padding:6px}
+#body{padding:18px 20px;overflow:auto;overscroll-behavior:contain;min-height:0}
+#foot{border-top:1px solid var(--rule);justify-content:flex-end}#foot:empty{display:none}
+#body>p,#body>form>p{margin-bottom:12px}
+.grid{display:grid;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr));margin:13px 0}
+label{display:block;font-weight:600;font-size:13px;min-width:0}
+label :is(input,select,textarea){font-size:14px;display:block;width:100%;font-weight:400;margin-top:4px}
+textarea{width:100%;resize:vertical}
+details{padding:12px 0;border-block-start:1px solid var(--rule);margin-top:12px}
+summary{font-weight:600;color:var(--pine)}
+pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px;line-height:1.6}
+.box{padding:12px;background:#f2f6f4;border-radius:7px;margin:9px 0}
+.box p+p{margin-top:6px}.box small{display:block}
+article+article{border-top:1px solid #c8d9d1;margin-top:18px;padding-top:18px}
+article table td,dialog th,dialog td{font-size:13px;padding:7px 10px}
+dialog .scroll{margin-block:10px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 14px}
+.checks label{display:flex;gap:5px;align-items:center;font-weight:500}.checks input{width:auto;margin:0;accent-color:var(--pine)}
+.chosen{background:var(--tint)}
+#body .todo{padding:14px 0}
+#jump{display:none}
+.quick{display:flex;gap:5px;margin-top:5px}.quick button{padding:4px 9px;background:var(--tint);border:0;color:var(--pine);font-size:12px}
+[id^=fixedBox] input{width:100%;margin-top:5px}
+@media(max-width:960px){
+ #jump{display:flex;border-radius:7px;background:var(--amber);color:var(--warn);border:0}
+ #output{grid-template-columns:minmax(0,1fr)}.kpi svg{width:24%}
+ .column.side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .side .review{grid-row:span 2}.title{padding:15px 0}
+}
+@media(max-width:670px){
+ body{font-size:13px}.wrap{width:94%}header .bar{min-height:56px;padding:10px 0;gap:5px}
+ .brand{font-size:17px;gap:3px}.brand svg{width:21px}
+ .row,.bar,.name{gap:6px}button{padding:8px 9px;font-size:13px}header button svg{display:none}
+ #drop{font-size:12px;padding:9px 0;align-items:flex-start}#drop>span{flex:1}#drop svg{display:none}
+ h1{font-size:23px}h2{font-size:16px}.name small{font-size:12px}.name{width:100%;justify-content:space-between}.actions{margin-top:5px}
+ #output,.column{gap:11px}.column.side{grid-template-columns:minmax(0,1fr)}
+ .kpi{padding:12px 8px}.kpi strong{font-size:18px}.kpi strong i{font-size:11px;margin-left:2px}
+ .kpi small,.kpi span{font-size:11px}.kpi svg{display:none}
+ .pad,.panel>.bar,.todo,.note{padding:11px 12px}
+ th,td{font-size:12px;padding:7px}.fin :is(th,td):first-child{min-width:0;max-width:120px;white-space:normal}
+ .muted,small,.hint{font-size:12px}
+ #query{width:140px}.dlghead,#foot,#body{padding:13px}
+ dialog{max-width:100%;width:100%;max-height:96dvh;margin:auto 0 0;border-radius:14px 14px 0 0}.grid{gap:9px}
+}
+@media print{
+ body{background:white;font-size:11px}header,#drop,#notice,#jump,footer,.actions,#sample,#audit,dialog,.link,.todo svg{display:none!important}
+ .wrap{width:100%}#output,.column,.column.side{display:block}.panel{margin-bottom:12px}
+ .scroll{overflow:visible}td button{text-decoration:none;color:inherit}td,th{font-size:11px;padding:2px 8px}
+ tr,.todo{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M3 17v4h18v-4"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h9m4 0h5"/><circle cx="11" cy="7" r="2.3"/><circle cx="14" cy="17" r="2.3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M10 4 4 10l6 6M4 10h10q6 0 6 6v3"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M1 6h6v20H1zm9 7h6v13h-6zm9-5h6v18h-6z"/><path d="m10 2 5 5 11-7v5L15 12l-5-5z" fill="#85dbc0"/></svg>Value Record</div>
+  <div class="row">
+   <button id="paste"><svg><use href="#i-paste"/></svg>표 붙여넣기</button>
+   <button id="upload"><svg><use href="#i-upload"/></svg>파일 열기</button>
+   <input id="file" type="file" accept=".csv,.json,.tsv,.html" hidden>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div id="drop" class="row">
+  <svg><use href="#i-info"/></svg><span>엑셀에서 제목 행까지 복사해 <kbd>Ctrl + V</kbd> 하거나 CSV·JSON 파일을 여기에 놓으세요.</span>
+  <button class="link" id="example">양식 받기 ↓</button>
+ </div>
+ <div id="error" role="alert" hidden></div>
+ <div class="bar title">
+  <div class="row name"><h1 id="title"></h1><select id="sample" aria-label="예시 바꾸기"></select></div>
+  <div class="row actions">
+   <button id="undo" hidden><svg><use href="#i-undo"/></svg>되돌리기</button>
+   <button id="settings"><svg><use href="#i-settings"/></svg>자료 설정</button>
+   <button id="save" class="primary"><svg><use href="#i-save"/></svg>작업 저장</button>
+   <button id="more" aria-label="더 보기" title="인쇄 · 규칙 · 근거 내보내기">•••</button>
+  </div>
+ </div>
+ <div id="notice" role="status"></div>
+ <div id="output"></div>
+ <footer class="bar"><span>원본 파일은 이 브라우저 안에서 처리합니다.</span><button id="inspect" class="link">전처리 기준과 코드 보기</button></footer>
+</main>
+<div id="dropOverlay" hidden>여기에 파일 한 개를 놓으세요</div>
+<dialog id="drawer" aria-labelledby="dlgtitle">
+ <div class="bar dlghead"><h2 id="dlgtitle"></h2><button id="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
+ <div id="body"></div><div id="warning" role="alert" hidden></div>
+ <div id="foot" class="row"></div>
+</dialog>
+<script id="payload" type="application/json">[{"text":"[\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"RevenueFromContractWithCustomerExcludingAssessedTax\",\n  \"value\": 23102138000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · RevenueFromContractWithCustomerExcludingAssessedTax\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"OperatingIncomeLoss\",\n  \"value\": 1082108000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · OperatingIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\",\n  \"value\": 1022291000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"IncomeTaxExpenseBenefit\",\n  \"value\": 178046000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · IncomeTaxExpenseBenefit\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"NetIncomeLoss\",\n  \"value\": 844245000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · NetIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"Assets\",\n  \"value\": 7028112000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · Assets\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"Liabilities\",\n  \"value\": 5006178000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327723000005/0001043277-23-000005-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2023-02-17 공시 · Liabilities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"StockholdersEquity\",\n  \"value\": 2021934000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2025-02-14 공시 · StockholdersEquity\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"CashAndCashEquivalentsAtCarryingValue\",\n  \"value\": 257413000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327723000005/0001043277-23-000005-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2023-02-17 공시 · CashAndCashEquivalentsAtCarryingValue\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"LongTermDebt\",\n  \"value\": 1918649000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327723000005/0001043277-23-000005-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2023-02-17 공시 · LongTermDebt\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"NetCashProvidedByUsedInOperatingActivities\",\n  \"value\": 94955000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · NetCashProvidedByUsedInOperatingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"NetCashProvidedByUsedInInvestingActivities\",\n  \"value\": -85672000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · NetCashProvidedByUsedInInvestingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"NetCashProvidedByUsedInFinancingActivities\",\n  \"value\": 7573000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · NetCashProvidedByUsedInFinancingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"PaymentsToAcquirePropertyPlantAndEquipment\",\n  \"value\": 34197000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · PaymentsToAcquirePropertyPlantAndEquipment\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"PaymentsForSoftware\",\n  \"value\": 36725000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · PaymentsForSoftware\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2021,\n  \"label\": \"EarningsPerShareDiluted\",\n  \"value\": 6.31,\n  \"unit\": \"USD/shares\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2021-12-31 · 2024-02-16 공시 · EarningsPerShareDiluted\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"RevenueFromContractWithCustomerExcludingAssessedTax\",\n  \"value\": 24696625000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · RevenueFromContractWithCustomerExcludingAssessedTax\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"OperatingIncomeLoss\",\n  \"value\": 1266782000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · OperatingIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\",\n  \"value\": 1166765000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"IncomeTaxExpenseBenefit\",\n  \"value\": 226241000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · IncomeTaxExpenseBenefit\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"NetIncomeLoss\",\n  \"value\": 940524000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · NetIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"Assets\",\n  \"value\": 5954564000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · Assets\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"Liabilities\",\n  \"value\": 4601142000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2024-02-16 공시 · Liabilities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"StockholdersEquity\",\n  \"value\": 1353422000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2026-02-13 공시 · StockholdersEquity\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"CashAndCashEquivalentsAtCarryingValue\",\n  \"value\": 217482000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2024-02-16 공시 · CashAndCashEquivalentsAtCarryingValue\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"LongTermDebt\",\n  \"value\": 1973704000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2024-02-16 공시 · LongTermDebt\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"NetCashProvidedByUsedInOperatingActivities\",\n  \"value\": 1650171000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · NetCashProvidedByUsedInOperatingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"NetCashProvidedByUsedInInvestingActivities\",\n  \"value\": -64918000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · NetCashProvidedByUsedInInvestingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"NetCashProvidedByUsedInFinancingActivities\",\n  \"value\": -1619546000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · NetCashProvidedByUsedInFinancingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"PaymentsToAcquirePropertyPlantAndEquipment\",\n  \"value\": 61915000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · PaymentsToAcquirePropertyPlantAndEquipment\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"PaymentsForSoftware\",\n  \"value\": 66582000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · PaymentsForSoftware\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2022,\n  \"label\": \"EarningsPerShareDiluted\",\n  \"value\": 7.4,\n  \"unit\": \"USD/shares\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2022-12-31 · 2025-02-14 공시 · EarningsPerShareDiluted\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"RevenueFromContractWithCustomerExcludingAssessedTax\",\n  \"value\": 17596443000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · RevenueFromContractWithCustomerExcludingAssessedTax\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"OperatingIncomeLoss\",\n  \"value\": 514607000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · OperatingIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\",\n  \"value\": 409186000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"IncomeTaxExpenseBenefit\",\n  \"value\": 84057000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · IncomeTaxExpenseBenefit\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"NetIncomeLoss\",\n  \"value\": 325129000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · NetIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"Assets\",\n  \"value\": 5225280000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · Assets\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"Liabilities\",\n  \"value\": 3806583000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2025-02-14 공시 · Liabilities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"StockholdersEquity\",\n  \"value\": 1418697000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · StockholdersEquity\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"CashAndCashEquivalentsAtCarryingValue\",\n  \"value\": 145524000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2025-02-14 공시 · CashAndCashEquivalentsAtCarryingValue\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"LongTermDebt\",\n  \"value\": 1580487000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2025-02-14 공시 · LongTermDebt\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"NetCashProvidedByUsedInOperatingActivities\",\n  \"value\": 731946000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInOperatingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"NetCashProvidedByUsedInInvestingActivities\",\n  \"value\": -82787000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInInvestingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"NetCashProvidedByUsedInFinancingActivities\",\n  \"value\": -717833000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInFinancingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"PaymentsToAcquirePropertyPlantAndEquipment\",\n  \"value\": 29989000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · PaymentsToAcquirePropertyPlantAndEquipment\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"PaymentsForSoftware\",\n  \"value\": 54122000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · PaymentsForSoftware\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2023,\n  \"label\": \"EarningsPerShareDiluted\",\n  \"value\": 2.72,\n  \"unit\": \"USD/shares\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2023-12-31 · 2026-02-13 공시 · EarningsPerShareDiluted\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"RevenueFromContractWithCustomerExcludingAssessedTax\",\n  \"value\": 17724956000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · RevenueFromContractWithCustomerExcludingAssessedTax\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"OperatingIncomeLoss\",\n  \"value\": 669141000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · OperatingIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\",\n  \"value\": 579204000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"IncomeTaxExpenseBenefit\",\n  \"value\": 113514000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · IncomeTaxExpenseBenefit\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"NetIncomeLoss\",\n  \"value\": 465690000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · NetIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"Assets\",\n  \"value\": 5297926000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · Assets\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"Liabilities\",\n  \"value\": 3575875000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · Liabilities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"StockholdersEquity\",\n  \"value\": 1722051000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · StockholdersEquity\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"CashAndCashEquivalentsAtCarryingValue\",\n  \"value\": 145762000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · CashAndCashEquivalentsAtCarryingValue\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"LongTermDebt\",\n  \"value\": 1377649000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · LongTermDebt\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"NetCashProvidedByUsedInOperatingActivities\",\n  \"value\": 509084000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInOperatingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"NetCashProvidedByUsedInInvestingActivities\",\n  \"value\": -74288000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInInvestingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"NetCashProvidedByUsedInFinancingActivities\",\n  \"value\": -416099000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInFinancingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"PaymentsToAcquirePropertyPlantAndEquipment\",\n  \"value\": 22653000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · PaymentsToAcquirePropertyPlantAndEquipment\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"PaymentsForSoftware\",\n  \"value\": 51635000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · PaymentsForSoftware\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2024,\n  \"label\": \"EarningsPerShareDiluted\",\n  \"value\": 3.86,\n  \"unit\": \"USD/shares\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2024-12-31 · 2026-02-13 공시 · EarningsPerShareDiluted\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"RevenueFromContractWithCustomerExcludingAssessedTax\",\n  \"value\": 16232763000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · RevenueFromContractWithCustomerExcludingAssessedTax\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"OperatingIncomeLoss\",\n  \"value\": 794961000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · OperatingIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\",\n  \"value\": 722457000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"IncomeTaxExpenseBenefit\",\n  \"value\": 135376000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · IncomeTaxExpenseBenefit\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"NetIncomeLoss\",\n  \"value\": 587081000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · NetIncomeLoss\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"Assets\",\n  \"value\": 5058381000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · Assets\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"Liabilities\",\n  \"value\": 3212734000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · Liabilities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"StockholdersEquity\",\n  \"value\": 1845647000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · StockholdersEquity\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"CashAndCashEquivalentsAtCarryingValue\",\n  \"value\": 160871000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · CashAndCashEquivalentsAtCarryingValue\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"LongTermDebt\",\n  \"value\": 1089438000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · LongTermDebt\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"NetCashProvidedByUsedInOperatingActivities\",\n  \"value\": 914519000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInOperatingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"NetCashProvidedByUsedInInvestingActivities\",\n  \"value\": -54670000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInInvestingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"NetCashProvidedByUsedInFinancingActivities\",\n  \"value\": -862748000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInFinancingActivities\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"PaymentsToAcquirePropertyPlantAndEquipment\",\n  \"value\": 19628000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · PaymentsToAcquirePropertyPlantAndEquipment\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"PaymentsForSoftware\",\n  \"value\": 50915000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · PaymentsForSoftware\"\n },\n {\n  \"scope\": \"연간\",\n  \"year\": 2025,\n  \"label\": \"EarningsPerShareDiluted\",\n  \"value\": 4.83,\n  \"unit\": \"USD/shares\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html\",\n  \"locator\": \"10-K · 2025-12-31 · 2026-02-13 공시 · EarningsPerShareDiluted\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"RevenueFromContractWithCustomerExcludingAssessedTax\",\n  \"value\": 12320129000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · RevenueFromContractWithCustomerExcludingAssessedTax\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"OperatingIncomeLoss\",\n  \"value\": 613608000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · OperatingIncomeLoss\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\",\n  \"value\": 555929000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"IncomeTaxExpenseBenefit\",\n  \"value\": 105169000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · IncomeTaxExpenseBenefit\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"NetIncomeLoss\",\n  \"value\": 450760000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · NetIncomeLoss\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"Assets\",\n  \"value\": 5227854000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · Assets\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"Liabilities\",\n  \"value\": 3370813000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000052/0001043277-25-000052-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2025-10-31 공시 · Liabilities\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"StockholdersEquity\",\n  \"value\": 1857041000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · StockholdersEquity\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"CashAndCashEquivalentsAtCarryingValue\",\n  \"value\": 136837000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000052/0001043277-25-000052-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2025-10-31 공시 · CashAndCashEquivalentsAtCarryingValue\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"LongTermDebt\",\n  \"value\": 1183150000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327725000052/0001043277-25-000052-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2025-10-31 공시 · LongTermDebt\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"NetCashProvidedByUsedInOperatingActivities\",\n  \"value\": 609105000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInOperatingActivities\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"NetCashProvidedByUsedInInvestingActivities\",\n  \"value\": -27124000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInInvestingActivities\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"NetCashProvidedByUsedInFinancingActivities\",\n  \"value\": -608216000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInFinancingActivities\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"PaymentsToAcquirePropertyPlantAndEquipment\",\n  \"value\": 16615000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · PaymentsToAcquirePropertyPlantAndEquipment\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"PaymentsForSoftware\",\n  \"value\": 38246000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · PaymentsForSoftware\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2025,\n  \"label\": \"EarningsPerShareDiluted\",\n  \"value\": 3.71,\n  \"unit\": \"USD/shares\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2025-09-30 · 2026-10-30 공시 · EarningsPerShareDiluted\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"RevenueFromContractWithCustomerExcludingAssessedTax\",\n  \"value\": 14305092000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · RevenueFromContractWithCustomerExcludingAssessedTax\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"OperatingIncomeLoss\",\n  \"value\": 703236000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · OperatingIncomeLoss\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\",\n  \"value\": 654626000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"IncomeTaxExpenseBenefit\",\n  \"value\": 122138000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · IncomeTaxExpenseBenefit\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"NetIncomeLoss\",\n  \"value\": 532488000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · NetIncomeLoss\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"Assets\",\n  \"value\": 6389455000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · Assets\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"Liabilities\",\n  \"value\": 4810067000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · Liabilities\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"StockholdersEquity\",\n  \"value\": 1579388000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · StockholdersEquity\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"CashAndCashEquivalentsAtCarryingValue\",\n  \"value\": 193132000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · CashAndCashEquivalentsAtCarryingValue\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"LongTermDebt\",\n  \"value\": 1869309000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · LongTermDebt\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"NetCashProvidedByUsedInOperatingActivities\",\n  \"value\": 228594000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInOperatingActivities\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"NetCashProvidedByUsedInInvestingActivities\",\n  \"value\": -91119000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInInvestingActivities\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"NetCashProvidedByUsedInFinancingActivities\",\n  \"value\": -106371000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInFinancingActivities\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"PaymentsToAcquirePropertyPlantAndEquipment\",\n  \"value\": 11212000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · PaymentsToAcquirePropertyPlantAndEquipment\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"PaymentsForSoftware\",\n  \"value\": 39557000,\n  \"unit\": \"USD\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · PaymentsForSoftware\"\n },\n {\n  \"scope\": \"1~9월\",\n  \"year\": 2026,\n  \"label\": \"EarningsPerShareDiluted\",\n  \"value\": 4.45,\n  \"unit\": \"USD/shares\",\n  \"source\": \"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html\",\n  \"locator\": \"10-Q · 2026-09-30 · 2026-10-30 공시 · EarningsPerShareDiluted\"\n }\n]","name":"C.H. Robinson · CHRW","config":{"currency":"USD","aliases":{"RevenueFromContractWithCustomerExcludingAssessedTax":"sales","OperatingIncomeLoss":"ebit","IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest":"pretax","IncomeTaxExpenseBenefit":"tax","NetIncomeLoss":"profit","Assets":"assets","Liabilities":"liab","StockholdersEquity":"eq","CashAndCashEquivalentsAtCarryingValue":"cash","LongTermDebt":"debt","NetCashProvidedByUsedInOperatingActivities":"cfo","NetCashProvidedByUsedInInvestingActivities":"cfi","NetCashProvidedByUsedInFinancingActivities":"cff","PaymentsToAcquirePropertyPlantAndEquipment":"ppe","PaymentsForSoftware":"software","EarningsPerShareDiluted":"eps"},"metrics":{"debt":{"name":"차입금 (유동분 포함)","unit":"백만 USD"},"cfi":{"name":"투자현금흐름","unit":"백만 USD"},"cff":{"name":"재무현금흐름","unit":"백만 USD"},"ppe":{"name":"유형자산 취득","unit":"백만 USD"},"software":{"name":"소프트웨어 지출","unit":"백만 USD"},"eps":{"name":"희석 EPS","unit":"USD/shares"}},"required":["sales","ebit","pretax","tax","profit","assets","liab","eq","cash","debt","cfo","cfi","cff","ppe","software","eps"],"invert":[],"automaticBase":{"currency":"USD","aliases":{"RevenueFromContractWithCustomerExcludingAssessedTax":"sales","OperatingIncomeLoss":"ebit","IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest":"pretax","IncomeTaxExpenseBenefit":"tax","NetIncomeLoss":"profit","Assets":"assets","Liabilities":"liab","StockholdersEquity":"eq","CashAndCashEquivalentsAtCarryingValue":"cash","LongTermDebt":"debt","NetCashProvidedByUsedInOperatingActivities":"cfo","NetCashProvidedByUsedInInvestingActivities":"cfi","NetCashProvidedByUsedInFinancingActivities":"cff","PaymentsToAcquirePropertyPlantAndEquipment":"ppe","PaymentsForSoftware":"software","EarningsPerShareDiluted":"eps"},"metrics":{"debt":{"name":"차입금 (유동분 포함)","unit":"백만 USD"},"cfi":{"name":"투자현금흐름","unit":"백만 USD"},"cff":{"name":"재무현금흐름","unit":"백만 USD"},"ppe":{"name":"유형자산 취득","unit":"백만 USD"},"software":{"name":"소프트웨어 지출","unit":"백만 USD"},"eps":{"name":"희석 EPS","unit":"USD/shares"}},"required":["sales","ebit","pretax","tax","profit","assets","liab","eq","cash","debt","cfo","cfi","cff","ppe","software","eps"],"invert":[]},"fields":{"label":"label","year":"year","value":"value","scope":"scope","unit":"unit","source":"source","locator":"locator"},"defaults":{},"decisions":[]}}]</script>
+<script type="module">
+const bundles=JSON.parse(document.getElementById('payload').textContent)
+const transformText="/* @intent USD 보고서는 달러를 백만 달러로만 환산한다. 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.\n비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.\n직접 제외한 행은 사유와 원문을 남기고 계산과 중복 판정에서 뺀다. 같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */\nexport function csv(text,delimiter=','){\n const rows=[]\n let row=[],field='',quoted=false\n for(let i=0;i\u003ctext.length;i++){\n  const c=text[i]\n  if(quoted){\n   if(c!=='\"')field+=c\n   else if(text[i+1]==='\"'){field+='\"';i++}\n   else quoted=false\n  }else if(c==='\"'&&!field)quoted=true\n  else if(c===delimiter){row.push(field);field=''}\n  else if(c==='\\r'||c==='\\n'){\n   if(row.length||field)rows.push([...row,field])\n   row=[];field=''\n  }else field+=c\n }\n if(quoted)throw Error('CSV 따옴표가 닫히지 않았습니다.')\n if(row.length||field)rows.push([...row,field])\n const header=rows.shift()?.map(x=>x.trim())\n if(!header||new Set(header).size!==header.length||header.includes(''))throw Error('CSV 열 이름 중복 또는 누락')\n return rows.map((r,i)=>{\n  if(r.length!==header.length)throw Error('CSV 열 개수 불일치 · 행 '+(i+2))\n  return Object.fromEntries(header.map((k,j)=>[k,r[j]]))\n })\n}\nexport function parse(text){\n text=text.replace(/^\\uFEFF/,'').trim()\n const raw=/^[\\[{]/.test(text)?JSON.parse(text):csv(text)\n const table=Array.isArray(raw)?{rows:raw}:raw\n if(!table.rows?.length||!Array.isArray(table.rows))throw Error('CSV 또는 JSON rows 배열 필요')\n return table\n}\nconst money={원:1e-8,천원:1e-5,백만원:.01,억원:1,KRW:1e-8}\nconst definitions=[\n ['sales','매출액','매출','Revenue'],['cost','매출원가','Cost of Revenue'],['grossProfit','매출총이익','Gross Profit'],\n ['sga','판매비와관리비','판매관리비'],['ebit','영업이익','영업이익(손실)','Operating Income'],\n ['pretax','법인세비용차감전순이익'],['tax','법인세비용'],['profit','당기순이익','당기순이익(손실)'],\n ['parent','지배기업 소유주지분','지배기업의 소유주지분'],['nci','비지배지분','비지배지분순손익'],\n ['assets','자산총계','Total Assets'],['liab','부채총계','Total Liabilities'],['eq','자본총계','Total Equity'],\n ['cfo','영업활동으로 인한 현금흐름','영업활동현금흐름'],['cash','현금및현금성자산'],\n ['comprehensive','총포괄손익','총포괄이익'],['comprehensiveParent','총포괄이익 중 지배기업'],['comprehensiveNci','총포괄이익 중 비지배지분'],\n ['oci','기타포괄손익','법인세비용차감후기타포괄손익'],\n ['totalSales','총매출액'],['deduct','매출에누리등'],['otherIncome','기타수익'],['otherCost','기타비용'],\n ['financeIncome','금융수익'],['financeCost','금융비용','금융원가'],['affiliate','지분법손익','지분법이익']\n]\nconst clean=s=>s.trim().replace(/\\s*\\(주[\\d, ]+\\)$/,'').replace(/\\s+/g,' ')\nconst names=new Map(definitions.flatMap(([k,...labels])=>labels.map(l=>[l,k])))\nfunction numeric(v){\n if(typeof v==='number')return Number.isFinite(v)&&(!Number.isInteger(v)||Number.isSafeInteger(v))?v:null\n if(typeof v!=='string')return null\n const s=v.trim().replace(/^\\((.+)\\)$/,'-$1')\n if(!/^[+-]?(?:\\d+|\\d{1,3}(?:,\\d{3})+)(?:\\.\\d+)?$/.test(s))return null\n return numeric(Number(s.replaceAll(',','')))\n}\nexport function transform(table,config={}){\n const {fields={},defaults={},aliases={},metrics={},exclude={},invert=[],required=['sales','ebit','profit']}=config\n const currency=config.currency??'KRW'\n if(!['USD','KRW'].includes(currency))throw Error('지원하지 않는 통화')\n const specs=new Map(definitions.map(([key,name])=>[key,{name,unit:currency==='USD'?'백만 USD':'억원'}]))\n for(const [key,spec] of Object.entries(metrics)){\n  if(specs.has(key)||!spec.name||!spec.unit||!/^\\w[\\w.-]*$/.test(key))throw Error('추가 지표 정의 확인 '+key)\n  specs.set(key,spec)\n }\n for(const k of required)if(!specs.has(k))throw Error('필수 계정 미등록 '+k)\n if(!Array.isArray(invert)||!Array.isArray(required))throw Error('invert와 required는 배열입니다.')\n for(const k of [...invert,...Object.values(aliases)])if(!specs.has(k))throw Error('표준 키 확인 '+k)\n for(const reason of Object.values(exclude))if(typeof reason!=='string'||!reason.trim())throw Error('제외 사유가 필요합니다.')\n const records=[],buckets=new Map()\n for(const [index,row] of table.rows.entries()){\n  if(!row||typeof row!=='object'||Array.isArray(row))throw Error('객체 행 필요 '+(index+1))\n  const get=k=>fields[k]===null?defaults[k]??'':Object.hasOwn(row,fields[k]??k)?row[fields[k]??k]:table.defaults?.[k]??defaults[k]??''\n  const text=k=>String(get(k)??'').trim()\n  const label=String(get('label')??''),normalized=clean(label)\n  const scope=text('scope'),unit=text('unit')\n  const source=text('source'),locator=String(get('locator')||'입력 행 '+(index+1))\n  const years=Object.keys(row).filter(k=>/^(?:FY\\d{4}|\\d{4}년?)$/.test(k))\n  if(years.length&&(Object.hasOwn(row,fields.value??'value')||get('year')!==''))throw Error('연도 열과 단일 값 혼용 · '+locator)\n  const position=scope+'|'+locator+'|'+label\n  const reason=Object.hasOwn(exclude,position)?exclude[position]:''\n  const match=[position,scope+'|'+label,label].find(a=>Object.hasOwn(aliases,a))\n  const key=match!==undefined?aliases[match]:names.get(normalized)\n  const rule=match!==undefined?'지정 규칙 '+match:names.has(normalized)?'공통 사전 '+normalized:'미등록'\n  for(const col of years.length?years:[null]){\n   const year=String(col??get('year')).trim().replace(/^FY|년$/g,'')\n   const raw=col?row[col]:get('value')\n   const n=numeric(raw),spec=specs.get(key)\n   const factor=spec?.unit==='백만 USD'&&unit==='USD'?1e-6:spec?.unit==='억원'&&Object.hasOwn(money,unit)?money[unit]:unit&&unit===spec?.unit?1:null\n   const sign=invert.includes(key)?-1:1\n   const issues=[]\n   if(!/^\\d{4}$/.test(year))issues.push('연도 확인')\n   if(!scope)issues.push('범위 누락')\n   if(!source)issues.push('출처 누락')\n   if(!normalized||!spec)issues.push('미매핑')\n   if(n===null)issues.push(raw==null||['','-','—'].includes(String(raw).trim())?'결측':'숫자 형식')\n   if(!unit||spec&&factor===null)issues.push('단위 확인')\n   const r={reason,index:index+1,year,scope,label,normalized,locator,source,raw,unit,key:key??'',rule,factor,sign,target:spec?.unit??'',value:null,issues}\n   if(spec&&!reason){\n    const id=JSON.stringify([scope,year,key])\n    if(!buckets.has(id))buckets.set(id,[])\n    buckets.get(id).push(r)\n   }\n   if(!reason&&!issues.length)r.value=n*factor*sign\n   records.push(r)\n  }\n }\n for(const group of buckets.values())if(group.length>1)for(const r of group){r.value=null;r.issues.push('중복 후보')}\n const sections=[]\n for(const scope of new Set(records.map(r=>r.scope))){\n  const subset=records.filter(r=>r.scope===scope)\n  const years=[...new Set(subset.map(r=>r.year).filter(y=>/^\\d{4}$/.test(y)))].sort()\n  const cells=new Map(subset.filter(r=>!r.reason&&!r.issues.length).map(r=>[r.year+'/'+r.key,r]))\n  const checks=[],missing=[]\n  for(const year of years){\n   const get=k=>cells.get(year+'/'+k)?.value\n   for(const k of required)if(get(k)==null)missing.push(year+'/'+k)\n   for(const [name,keys] of [['매출 − 원가 − 매출총이익',['sales','cost','grossProfit']],['매출총이익 − 판관비 − 영업이익',['grossProfit','sga','ebit']],['세전이익 − 법인세 − 순이익',['pretax','tax','profit']],['순이익 − 지배 − 비지배',['profit','parent','nci']],...(get('comprehensive')!=null?[['총포괄이익 − 지배 − 비지배',['comprehensive','comprehensiveParent','comprehensiveNci']]]:[]),['자산 − 부채 − 자본',['assets','liab','eq']]]){\n    const values=keys.map(get),gap=values.includes(undefined)?null:values[0]-values[1]-values[2]\n    checks.push({year,name,keys,gap,state:gap==null?'미검증':Math.abs(gap)\u003c1e-8?'일치':'불일치'})\n   }\n   if(get('sales')>0&&get('ebit')!=null)cells.set(year+'/!margin',{year,scope,key:'!margin',target:'%',value:100*get('ebit')/get('sales'),inputs:['ebit','sales']})\n  }\n  const lines=[...specs].filter(([k])=>required.includes(k)||subset.some(r=>!r.reason&&r.key===k))\n  if(years.some(y=>cells.has(y+'/!margin')))lines.splice(lines.findIndex(([k])=>k==='ebit')+1,0,['!margin',{name:'영업이익률',unit:'%'}])\n  sections.push({scope,years,cells,lines,checks,missing})\n }\n return {records,sections}\n}\n\n/* @intent 표의 헤더만 보고 열을 연결한다. 표준 열 이름을 우선하고 후보가 여러 개인 별칭은 사용자가 고른다.\n붙여넣은 표에서 연도 앞 첫 칸이 비어 있으면 열 이름만 ‘항목’으로 붙인다. 원천값과 단위, 연결 범위는 추정하지 않는다. */\nconst yearColumn=/^(?:FY\\d{4}|\\d{4}년?)$/\nconst fieldLabels={\n label:['계정','계정명','계정과목','항목','항목명','지표','지표명','과목','account','accountname','item','metric','name'],\n year:['연도','년도','회계연도','사업연도','결산연도','기준연도','fiscalyear','fy'],\n value:['값','금액','수치','원본값','원천값','실적','amount','original','rawvalue'],\n scope:['범위','연결구분','연결여부','연결별도','연결별도구분','보고범위','구분','사업부','부문','segment','entity'],\n unit:['단위','금액단위','표시단위','원천단위','units','rawunit'],\n source:['출처','자료출처','원본','출처주소','출처url','원문url','url','sourceurl','파일명'],\n locator:['위치','원본위치','원문위치','행','행번호','표위치','row','location','rowid']\n}\nexport function guessFields(table){\n const headers=new Set()\n for(const row of table.rows){\n  if(!row||typeof row!=='object'||Array.isArray(row))throw Error('각 행에는 열 이름과 값이 필요합니다.')\n  for(const k of Object.keys(row))headers.add(k)\n }\n const years=[],columns=[],fields={}\n for(const k of headers)(yearColumn.test(k)?years:columns).push(k)\n const normalize=k=>k.normalize('NFKC').toLowerCase().replace(/[\\s_./·-]/g,'')\n for(const [key,aliases] of Object.entries(fieldLabels)){\n  const candidates=columns.filter(k=>normalize(k)===key||aliases.includes(normalize(k)))\n  if(headers.has(key))fields[key]=key\n  else if(candidates.length===1)fields[key]=candidates[0]\n }\n return {fields,columns,years}\n}\n\nexport function parsePaste(text,parseFn=parse,csvFn=csv){\n // 끝의 탭은 마지막 열의 결측을 보존하므로 trim()을 쓰지 않는다.\n const raw=text.replace(/^\\uFEFF/,'').replace(/^[\\r\\n]+/,'')\n if(!raw.trim())throw Error('첫 행의 열 이름과 데이터를 함께 붙여넣으세요.')\n if(/^[\\s]*[\\[{]/.test(raw))return parseFn(raw)\n const header=raw.split(/[\\r\\n]/,1)[0]\n const delimiter=header.replace(/\"(?:[^\"]|\"\")*\"/g,'').includes('\\t')?'\\t':','\n const cells=header.split(delimiter)\n const blankCorner=!cells[0].trim()&&cells.slice(1).some(c=>yearColumn.test(c.trim()))\n const source=blankCorner?'항목'+raw:raw\n if(delimiter===',')return parseFn(source)\n const rows=csvFn(source,delimiter)\n if(!rows.length)throw Error('열 이름 아래의 데이터 행도 선택해 주세요.')\n return {rows}\n}\n\n/* @intent 열 이름과 출처 파일명을 연결하고, 비용 부호는 해당 계정의 모든 기간·범위에서 같은 산식이 성립할 때만 반전한다.\n두 귀속 묶음은 순이익·총포괄이익 직후의 행과 양쪽 합계가 모두 맞을 때만 분리한다. 근거가 모자란 값은 보류하고 자동 결정의 이유를 남긴다. */\n\n\nexport function automate(data,filename='',rules={}){\n const base=rules.automaticBase??rules\n const config={...base,automaticBase:base,fields:{...guessFields(data).fields,...base.fields},defaults:{...base.defaults},decisions:[]}\n const log=msg=>config.decisions.push(msg)\n if(filename&&!config.fields.source&&!data.defaults?.source&&!config.defaults.source){\n  config.defaults.source=filename\n  log('출처 열 없음 · 입력 파일명 사용')\n }\n const {records}=transform(data,config)\n const byPeriod=new Map()\n for(const r of records){\n  const id=JSON.stringify([r.scope,r.year])\n  if(!byPeriod.has(id))byPeriod.set(id,[])\n  byPeriod.get(id).push(r)\n }\n const periods=[...byPeriod.values()]\n if(!Object.hasOwn(base,'invert')){\n  config.invert=[]\n  for(const [a,b,k,name] of [['sales','grossProfit','cost','매출원가'],['grossProfit','ebit','sga','판매비와관리비'],['pretax','profit','tax','법인세비용']]){\n   const tests=[]\n   for(const rows of periods){\n    if(!rows.some(r=>r.key===k&&!r.reason))continue\n    const [start,end,cost]=[a,b,k].map(key=>rows.find(r=>r.key===key&&r.value!=null)?.value)\n    tests.push(start==null||end==null||cost==null?null:[start-end,cost])\n   }\n   if(tests.length&&tests.every(t=>t&&Math.abs(t[0]+t[1])\u003c1e-8)&&tests.some(t=>Math.abs(t[0]-t[1])>=1e-8)){\n    config.invert.push(k)\n    log(name+' · '+tests.length+'개 구간에서 두 합계 차액과 부호가 반대여서 반전')\n   }\n  }\n }\n const position=r=>r.scope+'|'+r.locator+'|'+r.label\n const safe=r=>r&&!r.reason&&r.issues.every(s=>s==='중복 후보')&&r.factor!=null\n const val=r=>Number(String(r.raw).trim().replaceAll(',','').replace(/^\\((.+)\\)$/,'-$1'))*r.factor\n const moves=new Set(),blocked=new Set()\n for(const rows of periods){\n  const candidates=rows.filter(r=>['parent','nci'].includes(r.key))\n  const pairs=rows.filter(r=>['profit','comprehensive'].includes(r.key))\n  if(candidates.length!==4||pairs.length!==2||new Set(pairs.map(r=>r.key)).size!==2||\n     !pairs.every(t=>{\n      const [p,n]=[1,2].map(offset=>rows.find(r=>r.index===t.index+offset))\n      return [t,p,n].every(safe)&&p.source===t.source&&n.source===t.source&&p.key==='parent'&&n.key==='nci'&&Math.abs(val(t)-val(p)-val(n))\u003c1e-8\n     })){\n   for(const r of candidates)blocked.add(position(r))\n   continue\n  }\n  const total=pairs.find(r=>r.key==='comprehensive')\n  for(const r of candidates)([1,2].includes(r.index-total.index)?moves:blocked).add(position(r))\n }\n if(moves.size&&![...moves].some(k=>blocked.has(k))){\n  config.aliases={...config.aliases}\n  for(const r of records)if(moves.has(position(r)))config.aliases[position(r)]=r.key==='parent'?'comprehensiveParent':'comprehensiveNci'\n  log('순이익과 총포괄이익 각각의 직후 두 행과 합계를 확인해 귀속액 분리')\n }\n return config\n}\n"
+const intent="USD 보고서는 달러를 백만 달러로만 환산한다. 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.\n비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.\n직접 제외한 행은 사유와 원문을 남기고 계산과 중복 판정에서 뺀다. 같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다.\n표의 헤더만 보고 열을 연결한다. 표준 열 이름을 우선하고 후보가 여러 개인 별칭은 사용자가 고른다.\n붙여넣은 표에서 연도 앞 첫 칸이 비어 있으면 열 이름만 ‘항목’으로 붙인다. 원천값과 단위, 연결 범위는 추정하지 않는다.\n열 이름과 출처 파일명을 연결하고, 비용 부호는 해당 계정의 모든 기간·범위에서 같은 산식이 성립할 때만 반전한다.\n두 귀속 묶음은 순이익·총포괄이익 직후의 행과 양쪽 합계가 모두 맞을 때만 분리한다. 근거가 모자란 값은 보류하고 자동 결정의 이유를 남긴다."
+/* @intent USD 보고서는 달러를 백만 달러로만 환산한다. 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.
+비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.
+직접 제외한 행은 사유와 원문을 남기고 계산과 중복 판정에서 뺀다. 같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */
+export function csv(text,delimiter=','){
+ const rows=[]
+ let row=[],field='',quoted=false
+ for(let i=0;i<text.length;i++){
+  const c=text[i]
+  if(quoted){
+   if(c!=='"')field+=c
+   else if(text[i+1]==='"'){field+='"';i++}
+   else quoted=false
+  }else if(c==='"'&&!field)quoted=true
+  else if(c===delimiter){row.push(field);field=''}
+  else if(c==='\r'||c==='\n'){
+   if(row.length||field)rows.push([...row,field])
+   row=[];field=''
+  }else field+=c
+ }
+ if(quoted)throw Error('CSV 따옴표가 닫히지 않았습니다.')
+ if(row.length||field)rows.push([...row,field])
+ const header=rows.shift()?.map(x=>x.trim())
+ if(!header||new Set(header).size!==header.length||header.includes(''))throw Error('CSV 열 이름 중복 또는 누락')
+ return rows.map((r,i)=>{
+  if(r.length!==header.length)throw Error('CSV 열 개수 불일치 · 행 '+(i+2))
+  return Object.fromEntries(header.map((k,j)=>[k,r[j]]))
+ })
+}
+export function parse(text){
+ text=text.replace(/^\uFEFF/,'').trim()
+ const raw=/^[\[{]/.test(text)?JSON.parse(text):csv(text)
+ const table=Array.isArray(raw)?{rows:raw}:raw
+ if(!table.rows?.length||!Array.isArray(table.rows))throw Error('CSV 또는 JSON rows 배열 필요')
+ return table
+}
+const money={원:1e-8,천원:1e-5,백만원:.01,억원:1,KRW:1e-8}
+const definitions=[
+ ['sales','매출액','매출','Revenue'],['cost','매출원가','Cost of Revenue'],['grossProfit','매출총이익','Gross Profit'],
+ ['sga','판매비와관리비','판매관리비'],['ebit','영업이익','영업이익(손실)','Operating Income'],
+ ['pretax','법인세비용차감전순이익'],['tax','법인세비용'],['profit','당기순이익','당기순이익(손실)'],
+ ['parent','지배기업 소유주지분','지배기업의 소유주지분'],['nci','비지배지분','비지배지분순손익'],
+ ['assets','자산총계','Total Assets'],['liab','부채총계','Total Liabilities'],['eq','자본총계','Total Equity'],
+ ['cfo','영업활동으로 인한 현금흐름','영업활동현금흐름'],['cash','현금및현금성자산'],
+ ['comprehensive','총포괄손익','총포괄이익'],['comprehensiveParent','총포괄이익 중 지배기업'],['comprehensiveNci','총포괄이익 중 비지배지분'],
+ ['oci','기타포괄손익','법인세비용차감후기타포괄손익'],
+ ['totalSales','총매출액'],['deduct','매출에누리등'],['otherIncome','기타수익'],['otherCost','기타비용'],
+ ['financeIncome','금융수익'],['financeCost','금융비용','금융원가'],['affiliate','지분법손익','지분법이익']
+]
+const clean=s=>s.trim().replace(/\s*\(주[\d, ]+\)$/,'').replace(/\s+/g,' ')
+const names=new Map(definitions.flatMap(([k,...labels])=>labels.map(l=>[l,k])))
+function numeric(v){
+ if(typeof v==='number')return Number.isFinite(v)&&(!Number.isInteger(v)||Number.isSafeInteger(v))?v:null
+ if(typeof v!=='string')return null
+ const s=v.trim().replace(/^\((.+)\)$/,'-$1')
+ if(!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(s))return null
+ return numeric(Number(s.replaceAll(',','')))
+}
+export function transform(table,config={}){
+ const {fields={},defaults={},aliases={},metrics={},exclude={},invert=[],required=['sales','ebit','profit']}=config
+ const currency=config.currency??'KRW'
+ if(!['USD','KRW'].includes(currency))throw Error('지원하지 않는 통화')
+ const specs=new Map(definitions.map(([key,name])=>[key,{name,unit:currency==='USD'?'백만 USD':'억원'}]))
+ for(const [key,spec] of Object.entries(metrics)){
+  if(specs.has(key)||!spec.name||!spec.unit||!/^\w[\w.-]*$/.test(key))throw Error('추가 지표 정의 확인 '+key)
+  specs.set(key,spec)
+ }
+ for(const k of required)if(!specs.has(k))throw Error('필수 계정 미등록 '+k)
+ if(!Array.isArray(invert)||!Array.isArray(required))throw Error('invert와 required는 배열입니다.')
+ for(const k of [...invert,...Object.values(aliases)])if(!specs.has(k))throw Error('표준 키 확인 '+k)
+ for(const reason of Object.values(exclude))if(typeof reason!=='string'||!reason.trim())throw Error('제외 사유가 필요합니다.')
+ const records=[],buckets=new Map()
+ for(const [index,row] of table.rows.entries()){
+  if(!row||typeof row!=='object'||Array.isArray(row))throw Error('객체 행 필요 '+(index+1))
+  const get=k=>fields[k]===null?defaults[k]??'':Object.hasOwn(row,fields[k]??k)?row[fields[k]??k]:table.defaults?.[k]??defaults[k]??''
+  const text=k=>String(get(k)??'').trim()
+  const label=String(get('label')??''),normalized=clean(label)
+  const scope=text('scope'),unit=text('unit')
+  const source=text('source'),locator=String(get('locator')||'입력 행 '+(index+1))
+  const years=Object.keys(row).filter(k=>/^(?:FY\d{4}|\d{4}년?)$/.test(k))
+  if(years.length&&(Object.hasOwn(row,fields.value??'value')||get('year')!==''))throw Error('연도 열과 단일 값 혼용 · '+locator)
+  const position=scope+'|'+locator+'|'+label
+  const reason=Object.hasOwn(exclude,position)?exclude[position]:''
+  const match=[position,scope+'|'+label,label].find(a=>Object.hasOwn(aliases,a))
+  const key=match!==undefined?aliases[match]:names.get(normalized)
+  const rule=match!==undefined?'지정 규칙 '+match:names.has(normalized)?'공통 사전 '+normalized:'미등록'
+  for(const col of years.length?years:[null]){
+   const year=String(col??get('year')).trim().replace(/^FY|년$/g,'')
+   const raw=col?row[col]:get('value')
+   const n=numeric(raw),spec=specs.get(key)
+   const factor=spec?.unit==='백만 USD'&&unit==='USD'?1e-6:spec?.unit==='억원'&&Object.hasOwn(money,unit)?money[unit]:unit&&unit===spec?.unit?1:null
+   const sign=invert.includes(key)?-1:1
+   const issues=[]
+   if(!/^\d{4}$/.test(year))issues.push('연도 확인')
+   if(!scope)issues.push('범위 누락')
+   if(!source)issues.push('출처 누락')
+   if(!normalized||!spec)issues.push('미매핑')
+   if(n===null)issues.push(raw==null||['','-','—'].includes(String(raw).trim())?'결측':'숫자 형식')
+   if(!unit||spec&&factor===null)issues.push('단위 확인')
+   const r={reason,index:index+1,year,scope,label,normalized,locator,source,raw,unit,key:key??'',rule,factor,sign,target:spec?.unit??'',value:null,issues}
+   if(spec&&!reason){
+    const id=JSON.stringify([scope,year,key])
+    if(!buckets.has(id))buckets.set(id,[])
+    buckets.get(id).push(r)
+   }
+   if(!reason&&!issues.length)r.value=n*factor*sign
+   records.push(r)
+  }
+ }
+ for(const group of buckets.values())if(group.length>1)for(const r of group){r.value=null;r.issues.push('중복 후보')}
+ const sections=[]
+ for(const scope of new Set(records.map(r=>r.scope))){
+  const subset=records.filter(r=>r.scope===scope)
+  const years=[...new Set(subset.map(r=>r.year).filter(y=>/^\d{4}$/.test(y)))].sort()
+  const cells=new Map(subset.filter(r=>!r.reason&&!r.issues.length).map(r=>[r.year+'/'+r.key,r]))
+  const checks=[],missing=[]
+  for(const year of years){
+   const get=k=>cells.get(year+'/'+k)?.value
+   for(const k of required)if(get(k)==null)missing.push(year+'/'+k)
+   for(const [name,keys] of [['매출 − 원가 − 매출총이익',['sales','cost','grossProfit']],['매출총이익 − 판관비 − 영업이익',['grossProfit','sga','ebit']],['세전이익 − 법인세 − 순이익',['pretax','tax','profit']],['순이익 − 지배 − 비지배',['profit','parent','nci']],...(get('comprehensive')!=null?[['총포괄이익 − 지배 − 비지배',['comprehensive','comprehensiveParent','comprehensiveNci']]]:[]),['자산 − 부채 − 자본',['assets','liab','eq']]]){
+    const values=keys.map(get),gap=values.includes(undefined)?null:values[0]-values[1]-values[2]
+    checks.push({year,name,keys,gap,state:gap==null?'미검증':Math.abs(gap)<1e-8?'일치':'불일치'})
+   }
+   if(get('sales')>0&&get('ebit')!=null)cells.set(year+'/!margin',{year,scope,key:'!margin',target:'%',value:100*get('ebit')/get('sales'),inputs:['ebit','sales']})
+  }
+  const lines=[...specs].filter(([k])=>required.includes(k)||subset.some(r=>!r.reason&&r.key===k))
+  if(years.some(y=>cells.has(y+'/!margin')))lines.splice(lines.findIndex(([k])=>k==='ebit')+1,0,['!margin',{name:'영업이익률',unit:'%'}])
+  sections.push({scope,years,cells,lines,checks,missing})
+ }
+ return {records,sections}
+}
+
+/* @intent 표의 헤더만 보고 열을 연결한다. 표준 열 이름을 우선하고 후보가 여러 개인 별칭은 사용자가 고른다.
+붙여넣은 표에서 연도 앞 첫 칸이 비어 있으면 열 이름만 ‘항목’으로 붙인다. 원천값과 단위, 연결 범위는 추정하지 않는다. */
+const yearColumn=/^(?:FY\d{4}|\d{4}년?)$/
+const fieldLabels={
+ label:['계정','계정명','계정과목','항목','항목명','지표','지표명','과목','account','accountname','item','metric','name'],
+ year:['연도','년도','회계연도','사업연도','결산연도','기준연도','fiscalyear','fy'],
+ value:['값','금액','수치','원본값','원천값','실적','amount','original','rawvalue'],
+ scope:['범위','연결구분','연결여부','연결별도','연결별도구분','보고범위','구분','사업부','부문','segment','entity'],
+ unit:['단위','금액단위','표시단위','원천단위','units','rawunit'],
+ source:['출처','자료출처','원본','출처주소','출처url','원문url','url','sourceurl','파일명'],
+ locator:['위치','원본위치','원문위치','행','행번호','표위치','row','location','rowid']
+}
+export function guessFields(table){
+ const headers=new Set()
+ for(const row of table.rows){
+  if(!row||typeof row!=='object'||Array.isArray(row))throw Error('각 행에는 열 이름과 값이 필요합니다.')
+  for(const k of Object.keys(row))headers.add(k)
+ }
+ const years=[],columns=[],fields={}
+ for(const k of headers)(yearColumn.test(k)?years:columns).push(k)
+ const normalize=k=>k.normalize('NFKC').toLowerCase().replace(/[\s_./·-]/g,'')
+ for(const [key,aliases] of Object.entries(fieldLabels)){
+  const candidates=columns.filter(k=>normalize(k)===key||aliases.includes(normalize(k)))
+  if(headers.has(key))fields[key]=key
+  else if(candidates.length===1)fields[key]=candidates[0]
+ }
+ return {fields,columns,years}
+}
+
+export function parsePaste(text,parseFn=parse,csvFn=csv){
+ // 끝의 탭은 마지막 열의 결측을 보존하므로 trim()을 쓰지 않는다.
+ const raw=text.replace(/^\uFEFF/,'').replace(/^[\r\n]+/,'')
+ if(!raw.trim())throw Error('첫 행의 열 이름과 데이터를 함께 붙여넣으세요.')
+ if(/^[\s]*[\[{]/.test(raw))return parseFn(raw)
+ const header=raw.split(/[\r\n]/,1)[0]
+ const delimiter=header.replace(/"(?:[^"]|"")*"/g,'').includes('\t')?'\t':','
+ const cells=header.split(delimiter)
+ const blankCorner=!cells[0].trim()&&cells.slice(1).some(c=>yearColumn.test(c.trim()))
+ const source=blankCorner?'항목'+raw:raw
+ if(delimiter===',')return parseFn(source)
+ const rows=csvFn(source,delimiter)
+ if(!rows.length)throw Error('열 이름 아래의 데이터 행도 선택해 주세요.')
+ return {rows}
+}
+
+/* @intent 열 이름과 출처 파일명을 연결하고, 비용 부호는 해당 계정의 모든 기간·범위에서 같은 산식이 성립할 때만 반전한다.
+두 귀속 묶음은 순이익·총포괄이익 직후의 행과 양쪽 합계가 모두 맞을 때만 분리한다. 근거가 모자란 값은 보류하고 자동 결정의 이유를 남긴다. */
+
+
+export function automate(data,filename='',rules={}){
+ const base=rules.automaticBase??rules
+ const config={...base,automaticBase:base,fields:{...guessFields(data).fields,...base.fields},defaults:{...base.defaults},decisions:[]}
+ const log=msg=>config.decisions.push(msg)
+ if(filename&&!config.fields.source&&!data.defaults?.source&&!config.defaults.source){
+  config.defaults.source=filename
+  log('출처 열 없음 · 입력 파일명 사용')
+ }
+ const {records}=transform(data,config)
+ const byPeriod=new Map()
+ for(const r of records){
+  const id=JSON.stringify([r.scope,r.year])
+  if(!byPeriod.has(id))byPeriod.set(id,[])
+  byPeriod.get(id).push(r)
+ }
+ const periods=[...byPeriod.values()]
+ if(!Object.hasOwn(base,'invert')){
+  config.invert=[]
+  for(const [a,b,k,name] of [['sales','grossProfit','cost','매출원가'],['grossProfit','ebit','sga','판매비와관리비'],['pretax','profit','tax','법인세비용']]){
+   const tests=[]
+   for(const rows of periods){
+    if(!rows.some(r=>r.key===k&&!r.reason))continue
+    const [start,end,cost]=[a,b,k].map(key=>rows.find(r=>r.key===key&&r.value!=null)?.value)
+    tests.push(start==null||end==null||cost==null?null:[start-end,cost])
+   }
+   if(tests.length&&tests.every(t=>t&&Math.abs(t[0]+t[1])<1e-8)&&tests.some(t=>Math.abs(t[0]-t[1])>=1e-8)){
+    config.invert.push(k)
+    log(name+' · '+tests.length+'개 구간에서 두 합계 차액과 부호가 반대여서 반전')
+   }
+  }
+ }
+ const position=r=>r.scope+'|'+r.locator+'|'+r.label
+ const safe=r=>r&&!r.reason&&r.issues.every(s=>s==='중복 후보')&&r.factor!=null
+ const val=r=>Number(String(r.raw).trim().replaceAll(',','').replace(/^\((.+)\)$/,'-$1'))*r.factor
+ const moves=new Set(),blocked=new Set()
+ for(const rows of periods){
+  const candidates=rows.filter(r=>['parent','nci'].includes(r.key))
+  const pairs=rows.filter(r=>['profit','comprehensive'].includes(r.key))
+  if(candidates.length!==4||pairs.length!==2||new Set(pairs.map(r=>r.key)).size!==2||
+     !pairs.every(t=>{
+      const [p,n]=[1,2].map(offset=>rows.find(r=>r.index===t.index+offset))
+      return [t,p,n].every(safe)&&p.source===t.source&&n.source===t.source&&p.key==='parent'&&n.key==='nci'&&Math.abs(val(t)-val(p)-val(n))<1e-8
+     })){
+   for(const r of candidates)blocked.add(position(r))
+   continue
+  }
+  const total=pairs.find(r=>r.key==='comprehensive')
+  for(const r of candidates)([1,2].includes(r.index-total.index)?moves:blocked).add(position(r))
+ }
+ if(moves.size&&![...moves].some(k=>blocked.has(k))){
+  config.aliases={...config.aliases}
+  for(const r of records)if(moves.has(position(r)))config.aliases[position(r)]=r.key==='parent'?'comprehensiveParent':'comprehensiveNci'
+  log('순이익과 총포괄이익 각각의 직후 두 행과 합계를 확인해 귀속액 분리')
+ }
+ return config
+}
+
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const num=(v,n=2)=>v==null?'—':v!==0&&Math.abs(v)<10**-n?String(+v.toPrecision(4)):v.toLocaleString('ko-KR',{maximumFractionDigits:n})
+const icon=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>'
+const table=(head,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+head.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const option=(v,text,on=false)=>'<option value="'+esc(v)+'"'+(on?' selected':'')+'>'+esc(text)+'</option>'
+const badge=(s,kind='')=>'<span class="badge '+kind+'">'+esc(s)+'</span>'
+const nextIcon=icon('next')
+const freshPage='<!doctype html>\n'+document.documentElement.outerHTML
+const dlg=$('drawer')
+let input,config,model,groups=[],historyList=[],dirty=false
+const status=r=>r.reason?'excluded':r.issues.length?'issue':'ok'
+const labelFor=k=>definitions.find(d=>d[0]===k)?.[1]??config.metrics?.[k]?.name??k
+const samePosition=r=>r.scope+'|'+r.locator+'|'+r.label
+const allChecks=()=>model.sections.flatMap((s,i)=>s.checks.map(c=>({...c,scope:s.scope,i})))
+function error(message){
+ const el=dlg.open?$('warning'):$('error')
+ el.textContent=message;el.hidden=!message
+}
+function modal(title,content,foot=''){
+ $('dlgtitle').textContent=title
+ $('body').innerHTML=content
+ $('foot').innerHTML=foot
+ $('warning').hidden=true
+ $('body').scrollTop=0
+ if(!dlg.open)dlg.showModal()
+}
+$('close').onclick=()=>dlg.close()
+dlg.onclose=()=>{if(!dlg.open)$('body').replaceChildren()}
+function download(name,content,mime='application/json'){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([typeof content==='string'?content:JSON.stringify(content,null,2)],{type:mime}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function renderData(next,settings,remember=true,message=''){
+ const result=transform(next.data,settings)
+ if(remember){
+  historyList.push({name:input.name,config})
+  if(historyList.length>25)historyList.shift()
+ }else historyList=[]
+ input=next;config=settings;model=result;dirty=remember
+ if(dlg.open)dlg.close()
+ $('error').hidden=true
+ render(message)
+}
+function edit(settings,msg){
+ delete settings.automaticBase
+ try{renderData(input,settings,true,msg)}catch(e){error(e.message)}
+}
+function render(message){
+ $('notice').textContent=message
+ $('undo').hidden=!historyList.length
+ $('save').innerHTML=icon('save')+(dirty?'변경 저장':'작업 저장')
+ const [name,...other]=input.name.split(' · ')
+ $('title').innerHTML=esc(name)+(other.length?'<small>'+esc(other.join(' · '))+'</small>':'')
+ $('sample').hidden=bundles.length===1&&!input.custom
+ $('sample').value=input.example??''
+ const records=model.records,first=model.sections[0],years=first.years
+ const latest=years.at(-1)
+ const cards=['sales','ebit','profit'].filter(k=>first.cells.has(latest+'/'+k))
+ if(!cards.length)cards.push(...first.lines.filter(([k])=>first.cells.has(latest+'/'+k)).slice(0,3).map(([k])=>k))
+ const summary=cards.map(k=>{
+  const line=years.map(y=>first.cells.get(y+'/'+k)?.value)
+  const v=line.at(-1),prev=first.cells.get((+latest-1)+'/'+k)?.value
+  const pct=prev>0?(v/prev-1)*100:null
+  const diff=pct==null?'전년 비교 불가':'전년 대비 '+(pct>0?'+':'')+num(pct,1)+'%'
+  const spark=line.length>1&&line.every(Number.isFinite)?sparkline(line):''
+  return '<button class="kpi" data-key="'+esc(k)+'" data-year="'+latest+'" data-section="0"><span>'+(model.sections.length>1?esc(first.scope)+' · ':'')+latest+' '+esc(labelFor(k))+'</span><strong>'+num(v)+'<i>'+esc(first.cells.get(latest+'/'+k).target)+'</i></strong><small class="'+(pct<0?'negative':pct>0?'positive':'')+'">'+diff+'</small>'+spark+'</button>'
+ }).join('')
+ const sheets=model.sections.map((s,i)=>{
+  const units=new Set(s.lines.map(([,v])=>v.unit).filter(u=>u!=='%'))
+  const unit=units.size===1?[...units][0]:''
+  const lines=s.lines.map(([k,spec])=>[
+   esc(spec.name)+(spec.unit===unit?'':' <small>('+esc(spec.unit)+')</small>'),
+   ...s.years.map(y=>'<button class="num" data-section="'+i+'" data-key="'+esc(k)+'" data-year="'+y+'">'+num(s.cells.get(y+'/'+k)?.value)+'</button>')
+  ])
+  return '<section class="panel"><div class="bar"><h2>'+esc(s.scope||'범위 미지정')+' 실적</h2><span class="muted">'+(unit?'단위 '+esc(unit)+' · ':'')+'숫자를 눌러 원문 확인</span></div>'+
+   (s.years.length&&lines.length?table(['항목',...s.years.map(y=>y+'년')],lines,'fin'):'<p class="pad">자료 설정에서 연도와 항목 열을 확인하세요.</p>')+
+   (s.lines.some(([k])=>s.years.some(y=>!s.cells.has(y+'/'+k)))?'<p class="note">— 는 사용할 값이 없어 계산에서 빠진 항목입니다.</p>':'')+'</section>'
+ }).join('')
+ const ok=records.filter(r=>status(r)==='ok').length,excluded=records.filter(r=>r.reason).length
+ groups=reviewGroups()
+ const checks=allChecks(),total=records.length
+ const side='<aside class="column side"><section class="panel review"><div class="pad"><h2>확인할 항목 '+badge(groups.length+'개',groups.length?'warn':'')+'</h2>'+
+ '<p class="hint">'+(groups.length?'같은 문제는 여러 해를 묶어 표시합니다.':'남은 입력 오류가 없습니다. 원문 대조는 별도입니다.')+'</p></div><div id="queue"></div></section>'+
+ (config.decisions?.length?'<section class="panel pad"><h2>자동 처리 근거</h2>'+config.decisions.map(d=>'<p class="hint">'+esc(d)+'</p>').join('')+'</section>':'')+
+ '<section class="panel pad"><div class="bar"><h2>자료 반영 현황</h2><button class="link" id="all">원본 보기</button></div>'+
+ '<div class="track"><span style="width:'+100*ok/total+'%"></span><i style="width:'+100*(total-ok-excluded)/total+'%"></i></div>'+
+ '<div class="statline"><span>보고서 반영</span><b>'+ok+' / '+total+'개 값</b></div><div class="statline"><span>검토 대기</span><b class="bad">'+(total-ok-excluded)+'개 값</b></div>'+
+ '<div class="statline"><span>직접 제외</span><b>'+excluded+'개 값</b></div></section>'+
+ '<section class="panel"><div class="bar"><h2>계산 검증</h2><button id="checks" class="link">검증식 보기</button></div><div class="row pad" style="padding-top:0">'+
+ ['일치','불일치','미검증'].map((s,i)=>badge(s+' '+checks.filter(c=>c.state===s).length,['','warn','gray'][i])).join('')+'</div>'+
+ '<p class="note">필요한 값이 빠진 검증식은 미검증으로 남깁니다.</p></section></aside>'
+ $('output').innerHTML='<button id="jump" class="todo" '+(!groups.length?'hidden':'')+'>확인할 항목 '+groups.length+'개 보기 '+nextIcon+'</button><div class="column">'+(cards.length?'<section class="panel" id="summary" style="grid-template-columns:repeat('+cards.length+',minmax(0,1fr))">'+summary+'</section>':'')+sheets+
+ (config.invert?.length?'<p class="muted">부호 반전 적용 · '+config.invert.map(k=>esc(labelFor(k))).join(', ')+'</p>':'')+'</div>'+side+
+ '<section class="panel" id="audit"><div class="bar"><h2>원본 전체 <small id="total"></small></h2><div class="row"><select id="filter" aria-label="반영 상태"><option value="all">전체</option><option value="issue">검토 대기</option><option value="ok">보고서 반영</option><option value="excluded">직접 제외</option></select><input type="search" id="query" aria-label="원본 검색" placeholder="연도, 계정, 출처 검색"></div></div><div id="ledger"></div></section>'
+ for(const row of document.querySelectorAll('.fin tr'))if(['sales','ebit','profit'].includes(row.querySelector('button')?.dataset.key))row.classList.add('key')
+ $('jump').onclick=()=>document.querySelector('.review').scrollIntoView()
+ renderQueue()
+ $('checks').onclick=()=>showChecks(checks)
+ $('filter').onchange=$('query').oninput=()=>ledger()
+ $('all').onclick=()=>{$('filter').value='all';$('query').value='';ledger();$('audit').scrollIntoView()}
+ ledger()
+}
+function sparkline(line){
+ const max=Math.max(...line),min=Math.min(...line)
+ const pts=line.map((v,i)=>[3+66*i/(line.length-1),max===min?15:26-21*(v-min)/(max-min)])
+ return '<svg viewBox="0 0 72 32" aria-hidden="true"><path fill="#dff1ea" d="M3 31 L'+pts.join(' ')+' L69 31 Z"/><polyline stroke="#368775" stroke-width="1.9" fill="none" points="'+pts.join(' ')+'"/><circle r="2.6" cx="69" cy="'+pts.at(-1)[1]+'" fill="#116955"/></svg>'
+}
+function ledger(limit=100){
+ const q=$('query').value.toLowerCase(),filter=$('filter').value
+ const rows=[]
+ let count=0
+ model.records.forEach((r,i)=>{
+  if(filter!=='all'&&filter!==status(r))return
+  if(![r.year,r.scope,r.label,r.key,labelFor(r.key),r.locator,r.source,r.reason,...r.issues].join(' ').toLowerCase().includes(q))return
+  if(++count>limit)return
+  rows.push(['<button data-index="'+i+'">'+esc(r.reason?'직접 제외':r.issues.join(' · ')||'반영')+'</button>',...[
+   r.scope,r.year,r.label,r.key?labelFor(r.key):'—',r.raw,r.unit,num(r.value),r.target,r.locator].map(esc)])
+ })
+ $('total').textContent='· '+count+'개 값'
+ $('ledger').innerHTML=table(['상태','범위','연도','원문명','보고서 항목','원본','단위','환산값','단위','위치'],rows)+(count>limit?'<button id="moreRows">다음 100개 보기</button>':'')
+ if($('moreRows'))$('moreRows').onclick=()=>ledger(limit+100)
+}
+$('output').onclick=e=>{
+ const el=e.target.closest('button')
+ if(!el)return
+ const {index,section,key,year,group}=el.dataset
+ if(group!=null)return openGroup(groups[group])
+ if(index!=null){
+  const row=model.records[index]
+  const group=groups.find(g=>g.records.includes(row))
+  return group?openGroup(group):showEvidence([row],'원본 확인')
+ }
+ if(section!=null){
+  const s=model.sections[section],deps=s.cells.get(year+'/'+key)?.inputs??[key]
+  const rows=model.records.filter(r=>r.scope===s.scope&&r.year===year&&deps.includes(r.key))
+  if(!rows.length)return missingInfo(s.scope,key,[year])
+  showEvidence(rows,key==='!margin'?'영업이익 ÷ 매출액 × 100':year+'년 '+labelFor(key))
+ }
+}
+
+const issueLabel={'미매핑':'항목 선택','결측':'빈 값','중복 후보':'중복 후보','단위 확인':'단위 확인','연도 확인':'연도 확인','숫자 형식':'숫자 확인','범위 누락':'범위 확인','출처 누락':'출처 확인'}
+function reviewGroups(){
+ const groups=new Map()
+ function add(id,item,y,r){
+  const k=JSON.stringify(id)
+  if(!groups.has(k))groups.set(k,{...item,years:new Set(),records:[]})
+  const g=groups.get(k)
+  if(y)g.years.add(y)
+  if(r)g.records.push(r)
+ }
+ for(const c of allChecks())if(c.state==='불일치')add(['check',c.scope,c.name],{check:c,title:c.name,scope:c.scope,kind:'금액 차이'},c.year)
+ for(const r of model.records){
+  if(status(r)!=='issue')continue
+  const dup=r.issues.includes('중복 후보')
+  const reason=dup?'중복 후보':r.issues[0]
+  add(['row',r.scope,dup?r.key:r.label,reason,r.unit],{scope:r.scope,title:dup?labelFor(r.key):r.label||'계정명 없음',kind:issueLabel[reason],priority:dup?1:3},r.year,r)
+ }
+ for(const s of model.sections)for(const m of s.missing){
+  const [y,k]=m.split('/')
+  if(!model.records.some(r=>r.scope===s.scope&&r.key===k&&r.year===y&&status(r)==='issue'))
+   add(['missing',s.scope,k],{scope:s.scope,missing:k,title:labelFor(k),kind:'필수값 없음',priority:2},y)
+ }
+ return [...groups.values()].sort((a,b)=>(a.priority??0)-(b.priority??0))
+}
+function renderQueue(expanded=false){
+ $('queue').innerHTML=groups.slice(0,expanded?groups.length:5).map((g,i)=>
+  '<button class="todo" data-group="'+i+'"><span><span class="mainline">'+esc(g.title)+'</span><small>'+badge(g.kind,'warn')+' '+esc(g.scope)+' · '+(g.years.size>1?g.years.size+'개 연도':esc([...g.years][0]||'연도 없음'))+'</small></span>'+nextIcon+'</button>'
+ ).join('')+(groups.length>5?'<button id="expand" class="todo">'+(expanded?'접기':(groups.length-5)+'개 더 보기')+'</button>':'')
+ if($('expand'))$('expand').onclick=()=>renderQueue(!expanded)
+}
+function openGroup(g){
+ if(g.check)return showChecks(allChecks().filter(c=>c.scope===g.scope&&c.name===g.title))
+ if(g.missing)return missingInfo(g.scope,g.missing,[...g.years])
+ showEvidence(g.records,g.title)
+}
+function showChecks(checks){
+ const rows=checks.map((c,i)=>{
+  const cells=model.sections[c.i].cells
+  const absent=c.keys.filter(k=>!cells.has(c.year+'/'+k))
+  return [esc(c.scope),c.year,'<button data-check="'+i+'">'+esc(c.name)+'</button>',c.gap==null?'—':c.state==='일치'?'0':num(c.gap,8),badge(c.state,c.state==='불일치'?'warn':c.state==='미검증'?'gray':'')+(absent.length?' '+esc(absent.map(labelFor).join(', '))+' 없음':'')]
+ })
+ modal('계산 검증','<p>검증식을 누르면 계산에 사용한 값을 볼 수 있습니다. 차이가 표시 단위의 0.00000001 미만이면 일치로 표시합니다.</p>'+table(['범위','연도','검증식',config.currency==='USD'?'차이 (백만 USD)':'차이 (억원)','검증 결과'],rows),'<button id="signs">비용 부호 설정</button>')
+ $('signs').onclick=()=>setup(input,config,true,'sign')
+ for(const el of dlg.querySelectorAll('[data-check]'))el.onclick=()=>{
+  const c=checks[el.dataset.check]
+  const list=model.records.filter(r=>r.scope===c.scope&&r.year===c.year&&c.keys.includes(r.key))
+  if(list.length)showEvidence(list,c.name)
+  else error('이 검증식에 사용할 입력이 없습니다.')
+ }
+}
+function missingInfo(scope,k,years){
+ modal(labelFor(k)+' 입력 필요','<p>'+esc(scope)+' · '+esc(years.join(', '))+'년에 사용할 값이 없습니다.</p><p>원본에 다른 이름으로 있는 경우 해당 행을 눌러 연결하세요. 원본에도 없다면 결측으로 남겨두세요.</p>',
+ '<button id="optional">필수 항목 설정</button><button class="primary" id="find">원본에서 찾기</button>')
+ $('optional').onclick=()=>setup(input,config,true,'required')
+ $('find').onclick=()=>{dlg.close();$('all').click();$('query').focus()}
+}
+function showEvidence(list,title){
+ const locations=[...new Map(list.map(r=>[samePosition(r),r])).values()]
+ const all=model.records
+ const blocks=locations.map((r,i)=>{
+  const same=all.filter(t=>samePosition(t)===samePosition(r))
+  const prev=all.find(t=>t.index===r.index-1&&t.year===r.year)
+  const url=/^https?:\/\//i.test(r.source)?'<a target="_blank" rel="noreferrer" href="'+esc(r.source)+'">원문 열기 ↗</a>':esc(r.source||'출처 없음')
+  const years=same.map(t=>[list.length===1&&t===list[0]?'<b>'+esc(t.year)+' ◀</b>':esc(t.year),esc(t.raw??'—')+' '+esc(t.unit),t.value==null?'—':num(t.value,10)+' '+esc(t.target),esc(t.reason?'직접 제외':t.issues.join(' · ')||'반영')])
+  return '<article><h3>'+esc(r.label||'계정명 없음')+'</h3><p class="hint">'+esc(r.scope)+' · '+esc(r.locator)+' · '+url+'</p>'+
+   (prev?'<p class="hint">바로 앞 행　'+esc(prev.label)+'</p>':'')+
+   table(['연도','원본','보고서','상태'],years)+
+   '<p>'+esc(r.rule)+' → <b>'+esc(r.key?labelFor(r.key):'항목 미지정')+'</b></p>'+
+   (r.reason?'<p class="bad">제외 사유　'+esc(r.reason)+'</p>':'')+
+   '<p class="hint">환산 배율 '+(r.factor??'미정')+(r.sign===-1?' × (−1, 부호 규칙)':'')+'</p>'+
+   '<div class="row" style="margin:12px 0"><button data-edit="'+i+'">'+(r.reason?'제외 취소':r.key?'연결 변경':'보고서 항목 선택')+'</button>'+
+   (!r.reason?'<button data-skip="'+i+'">이 위치 제외</button>':'')+'</div></article>'
+ }).join('')
+ modal(title,(list.some(r=>r.issues.includes('중복 후보'))?'<p>같은 이름의 항목은 원문의 위치와 앞 행을 확인하세요. 중복 후보를 하나로 좁혀야 값이 반영됩니다.</p>':'')+blocks+
+ '<details><summary>전처리 의도</summary><p>'+esc(intent)+'</p></details>',
+ '<button id="adjust">열·단위 설정</button><button id="done" class="primary">확인</button>')
+ $('done').onclick=()=>dlg.close()
+ $('adjust').onclick=()=>setup(input,config,true)
+ for(const btn of dlg.querySelectorAll('[data-edit]'))btn.onclick=()=>{
+  const r=locations[btn.dataset.edit]
+  if(r.reason){
+   const cfg=structuredClone(config)
+   delete cfg.exclude[samePosition(r)]
+   edit(cfg,'제외를 취소하고 중복 여부를 다시 검사했습니다.')
+  }else bind(r,false)
+ }
+ for(const btn of dlg.querySelectorAll('[data-skip]'))btn.onclick=()=>bind(locations[btn.dataset.skip],true)
+}
+function bind(r,skip){
+ const pos=samePosition(r),scopeName=r.scope+'|'+r.label
+ const same=model.records.filter(t=>samePosition(t)===pos)
+ const similar=model.records.filter(t=>t.scope===r.scope&&t.label===r.label&&!t.reason&&!Object.hasOwn(config.aliases??{},samePosition(t)))
+ const choices=[...definitions.map(([k,label])=>[k,label]),...Object.entries(config.metrics??{}).map(([k,v])=>[k,v.name])]
+ const canGroup=!skip&&!Object.hasOwn(config.aliases??{},pos)&&similar.length>same.length&&
+  new Set(similar.map(t=>t.year)).size===similar.length&&similar.every(t=>t.unit===r.unit)
+ const form=skip?'<label>제외 사유<input id="reason" placeholder="예: 총포괄이익 귀속액으로 순이익과 중복"></label>':
+  '<div class="grid"><label>적용 범위<select id="range">'+(canGroup?option('scope','같은 범위와 이름 전체'):'')+option('row','이 위치만')+'</select></label>'+
+  '<label>보고서 항목<select id="target">'+option('','항목 선택')+option('!new','＋ 새 지표 만들기')+choices.map(([k,l])=>option(k,l,k===r.key)).join('')+option('!reset','직접 지정 해제')+'</select></label></div>'+
+  '<div id="newMetric" class="grid" hidden><label>표시 이름<input id="newName" value="'+esc(r.label)+'"></label><label>표시 단위<input id="newUnit" value="'+esc(r.unit)+'"></label></div>'
+ modal(skip?'보고서에서 제외':'보고서 항목 연결','<p>'+esc(r.scope)+'　/　<b>'+esc(r.label)+'</b>　/　'+esc(r.locator)+'</p>'+form+'<div class="box" id="impact"></div>',
+ '<button id="back">이전</button><button id="bind" class="primary">'+(skip?'사유를 남기고 제외':'적용')+'</button>')
+ $('back').onclick=()=>showEvidence([r],r.label)
+ function impact(){
+  const list=$('range')?.value==='scope'?similar:same
+  $('impact').textContent=list.length+'개 값에 적용 · '+[...new Set(list.map(t=>t.year))].join(', ')+'년'
+  if(!skip)$('newMetric').hidden=$('target').value!=='!new'
+ }
+ if(!skip)$('range').onchange=$('target').onchange=impact
+ impact()
+ $('bind').onclick=()=>{
+  const cfg=structuredClone(config)
+  if(skip){
+   const reason=$('reason').value.trim()
+   if(!reason)return error('제외하는 이유를 입력하세요.')
+   cfg.exclude={...cfg.exclude,[pos]:reason}
+  }else{
+   let key=$('target').value
+   if(!key)return error('보고서에 표시할 항목을 선택하세요.')
+   if(key==='!new'){
+    const name=$('newName').value.trim(),unit=$('newUnit').value.trim()
+    if(!name||!unit)return error('이름과 표시 단위를 입력하세요.')
+    if(choices.some(([,l])=>l===name))return error('같은 이름의 지표가 있습니다. 기존 항목을 선택하세요.')
+    let n=1
+    while(Object.hasOwn(cfg.metrics??{},'custom'+n))n++
+    key='custom'+n
+    cfg.metrics={...cfg.metrics,[key]:{name,unit}}
+   }
+   const rule=$('range').value==='scope'?scopeName:pos
+   cfg.aliases={...cfg.aliases,[rule]:key}
+   if(key==='!reset'){
+    if(!Object.hasOwn(cfg.aliases,rule))return error('이 범위에 직접 지정한 규칙이 없습니다. 보고서에서 빼려면 이전 화면에서 이 위치 제외를 선택하세요.')
+    delete cfg.aliases[rule]
+   }
+  }
+  edit(cfg,skip?'원본과 제외 사유를 보존했습니다.':'규칙을 적용하고 단위와 중복을 다시 검사했습니다.')
+ }
+}
+
+const fieldsUI={label:'항목명',year:'연도',value:'금액 또는 값',scope:'범위',unit:'단위',source:'출처',locator:'원문 위치'}
+function setup(item,cfg,existing=false,focus=''){
+ const {columns,years}=guessFields(item.data)
+ const rows=item.data.rows
+ const choices=Object.keys(fieldsUI).filter(k=>!years.length||!['year','value'].includes(k))
+ const titles={scope:'연결, 별도, 국내 사업 등',unit:'원, 백만원, 억원, 개 등',source:'공시명, 파일명 또는 URL'}
+ const units=['원','천원','백만원','억원','주','개','%']
+ function field(k){
+  const current=cfg.fields?.[k]===null?'':cfg.fields?.[k]??(columns.includes(k)?k:'')
+  const fixed=Object.hasOwn(titles,k)
+  const fallback=(cfg.fields?.[k]===null?cfg.defaults?.[k]:item.data.defaults?.[k]??cfg.defaults?.[k])??''
+  return '<div><label>'+fieldsUI[k]+'<select id="col-'+k+'">'+option('',fixed?'직접 입력':k==='locator'?'입력 행 번호':'열 선택')+
+    columns.map(c=>option(c,c,current===c)).join('')+'</select></label>'+
+    (fixed?'<div id="fixedBox-'+k+'"><input id="fixed-'+k+'" aria-label="'+fieldsUI[k]+' 직접 입력" placeholder="'+titles[k]+'" value="'+esc(fallback)+'" list="opts-'+k+'">'+
+    (k==='source'?'':'<div class="quick">'+(k==='unit'?['원','백만원','억원']:['연결','별도']).map(v=>'<button data-field="'+k+'">'+v+'</button>').join('')+'</div>')+'</div>':'')+'</div>'
+ }
+ const rules=[...definitions.map(d=>[d[0],d[1]]),...Object.entries(cfg.metrics??{}).map(([k,v])=>[k,v.name])]
+ const checks=(name,list,values)=>'<div class="checks">'+list.map(([k,l])=>'<label><input type="checkbox" name="'+name+'" value="'+esc(k)+'" '+(values.includes(k)?'checked':'')+'>'+esc(l)+'</label>').join('')+'</div>'
+ const header=[...columns,...years]
+ const preview=table(header,rows.slice(0,3).map(row=>header.map(k=>esc(row[k]))))
+ modal(existing?'자료 설정':'열과 단위 확인',
+ '<p class="muted">'+rows.length+'행 · '+(years.length?esc(years.join(', '))+' 연도 열':'한 행에 값 하나')+' · 원본 미리보기</p>'+preview+
+ '<label>보고서 이름<input id="name" value="'+esc(item.name)+'"></label>'+
+ '<div class="grid">'+choices.map(field).join('')+'</div>'+
+ '<datalist id="opts-scope"><option>연결</option><option>별도</option></datalist><datalist id="opts-unit">'+units.map(u=>option(u,u)).join('')+'</datalist>'+
+ '<p class="hint">출처에 파일명을 사용하면 원본 링크 없이 파일명으로 기록합니다. 금액은 '+(cfg.currency==='USD'?'백만 USD':'억원')+'으로 환산합니다.</p>'+
+ '<details id="required"><summary>필수 항목 선택</summary><p class="hint">값이 없을 때 경고할 항목을 고르세요. 일반 지표만 분석할 때는 선택을 해제할 수 있습니다.</p>'+
+ '<button class="link" id="none">모두 해제</button>'+checks('required',rules,cfg.required??['sales','ebit','profit'])+'</details>'+
+ '<details id="sign"><summary>비용 부호 반전</summary><p class="hint">음수로 표시된 비용을 양의 지출 기준으로 바꿉니다. 선택한 지표의 모든 연도와 범위에 적용됩니다.</p>'+
+ checks('invert',rules.filter(([k])=>['cost','sga','tax','otherCost','financeCost',...(cfg.invert??[])].includes(k)),cfg.invert??[])+'</details>',
+ '<button id="loadConfig">저장한 규칙 열기</button><input id="rulefile" type="file" hidden accept=".json"><button class="primary" id="apply">'+(existing?'변경 적용':'보고서 만들기')+'</button>')
+ for(const k of Object.keys(titles)){
+  const col=$('col-'+k)
+  col.onchange=()=>$('fixedBox-'+k).hidden=!!col.value
+  col.onchange()
+ }
+ for(const el of dlg.querySelectorAll('[data-field]'))el.onclick=()=>$('fixed-'+el.dataset.field).value=el.textContent
+ $('none').onclick=()=>dlg.querySelectorAll('[name=required]').forEach(el=>el.checked=false)
+ if(focus){$(focus).open=true;$(focus).scrollIntoView({block:'start'})}
+ $('loadConfig').onclick=()=>$('rulefile').click()
+ $('rulefile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return
+  try{
+   const rule=JSON.parse(await file.text())
+   if(!existing&&rule.defaults?.source)rule.defaults.source=cfg.defaults?.source??''
+   transform(item.data,rule)
+   setup(item,{...rule,fields:{...guessFields(item.data).fields,...rule.fields}},existing)
+  }catch(err){error('규칙 확인 · '+err.message)}
+ }
+ $('apply').onclick=()=>{
+  const name=$('name').value.trim()
+  if(!name)return error('보고서 이름을 입력하세요.')
+  const fields={},defaults={},selected=new Set()
+  for(const k of choices){
+   const v=$('col-'+k).value
+   if(v){
+    if(selected.has(v))return error('같은 열이 두 번 선택됐습니다. '+v)
+    fields[k]=v;selected.add(v)
+   }else{
+    if(k!=='locator'){
+     const value=$('fixed-'+k)?.value.trim()
+     if(!value){($('fixed-'+k)||$('col-'+k)).focus();return error('입력이 필요합니다 · '+fieldsUI[k])}
+     defaults[k]=value
+    }
+    fields[k]=null
+   }
+  }
+  const values=k=>Array.from(dlg.querySelectorAll('[name="'+k+'"]:checked'),el=>el.value)
+  const next={...cfg,fields,defaults,invert:values('invert'),required:values('required')}
+  delete next.automaticBase
+  if(cfg.decisions?.length)next.decisions=[...cfg.decisions,'이후 자료 설정 변경 · 현재 적용값은 규칙 참조']
+  if(!existing&&Object.keys(next.exclude??{}).length&&!confirm('불러온 규칙에 직접 제외한 위치가 있습니다. 이 자료에도 제외를 적용할까요? 취소하면 제외 없이 진행합니다.'))delete next.exclude
+  try{
+   if(!existing&&!canLeave())return
+   renderData({...item,name},next,existing,'자료 설정을 적용했습니다. 숫자를 누르면 원문과 변환 내역이 열립니다.')
+   if(!existing){dirty=true;window.scrollTo(0,0)}
+  }catch(e){error(e.message)}
+ }
+}
+function canLeave(){return !dirty||confirm('저장하지 않은 변경 내용이 사라집니다. 자료를 바꿀까요?')}
+function ingest(text,name,pasted=false){
+ const data=parsePaste(text)
+ const cfg=automate(data,pasted?'':name)
+ const item={name,text,data,custom:true}
+ if(!canLeave())return
+ renderData(item,cfg,false,'자동 처리 완료 · 확인할 값은 계산에서 제외했습니다. 자료 설정에서 보완할 수 있습니다.')
+ dirty=true
+ window.scrollTo(0,0)
+}
+function pasteDialog(){
+ modal('엑셀 표 붙여넣기','<p>열 이름을 포함해 한 기업의 표를 복사하세요. 연도별 표와 한 행에 한 값이 있는 표 모두 가능합니다.</p>'+
+ '<textarea id="clipboard" rows="7" aria-label="복사한 표" placeholder="항목&#9;2024&#9;2025&#10;매출액&#9;1,200&#9;1,500&#10;영업이익&#9;120&#9;180"></textarea>',
+ '<button class="primary" id="read">다음 · 표 확인</button>')
+ $('clipboard').focus()
+ $('read').onclick=()=>{
+  try{ingest($('clipboard').value,'붙여넣은 표',true)}catch(e){error(e.message)}
+ }
+}
+async function loadFile(file){
+ if(!file)return
+ try{
+  if(/\.xlsx?$/i.test(file.name))throw Error('엑셀에서 제목 행까지 복사해 표 붙여넣기를 사용하세요.')
+  const text=await file.text()
+  if(/\.html$/i.test(file.name)){
+   const payload=text.match(/<script id="payload" type="application\/json">([\s\S]*?)<\/script>/)?.[1]
+   if(!payload)throw Error('작업 저장으로 받은 HTML을 열어주세요.')
+   const [item]=JSON.parse(payload)
+   if(typeof item?.name!=='string'||typeof item.text!=='string')throw Error('작업 파일의 자료가 없습니다.')
+   if(canLeave())renderData({name:item.name,text:item.text,data:parsePaste(item.text),custom:true},item.config??{},false,'저장한 원본과 규칙을 불러왔습니다.')
+  }else{
+   if(text.includes('\uFFFD'))throw Error('문자 인코딩을 확인하세요. CSV를 UTF-8로 저장하거나 엑셀에서 표를 복사하세요.')
+   ingest(text,file.name)
+  }
+ }catch(e){error('파일을 열 수 없습니다. '+e.message)}
+}
+function openSample(i){
+ const b=bundles[i]
+ renderData({name:b.name,text:b.text,data:parsePaste(b.text),example:i},b.config??{},false)
+}
+$('sample').innerHTML=option('','예시 열기')+bundles.map((s,i)=>option(i,'예시 · '+s.name.split(' · ')[0])).join('')
+$('sample').onchange=()=>{
+ const id=$('sample').value
+ if(id===''||!canLeave())$('sample').value=input.example??''
+ else openSample(+id)
+}
+$('settings').onclick=()=>setup(input,config,true)
+$('paste').onclick=pasteDialog
+$('upload').onclick=()=>$('file').click()
+$('file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''}
+document.addEventListener('paste',e=>{
+ if(dlg.open||e.target.closest?.('textarea,input,select'))return
+ const text=e.clipboardData.getData('text/plain')
+ if(!text.trim())return
+ e.preventDefault()
+ try{ingest(text,'붙여넣은 표',true)}catch(err){error(err.message)}
+})
+document.addEventListener('dragover',e=>{e.preventDefault();if(!dlg.open)$('dropOverlay').hidden=false})
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('dropOverlay').hidden=true})
+document.addEventListener('drop',e=>{
+ e.preventDefault();$('dropOverlay').hidden=true
+ if(dlg.open)return error('먼저 이 창을 닫고 파일을 놓으세요.')
+ if(e.dataTransfer.files.length!==1)return error('파일을 한 개씩 열어주세요.')
+ loadFile(e.dataTransfer.files[0])
+})
+$('example').onclick=()=>download('연간실적-양식.csv','\uFEFF항목,2023,2024,2025,단위,범위,출처\r\n매출액,1000,1200,1500,억원,연결,예시 결산표\r\n영업이익,100,130,180,억원,연결,예시 결산표\r\n당기순이익,80,100,140,억원,연결,예시 결산표','text/csv')
+$('undo').onclick=()=>{
+ const prev=historyList.pop()
+ if(!prev)return
+ input={...input,name:prev.name};config=prev.config;model=transform(input.data,config)
+ dirty=true;render('마지막 변경을 되돌렸습니다.')
+}
+$('save').onclick=()=>{
+ const payload=JSON.stringify([{name:input.name,text:input.text,config}]).replaceAll('<','\\u003c')
+ const doc=freshPage.replace(/(<script id="payload" type="application\/json">)[\s\S]*?(<\/script>)/,(_,start,end)=>start+payload+end)
+ download(input.name+'-작업.html',doc,'text/html;charset=utf-8')
+ dirty=false
+ $('save').innerHTML=icon('save')+'작업 저장'
+ $('notice').textContent='작업 HTML을 내려받습니다. 원본이 들어 있으니 개인 보관하세요. 다음에는 파일 열기에서 이어갈 수 있습니다.'
+}
+$('inspect').onclick=()=>{
+ modal('전처리 기준과 코드','<p>'+esc(intent)+'</p><details><summary>적용된 규칙</summary><pre>'+esc(JSON.stringify(config,null,2))+'</pre></details><details><summary>실행 코드</summary><pre>'+esc(transformText)+'</pre></details>')
+}
+$('more').onclick=()=>{
+ modal('저장 및 인쇄','<p class="muted">작업 저장으로 원본과 규칙을 한 파일에 보관할 수 있습니다.</p>'+
+ '<button class="todo" id="print">보고서 인쇄 · PDF 저장</button><button class="todo" id="rules">다른 자료에 쓸 규칙 저장</button>'+
+ '<button class="todo" id="export">검토 근거 내려받기</button><details><summary>고급 · 규칙 직접 편집</summary><textarea id="config" rows="10" aria-label="매핑 설정">'+esc(JSON.stringify(config,null,2))+'</textarea><button id="advanced">규칙 적용</button></details>')
+ $('print').onclick=()=>{dlg.close();window.print()}
+ $('rules').onclick=()=>download('mapping.json',config.automaticBase??config)
+ $('export').onclick=()=>download('evidence.json',{name:input.name,config,intent,code:transformText,records:model.records,checks:allChecks(),missing:model.sections.map(s=>[s.scope,s.missing])})
+ $('advanced').onclick=()=>{
+  try{edit(JSON.parse($('config').value),'규칙을 적용했습니다.')}catch(e){error(e.message)}
+ }
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
+openSample(0)
+
+</script>
+</body></html>

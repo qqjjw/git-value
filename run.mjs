@@ -25,7 +25,7 @@ function run(){
  }
  if(command==='build'||command==='check'){
   execFileSync(process.execPath,['nongshim/build.mjs',...(command==='check'?['--check']:[])],{stdio:'inherit'})
-  if(command==='check')report(['--check'])
+  if(command==='check'){report(['--check']);execFileSync(process.execPath,['chrw/build.mjs','--check'],{stdio:'inherit'})}
   if(command==='check')for(const test of ['check','audit','review','nongshim','workspace','mapping','input','auto'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
   return
  }

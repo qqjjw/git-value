@@ -1,0 +1,1010 @@
+[
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "value": 23102138000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "OperatingIncomeLoss",
+  "value": 1082108000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · OperatingIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+  "value": 1022291000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "IncomeTaxExpenseBenefit",
+  "value": 178046000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · IncomeTaxExpenseBenefit"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "NetIncomeLoss",
+  "value": 844245000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · NetIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "Assets",
+  "value": 7028112000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · Assets"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "Liabilities",
+  "value": 5006178000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327723000005/0001043277-23-000005-index.html",
+  "locator": "10-K · 2021-12-31 · 2023-02-17 공시 · Liabilities"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "StockholdersEquity",
+  "value": 2021934000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2021-12-31 · 2025-02-14 공시 · StockholdersEquity"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "CashAndCashEquivalentsAtCarryingValue",
+  "value": 257413000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327723000005/0001043277-23-000005-index.html",
+  "locator": "10-K · 2021-12-31 · 2023-02-17 공시 · CashAndCashEquivalentsAtCarryingValue"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "LongTermDebt",
+  "value": 1918649000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327723000005/0001043277-23-000005-index.html",
+  "locator": "10-K · 2021-12-31 · 2023-02-17 공시 · LongTermDebt"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "value": 94955000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · NetCashProvidedByUsedInOperatingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "NetCashProvidedByUsedInInvestingActivities",
+  "value": -85672000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · NetCashProvidedByUsedInInvestingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "NetCashProvidedByUsedInFinancingActivities",
+  "value": 7573000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · NetCashProvidedByUsedInFinancingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "PaymentsToAcquirePropertyPlantAndEquipment",
+  "value": 34197000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · PaymentsToAcquirePropertyPlantAndEquipment"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "PaymentsForSoftware",
+  "value": 36725000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · PaymentsForSoftware"
+ },
+ {
+  "scope": "연간",
+  "year": 2021,
+  "label": "EarningsPerShareDiluted",
+  "value": 6.31,
+  "unit": "USD/shares",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2021-12-31 · 2024-02-16 공시 · EarningsPerShareDiluted"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "value": 24696625000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "OperatingIncomeLoss",
+  "value": 1266782000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · OperatingIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+  "value": 1166765000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "IncomeTaxExpenseBenefit",
+  "value": 226241000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · IncomeTaxExpenseBenefit"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "NetIncomeLoss",
+  "value": 940524000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · NetIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "Assets",
+  "value": 5954564000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · Assets"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "Liabilities",
+  "value": 4601142000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2022-12-31 · 2024-02-16 공시 · Liabilities"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "StockholdersEquity",
+  "value": 1353422000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2022-12-31 · 2026-02-13 공시 · StockholdersEquity"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "CashAndCashEquivalentsAtCarryingValue",
+  "value": 217482000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2022-12-31 · 2024-02-16 공시 · CashAndCashEquivalentsAtCarryingValue"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "LongTermDebt",
+  "value": 1973704000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327724000011/0001043277-24-000011-index.html",
+  "locator": "10-K · 2022-12-31 · 2024-02-16 공시 · LongTermDebt"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "value": 1650171000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · NetCashProvidedByUsedInOperatingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "NetCashProvidedByUsedInInvestingActivities",
+  "value": -64918000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · NetCashProvidedByUsedInInvestingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "NetCashProvidedByUsedInFinancingActivities",
+  "value": -1619546000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · NetCashProvidedByUsedInFinancingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "PaymentsToAcquirePropertyPlantAndEquipment",
+  "value": 61915000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · PaymentsToAcquirePropertyPlantAndEquipment"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "PaymentsForSoftware",
+  "value": 66582000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · PaymentsForSoftware"
+ },
+ {
+  "scope": "연간",
+  "year": 2022,
+  "label": "EarningsPerShareDiluted",
+  "value": 7.4,
+  "unit": "USD/shares",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2022-12-31 · 2025-02-14 공시 · EarningsPerShareDiluted"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "value": 17596443000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "OperatingIncomeLoss",
+  "value": 514607000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · OperatingIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+  "value": 409186000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "IncomeTaxExpenseBenefit",
+  "value": 84057000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · IncomeTaxExpenseBenefit"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "NetIncomeLoss",
+  "value": 325129000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · NetIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "Assets",
+  "value": 5225280000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · Assets"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "Liabilities",
+  "value": 3806583000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2023-12-31 · 2025-02-14 공시 · Liabilities"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "StockholdersEquity",
+  "value": 1418697000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · StockholdersEquity"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "CashAndCashEquivalentsAtCarryingValue",
+  "value": 145524000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2023-12-31 · 2025-02-14 공시 · CashAndCashEquivalentsAtCarryingValue"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "LongTermDebt",
+  "value": 1580487000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000012/0001043277-25-000012-index.html",
+  "locator": "10-K · 2023-12-31 · 2025-02-14 공시 · LongTermDebt"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "value": 731946000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInOperatingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "NetCashProvidedByUsedInInvestingActivities",
+  "value": -82787000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInInvestingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "NetCashProvidedByUsedInFinancingActivities",
+  "value": -717833000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInFinancingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "PaymentsToAcquirePropertyPlantAndEquipment",
+  "value": 29989000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · PaymentsToAcquirePropertyPlantAndEquipment"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "PaymentsForSoftware",
+  "value": 54122000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · PaymentsForSoftware"
+ },
+ {
+  "scope": "연간",
+  "year": 2023,
+  "label": "EarningsPerShareDiluted",
+  "value": 2.72,
+  "unit": "USD/shares",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2023-12-31 · 2026-02-13 공시 · EarningsPerShareDiluted"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "value": 17724956000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "OperatingIncomeLoss",
+  "value": 669141000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · OperatingIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+  "value": 579204000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "IncomeTaxExpenseBenefit",
+  "value": 113514000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · IncomeTaxExpenseBenefit"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "NetIncomeLoss",
+  "value": 465690000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · NetIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "Assets",
+  "value": 5297926000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · Assets"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "Liabilities",
+  "value": 3575875000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · Liabilities"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "StockholdersEquity",
+  "value": 1722051000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · StockholdersEquity"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "CashAndCashEquivalentsAtCarryingValue",
+  "value": 145762000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · CashAndCashEquivalentsAtCarryingValue"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "LongTermDebt",
+  "value": 1377649000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · LongTermDebt"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "value": 509084000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInOperatingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "NetCashProvidedByUsedInInvestingActivities",
+  "value": -74288000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInInvestingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "NetCashProvidedByUsedInFinancingActivities",
+  "value": -416099000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInFinancingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "PaymentsToAcquirePropertyPlantAndEquipment",
+  "value": 22653000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · PaymentsToAcquirePropertyPlantAndEquipment"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "PaymentsForSoftware",
+  "value": 51635000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · PaymentsForSoftware"
+ },
+ {
+  "scope": "연간",
+  "year": 2024,
+  "label": "EarningsPerShareDiluted",
+  "value": 3.86,
+  "unit": "USD/shares",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2024-12-31 · 2026-02-13 공시 · EarningsPerShareDiluted"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "value": 16232763000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "OperatingIncomeLoss",
+  "value": 794961000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · OperatingIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+  "value": 722457000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "IncomeTaxExpenseBenefit",
+  "value": 135376000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · IncomeTaxExpenseBenefit"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "NetIncomeLoss",
+  "value": 587081000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · NetIncomeLoss"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "Assets",
+  "value": 5058381000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · Assets"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "Liabilities",
+  "value": 3212734000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · Liabilities"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "StockholdersEquity",
+  "value": 1845647000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · StockholdersEquity"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "CashAndCashEquivalentsAtCarryingValue",
+  "value": 160871000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · CashAndCashEquivalentsAtCarryingValue"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "LongTermDebt",
+  "value": 1089438000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · LongTermDebt"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "value": 914519000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInOperatingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "NetCashProvidedByUsedInInvestingActivities",
+  "value": -54670000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInInvestingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "NetCashProvidedByUsedInFinancingActivities",
+  "value": -862748000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · NetCashProvidedByUsedInFinancingActivities"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "PaymentsToAcquirePropertyPlantAndEquipment",
+  "value": 19628000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · PaymentsToAcquirePropertyPlantAndEquipment"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "PaymentsForSoftware",
+  "value": 50915000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · PaymentsForSoftware"
+ },
+ {
+  "scope": "연간",
+  "year": 2025,
+  "label": "EarningsPerShareDiluted",
+  "value": 4.83,
+  "unit": "USD/shares",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/0001043277-26-000009-index.html",
+  "locator": "10-K · 2025-12-31 · 2026-02-13 공시 · EarningsPerShareDiluted"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "value": 12320129000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "OperatingIncomeLoss",
+  "value": 613608000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · OperatingIncomeLoss"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+  "value": 555929000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "IncomeTaxExpenseBenefit",
+  "value": 105169000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · IncomeTaxExpenseBenefit"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "NetIncomeLoss",
+  "value": 450760000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · NetIncomeLoss"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "Assets",
+  "value": 5227854000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · Assets"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "Liabilities",
+  "value": 3370813000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000052/0001043277-25-000052-index.html",
+  "locator": "10-Q · 2025-09-30 · 2025-10-31 공시 · Liabilities"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "StockholdersEquity",
+  "value": 1857041000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · StockholdersEquity"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "CashAndCashEquivalentsAtCarryingValue",
+  "value": 136837000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000052/0001043277-25-000052-index.html",
+  "locator": "10-Q · 2025-09-30 · 2025-10-31 공시 · CashAndCashEquivalentsAtCarryingValue"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "LongTermDebt",
+  "value": 1183150000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327725000052/0001043277-25-000052-index.html",
+  "locator": "10-Q · 2025-09-30 · 2025-10-31 공시 · LongTermDebt"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "value": 609105000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInOperatingActivities"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "NetCashProvidedByUsedInInvestingActivities",
+  "value": -27124000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInInvestingActivities"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "NetCashProvidedByUsedInFinancingActivities",
+  "value": -608216000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInFinancingActivities"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "PaymentsToAcquirePropertyPlantAndEquipment",
+  "value": 16615000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · PaymentsToAcquirePropertyPlantAndEquipment"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "PaymentsForSoftware",
+  "value": 38246000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · PaymentsForSoftware"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2025,
+  "label": "EarningsPerShareDiluted",
+  "value": 3.71,
+  "unit": "USD/shares",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2025-09-30 · 2026-10-30 공시 · EarningsPerShareDiluted"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "value": 14305092000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · RevenueFromContractWithCustomerExcludingAssessedTax"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "OperatingIncomeLoss",
+  "value": 703236000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · OperatingIncomeLoss"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+  "value": 654626000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "IncomeTaxExpenseBenefit",
+  "value": 122138000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · IncomeTaxExpenseBenefit"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "NetIncomeLoss",
+  "value": 532488000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · NetIncomeLoss"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "Assets",
+  "value": 6389455000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · Assets"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "Liabilities",
+  "value": 4810067000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · Liabilities"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "StockholdersEquity",
+  "value": 1579388000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · StockholdersEquity"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "CashAndCashEquivalentsAtCarryingValue",
+  "value": 193132000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · CashAndCashEquivalentsAtCarryingValue"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "LongTermDebt",
+  "value": 1869309000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · LongTermDebt"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "NetCashProvidedByUsedInOperatingActivities",
+  "value": 228594000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInOperatingActivities"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "NetCashProvidedByUsedInInvestingActivities",
+  "value": -91119000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInInvestingActivities"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "NetCashProvidedByUsedInFinancingActivities",
+  "value": -106371000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · NetCashProvidedByUsedInFinancingActivities"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "PaymentsToAcquirePropertyPlantAndEquipment",
+  "value": 11212000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · PaymentsToAcquirePropertyPlantAndEquipment"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "PaymentsForSoftware",
+  "value": 39557000,
+  "unit": "USD",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · PaymentsForSoftware"
+ },
+ {
+  "scope": "1~9월",
+  "year": 2026,
+  "label": "EarningsPerShareDiluted",
+  "value": 4.45,
+  "unit": "USD/shares",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/0001043277-26-000043-index.html",
+  "locator": "10-Q · 2026-09-30 · 2026-10-30 공시 · EarningsPerShareDiluted"
+ }
+]

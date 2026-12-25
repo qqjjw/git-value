@@ -1,4 +1,4 @@
-/* @intent 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.
+/* @intent USD 보고서는 달러를 백만 달러로만 환산한다. 원본 열과 행 위치를 보존하며 연도별 표를 한 값씩 분리한다. 주석 번호와 공백만 정리하고 사전에 명시한 계정만 매핑한다.
 비용이 음의 기여액으로 공시된 표에서는 invert로 지정한 계정만 부호를 반전한다. 환입의 부호도 유지되도록 절댓값은 쓰지 않는다.
 직접 제외한 행은 사유와 원문을 남기고 계산과 중복 판정에서 뺀다. 같은 범위·기간·계정에 여러 후보가 있으면 전부 보류한다. 누락, 미지원 단위, 잘못된 숫자는 0으로 채우지 않는다. */
 export function csv(text,delimiter=','){
@@ -57,7 +57,9 @@ function numeric(v){
 }
 export function transform(table,config={}){
  const {fields={},defaults={},aliases={},metrics={},exclude={},invert=[],required=['sales','ebit','profit']}=config
- const specs=new Map(definitions.map(([key,name])=>[key,{name,unit:'억원'}]))
+ const currency=config.currency??'KRW'
+ if(!['USD','KRW'].includes(currency))throw Error('지원하지 않는 통화')
+ const specs=new Map(definitions.map(([key,name])=>[key,{name,unit:currency==='USD'?'백만 USD':'억원'}]))
  for(const [key,spec] of Object.entries(metrics)){
   if(specs.has(key)||!spec.name||!spec.unit||!/^\w[\w.-]*$/.test(key))throw Error('추가 지표 정의 확인 '+key)
   specs.set(key,spec)
@@ -85,7 +87,7 @@ export function transform(table,config={}){
    const year=String(col??get('year')).trim().replace(/^FY|년$/g,'')
    const raw=col?row[col]:get('value')
    const n=numeric(raw),spec=specs.get(key)
-   const factor=spec?.unit==='억원'&&Object.hasOwn(money,unit)?money[unit]:unit&&unit===spec?.unit?1:null
+   const factor=spec?.unit==='백만 USD'&&unit==='USD'?1e-6:spec?.unit==='억원'&&Object.hasOwn(money,unit)?money[unit]:unit&&unit===spec?.unit?1:null
    const sign=invert.includes(key)?-1:1
    const issues=[]
    if(!/^\d{4}$/.test(year))issues.push('연도 확인')

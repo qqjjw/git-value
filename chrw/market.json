@@ -1,0 +1,17 @@
+{
+ "asOf":"2026-12-24", "close":147.33, "dividend":2.56, "change52":-10.49,
+ "history":"https://stockanalysis.com/stocks/chrw/history/",
+ "stats":"https://stockanalysis.com/stocks/chrw/statistics/",
+ "quote":"https://stockanalysis.com/stocks/chrw/",
+ "filing":"https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/chrw-20260930.htm",
+ "call":"https://stockanalysis.com/stocks/chrw/transcripts/718714-q3-2026/",
+ "financing":"https://www.sec.gov/Archives/edgar/data/1043277/000114036126047206/ef20087104_8k.htm",
+ "deal":"https://www.sec.gov/Archives/edgar/data/1043277/000119312526503242/d207588d8k.htm",
+ "Q3_2026_NAST":{"volumePct":3.5,"cassPct":-0.3,"staff2025":5187,"staff2026":4597,"operatingIncomeMillions2025":172.878,"operatingIncomeMillions2026":203.903,"pricePct":31.5,"costPct":33.5},
+ "bondsUSDmillionsAndCoupons":[[800,0.0585],[800,0.06],[600,0.0625],[800,0.0645]],
+ "peers":[
+  {"symbol":"EXPD","op2025_9m":801.636,"op2026_9m":1089.860,"pe":25.82,"close":202.91,"high52":209.38,"source":"https://www.sec.gov/Archives/edgar/data/746515/000119312526446859/0001193125-26-446859-index.html"},
+  {"symbol":"JBHT","op2025_9m":618.612,"op2026_9m":713.593,"pe":31.59,"close":224.32,"high52":299.76,"source":"https://www.sec.gov/Archives/edgar/data/728535/000143774926033365/0001437749-26-033365-index.html"}
+ ],
+ "high52":210.33
+}

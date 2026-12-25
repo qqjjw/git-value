@@ -23,7 +23,7 @@ function setup(item,cfg,existing=false,focus=''){
  '<label>보고서 이름<input id="name" value="'+esc(item.name)+'"></label>'+
  '<div class="grid">'+choices.map(field).join('')+'</div>'+
  '<datalist id="opts-scope"><option>연결</option><option>별도</option></datalist><datalist id="opts-unit">'+units.map(u=>option(u,u)).join('')+'</datalist>'+
- '<p class="hint">출처에 파일명을 사용하면 원본 링크 없이 파일명으로 기록합니다. 금액은 억원으로 환산합니다.</p>'+
+ '<p class="hint">출처에 파일명을 사용하면 원본 링크 없이 파일명으로 기록합니다. 금액은 '+(cfg.currency==='USD'?'백만 USD':'억원')+'으로 환산합니다.</p>'+
  '<details id="required"><summary>필수 항목 선택</summary><p class="hint">값이 없을 때 경고할 항목을 고르세요. 일반 지표만 분석할 때는 선택을 해제할 수 있습니다.</p>'+
  '<button class="link" id="none">모두 해제</button>'+checks('required',rules,cfg.required??['sales','ebit','profit'])+'</details>'+
  '<details id="sign"><summary>비용 부호 반전</summary><p class="hint">음수로 표시된 비용을 양의 지출 기준으로 바꿉니다. 선택한 지표의 모든 연도와 범위에 적용됩니다.</p>'+

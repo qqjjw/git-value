@@ -1,0 +1,66 @@
+{
+ "currency": "USD",
+ "aliases": {
+  "RevenueFromContractWithCustomerExcludingAssessedTax": "sales",
+  "OperatingIncomeLoss": "ebit",
+  "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest": "pretax",
+  "IncomeTaxExpenseBenefit": "tax",
+  "NetIncomeLoss": "profit",
+  "Assets": "assets",
+  "Liabilities": "liab",
+  "StockholdersEquity": "eq",
+  "CashAndCashEquivalentsAtCarryingValue": "cash",
+  "LongTermDebt": "debt",
+  "NetCashProvidedByUsedInOperatingActivities": "cfo",
+  "NetCashProvidedByUsedInInvestingActivities": "cfi",
+  "NetCashProvidedByUsedInFinancingActivities": "cff",
+  "PaymentsToAcquirePropertyPlantAndEquipment": "ppe",
+  "PaymentsForSoftware": "software",
+  "EarningsPerShareDiluted": "eps"
+ },
+ "metrics": {
+  "debt": {
+   "name": "차입금 (유동분 포함)",
+   "unit": "백만 USD"
+  },
+  "cfi": {
+   "name": "투자현금흐름",
+   "unit": "백만 USD"
+  },
+  "cff": {
+   "name": "재무현금흐름",
+   "unit": "백만 USD"
+  },
+  "ppe": {
+   "name": "유형자산 취득",
+   "unit": "백만 USD"
+  },
+  "software": {
+   "name": "소프트웨어 지출",
+   "unit": "백만 USD"
+  },
+  "eps": {
+   "name": "희석 EPS",
+   "unit": "USD/shares"
+  }
+ },
+ "required": [
+  "sales",
+  "ebit",
+  "pretax",
+  "tax",
+  "profit",
+  "assets",
+  "liab",
+  "eq",
+  "cash",
+  "debt",
+  "cfo",
+  "cfi",
+  "cff",
+  "ppe",
+  "software",
+  "eps"
+ ],
+ "invert": []
+}

@@ -39,7 +39,7 @@ function showChecks(checks){
   const absent=c.keys.filter(k=>!cells.has(c.year+'/'+k))
   return [esc(c.scope),c.year,'<button data-check="'+i+'">'+esc(c.name)+'</button>',c.gap==null?'—':c.state==='일치'?'0':num(c.gap,8),badge(c.state,c.state==='불일치'?'warn':c.state==='미검증'?'gray':'')+(absent.length?' '+esc(absent.map(labelFor).join(', '))+' 없음':'')]
  })
- modal('계산 검증','<p>검증식을 누르면 계산에 사용한 값을 볼 수 있습니다. 차이가 1원 미만이면 일치로 표시합니다.</p>'+table(['범위','연도','검증식','차이 (억원)','검증 결과'],rows),'<button id="signs">비용 부호 설정</button>')
+ modal('계산 검증','<p>검증식을 누르면 계산에 사용한 값을 볼 수 있습니다. 차이가 표시 단위의 0.00000001 미만이면 일치로 표시합니다.</p>'+table(['범위','연도','검증식',config.currency==='USD'?'차이 (백만 USD)':'차이 (억원)','검증 결과'],rows),'<button id="signs">비용 부호 설정</button>')
  $('signs').onclick=()=>setup(input,config,true,'sign')
  for(const el of dlg.querySelectorAll('[data-check]'))el.onclick=()=>{
   const c=checks[el.dataset.check]
