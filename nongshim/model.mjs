@@ -1,7 +1,7 @@
 /* @intent 농심 연결 실적은 DART의 귀속 범위와 금액 단위를 유지한다. 소비재 대표 출고가와 국내 점유율을 연결 판매량 또는 세계 점유율로 바꾸지 않는다.
 라면은 가격·수량 성장지수, 스낵은 시장·점유율 지수로 총매출을 추정하고 에누리를 차감한다. 해외 매출 추정 후 잔액은 한국에 배분한다.
 FCFF에는 유·무형 현금 지출과 사용권자산 취득·변경액을 포함한다. 확인되지 않은 미래 변수는 가정으로만 관리한다. */
-import {value} from '../engine/valuation.mjs'
+import {value,reverseGrowth,wacc} from '../engine/valuation.mjs'
 import {units,validate} from '../core/audit.mjs'
 import {contract} from './contract.mjs'
 export {value}
@@ -25,10 +25,10 @@ export function prepare(entries,sources){
 const avg=(a,fn)=>a.reduce((s,r)=>s+fn(r),0)/a.length
 export function analyze(years,inputs={}){
  const past=years.slice(-5),end=past[4],recent=past.slice(-3)
- const tax=avg(recent,r=>r.rate),x={...defaults,...inputs,quote:end.quote,rf:end.rf,shares:end.shares,minority:end.minority,
+ const tax=avg(recent,r=>r.rate),x={...defaults,...inputs,unitScale:100,quote:end.quote,rf:end.rf,shares:end.shares,minority:end.minority,
  debt:end.short+end.long+end.bond+end.lease1+end.lease2,incremental:.105}
  x.cash=end.cash+end.deposit*x.depositRate
- const w=(x.rf+x.beta*x.erp)*(1-x.debt_weight)+x.debt_weight*x.kd*(1-tax)
+ const w=wacc(x,tax)
  const daRate=avg(recent,r=>r.da/r.sales),working=avg(recent,r=>(r.ar+r.stock-r.ap)/r.sales)
  const leaseRate=avg(recent,r=>r.lease/r.sales)
  function project(sign){
@@ -69,12 +69,6 @@ export function analyze(years,inputs={}){
  if(v?.flows.slice(3).some(r=>r.inv<0))notes.push('전환기 자본회수 발생')
  if(v?.terminal>.8*v?.ev)notes.push('잔존가치 비중 80% 초과')
  if(rows.slice(5).some(r=>r.inv<=0&&r.growth>0))notes.push('추가 순투자 없는 성장')
- const target=x.quote*x.shares/100+x.debt-x.cash+x.minority
- const implied=h=>{const q=(1+h)/(1+w);return rows[4].fcff*(q+q*q+q**3*(1+(1+x.growth)/(w-x.growth)))}
- let lo=-.99,hi=3,reverse=null
- if(v&&rows[4].fcff>0&&implied(lo)<=target&&implied(hi)>=target){
-  for(let i=0;i<60;i++){let m=(hi+lo)/2;if(implied(m)>target)hi=m;else lo=m}
-  reverse=(lo+hi)/2
- }
+ const reverse=v?reverseGrowth(rows[4].fcff,x,w):null
  return {rows,x,w,tax,notes,holds,reverse,cases,v,working,daRate,leaseRate}
 }

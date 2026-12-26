@@ -30,4 +30,8 @@ const rows=Object.entries(results).map(([k,a])=>{
 const stats=history.map(a=>tr([a.y,...['sales','op','cfo','cap','fcf'].map(k=>fmt(a[k]))])).join('')+tr(['최근 12개월',...['sales','op','cfo','cap','fcf'].map(k=>fmt(ttm(k)))])
 assert.equal(ttm('op').toFixed(3),'1586.320')
 save('audit.html',html(bundles,true))
-save('index.html',read('template.html').replace('@rows',rows).replace('@history',stats).replace('@op',ttm('op').toFixed(3)))
+// @intent 10-Q 잔액과 후속 자사주 매입을 반영한다. 12월 인출액과 현금 유입은 같은 금액으로 상계한다.
+const dcf={year:2026,month:10,sales:ttm('sales'),ebit:ttm('op'),quote:34.14,shares:872.26244,
+ cash:1478.319+773.694-1165.8,debt:0,minority:15.419,reserve:500,
+ rate:7,w:8.5,tax:24,incremental:25,growth:2.5,roic:15}
+save('index.html',read('template.html').replace('@rows',rows).replace('@history',stats).replace('@dcf',JSON.stringify(dcf)))

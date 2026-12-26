@@ -25,8 +25,9 @@ function run(){
  }
  if(command==='build'||command==='check'){
   execFileSync(process.execPath,['nongshim/build.mjs',...(command==='check'?['--check']:[])],{stdio:'inherit'})
-  if(command==='check'){report(['--check']);for(const company of ['chrw','cprt'])execFileSync(process.execPath,[company+'/build.mjs','--check'],{stdio:'inherit'})}
-  if(command==='check')for(const test of ['check','audit','review','nongshim','workspace','mapping','input','auto'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
+  report([command==='check'?'--check':'--examples'])
+  for(const code of ['chrw','cprt'])execFileSync(process.execPath,[code+'/build.mjs',...(command==='check'?['--check']:[])],{stdio:'inherit'})
+  if(command==='check')for(const test of ['check','dcf','audit','review','nongshim','workspace','mapping','input','auto'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
   return
  }
  if(command!=='status'&&command!=='diff')throw Error('status | diff | inspect | build | check')

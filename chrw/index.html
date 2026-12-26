@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{background:#ebefec;color:#152b29;font:15px/1.7 Arial,sans-serif;max-width:1020px;margin:24px auto;word-break:keep-all;font-variant-numeric:tabular-nums}main{background:white;padding:3.5%}header,nav,form{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}header{border-block:3px solid;padding:14px 0;margin:12px 0}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:16px;background:#123e37;color:white;padding:6px 10px;margin:20px 0 10px}p{margin:9px 0}a{color:#006654}small{font-size:13px;color:#48645e}b{color:#00594a}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{border-bottom:1px solid #b7c9c2;text-align:right;padding:5px 10px}td:first-child,th:first-child{text-align:left}th,tr:last-child,.focus{background:#edf6f2}.focus{padding:12px;border-left:4px solid #19614d}input{width:67px;padding:6px;border:1px solid #859c95;font:inherit}button{padding:6px}output{display:block;font-size:17px;color:#064d42;padding:10px 0;font-weight:bold}
 </style><main>
-<nav><strong>VALUE RECORD　/　미국 물류</strong><a href="audit.html">공시 숫자 112개 검토 ↗</a><a href="../">기업 목록</a></nav>
+<nav><strong>VALUE RECORD　/　미국 물류</strong><a href="audit.html">공시 숫자 112개 검토 ↗</a><a href="../contents/">전체 목차</a></nav>
 <header><div><small>NASDAQ　CHRW　·　2026.12.24 종가</small><h1>C.H. Robinson Worldwide</h1></div><div><b>147.33 USD</b>　후행 PER 26.5배<br><small>5년 이상 관찰 · 인수 효과 검증 전</small></div></header>
 <p class="focus"><b>핵심 질문</b>　운송 견적과 배차를 자동화하면 같은 인원으로 더 많은 화물을 처리할 수 있다. 그 절감액이 운임 인하로 모두 넘어가지 않고 주주에게 남는지가 투자 판단의 핵심이다.</p>
 <h2>01　고객에게 받은 운임에서 운송사에 지급한 금액을 뺀다</h2>
@@ -22,11 +22,15 @@
 <h2>03　비교 기업과 선택 이유</h2>
 <div class="scroll"><table><tr><th>기업</th><th>1~9월 영업이익 증가율</th><th>후행 PER</th><th>52주 고점 대비</th></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/chrw-20260930.htm">CHRW</a></td><td>14.6%</td><td>26.45배</td><td><a href="https://stockanalysis.com/stocks/chrw/">-30.0%</a></td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/746515/000119312526446859/0001193125-26-446859-index.html">EXPD</a></td><td>36.0%</td><td>25.82배</td><td><a href="https://stockanalysis.com/stocks/expd/">-3.1%</a></td></tr><tr><td><a href="https://www.sec.gov/Archives/edgar/data/728535/000143774926033365/0001437749-26-033365-index.html">JBHT</a></td><td>15.4%</td><td>31.59배</td><td><a href="https://stockanalysis.com/stocks/jbht/">-25.2%</a></td></tr></table></div>
 <p>EXPD는 국제 운송주선, JBHT는 철도·트럭 복합운송과 전용 운송 비중이 크다. CHRW는 이익 성장률 1위가 아니다. 거래 자동화와 물동량, 생산성의 연결을 분기마다 검증하기 쉬워 선정했다. 주가의 52주 변화는 −10.49%다. 가격 흐름만으로 시장의 관심도가 낮다고 단정할 수 없다.</p>
-<h2>04　2031년 말에 얼마를 벌어야 하는가</h2>
+<section id="dcf">공통 DCF 로드 대기 중 · 계산 결과가 표시되지 않으면 페이지를 새로고침하세요.</section>
+<script type="application/json" id="dcf-input">{"year":2026,"month":9,"sales":18217.725999999995,"ebit":884.5890000000002,"quote":147.33,"shares":115.941629,"cash":193.132,"debt":1869.309,"minority":0,"reserve":0,"rate":4,"w":9,"tax":24,"incremental":20,"growth":2.5,"roic":12}</script>
+<script type="module" src="../report/dcf.mjs"></script>
+<small>9월 말 차입금(유동분 포함)과 현금을 사용했다. 비지배지분과 유보액은 0으로 가정했다. <a href="https://www.sec.gov/Archives/edgar/data/1043277/000104327726000043/chrw-20260930.htm">10-Q 표지</a>의 10월 28일 발행주식 수를 적용했다. RXO 인수·12월 회사채 발행 전 독립 사업 기준이며 인수 시너지는 제외했다. <a href="market.json">주식 수와 시세 근거</a></small>
+<h2>04　보조 분석 · PER　2031년 말에 얼마를 벌어야 하는가</h2>
 <form id="assume"><label>EPS 연성장률 <input id="g" type="number" value="10" min="-50" max="60" step=".5" required> %</label><label>종료 PER <input id="pe" type="number" value="20" min="5" max="60" step=".5" required> 배</label><label>요구수익률 <input id="r" type="number" value="10" min="1" max="30" step=".5" required> %</label><button type="reset">초기화</button></form>
 <output id="answer" aria-live="polite"></output>
 <div class="scroll"><table><tr><th>가정</th><th>연성장률</th><th>종료 PER</th><th>5년 뒤 EPS</th><th>할인한 주당가치</th></tr><tbody id="cases"></tbody></table></div>
-<small>최근 EPS $5.57에서 출발해 매년 말 배당 $2.56과 5년 후 매각대금을 할인했다. 종료 배수와 성장률은 분석 가정이다. 인수 후 이자·희석·비용 절감까지 차감한 순 EPS 성장률을 뜻한다. 인수 시너지를 따로 더하지 않았다. 기업 잉여현금흐름 DCF는 적용하지 않았다.</small>
+<small>최근 EPS $5.57에서 출발해 매년 말 배당 $2.56과 5년 후 매각대금을 할인했다. 종료 배수와 성장률은 분석 가정이다. 인수 후 이자·희석·비용 절감까지 차감한 순 EPS 성장률을 뜻한다. 인수 시너지를 따로 더하지 않았다. 이 보조 분석은 위 DCF와 독립적이다.</small>
 <h2>05　판단을 바꿀 증거</h2>
 <p><b>RXO 인수</b>　12월 18일 공시 기준 진행 중이다. 회사가 제시한 순시너지 목표는 3억 달러다. 12월 7일 발행한 회사채 30억 달러의 연간 표면이자는 약 183.9백만 달러다. 일부는 기존 차입금 차환용이므로 전액이 추가 이자라는 뜻은 아니다. 9월 말 재무상태표에는 이 발행분이 없다.</p>
 <p><b>매 분기 점검</b>　기존 사업의 물동량 증가율과 Cass의 격차, 직원당 처리량, 조정 매출총이익 대비 영업이익률, 현금 전환을 함께 본다. 인수 후 합산 물량은 분리한다. 기존 물량 증가율이 4분기 연속 시장을 밑돌거나, 처리량은 개선돼도 2년 누적 잉여현금이 순이익의 70%에 못 미치면 가설을 재검토한다. 이 기준은 분석자 판단이다.</p>

@@ -1,6 +1,6 @@
 import {mount} from './review.mjs'
 import {parse} from './engine/input.mjs'
-import {version,analyze,value} from './engine/valuation.mjs'
+import {version,analyze,sensitivityGrid,offsets} from './engine/valuation.mjs'
 const $=s=>document.querySelector(s)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const f=(v,n=1)=>Number.isFinite(v)?v.toLocaleString('ko-KR',{minimumFractionDigits:n,maximumFractionDigits:n}):'—'
@@ -43,9 +43,9 @@ function render(){
  pair(block('영업 전망','<p class="essay">2025년부터 2028년까지 연평균 매출 성장률은 <b>'+pct(annualGrowth(a.sales,z.sales,3))+'</b>입니다. Product 1과 Product 2의 매출 증감은 각각 '+f(z.parts[0].rev-a.parts[0].rev)+'억원, '+f(z.parts[1].rev-a.parts[1].rev)+'억원입니다.</p>'),
  block('가치의 전제','<p class="essay">기준 시나리오의 잔존가치 비중은 <b>'+pct(v?.ev>0?v.terminal/v.ev:null)+'</b>입니다. 비관 시나리오에서 기준가 대비 하락 폭은 '+pct(low?.loss)+'입니다. '+(holds.length?'보류 사유를 먼저 확인하세요.':'시나리오에 발생 확률은 부여하지 않았습니다.')+'</p>'))
  const scenarios=table(['구분','산업 성장 충격','WACC','주당가치 ₩','안전마진','하락 폭'],cases.map((c,i)=>[['비관','기준','낙관'][i],pct((i-1)*x.shock),pct(w-(i-1)*x.spread),price(c),pct(c?.mos),pct(c?.loss)]))
- const offsets=[-.01,-.005,0,.005,.01]
- const sensitivity=table(['WACC / g',...offsets.map(o=>pct(x.growth+o))],offsets.map(o=>[pct(w+o),...offsets.map(j=>{
- const t=price(value(r,x,tax,w+o,x.growth+j))
+ const grid=sensitivityGrid(r,x,tax,w)
+ const sensitivity=table(['WACC / g',...offsets.map(o=>pct(x.growth+o))],offsets.map((o,i)=>[pct(w+o),...offsets.map((j,k)=>{
+ const t=price(grid[i][k])
  return o||j?t:'<b class="highlight">'+t+'</b>'
  })]))
  let detail=section('valuation','01　가치평가와 안전마진','VALUATION',scenarios+

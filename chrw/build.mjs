@@ -26,7 +26,11 @@ const tr=cells=>'<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>'
 const row=(label,fn)=>tr([label,...['sales','ebit','profit','cfo','fcf','eps'].map(k=>k==='fcf'?f(fn('cfo')-fn('ppe')-fn('software')):f(fn(k),k==='eps'?2:1))])
 const a=m.Q3_2026_NAST
 const peer=({symbol,op2025_9m,op2026_9m,pe,close,high52,source})=>tr(['<a href="'+source+'">'+symbol+'</a>',pct(op2026_9m/op2025_9m-1),f(pe,2)+'배','<a href="https://stockanalysis.com/stocks/'+symbol.toLowerCase()+'/">'+pct(close/high52-1)+'</a>'])
-const index=read('template.html').replace('@financials',[
+// @intent 인수 전 독립 기업 기준. 분기 말 잔액과 공시 표지의 발행주식 수는 기간 합산하지 않는다.
+const dcf={year:2026,month:9,sales:ttm('sales'),ebit:ttm('ebit'),quote:m.close,
+ shares:m.EntityCommonStockSharesOutstanding?.val/1e6,cash:nine(2026,'cash'),debt:nine(2026,'debt'),minority:0,
+ reserve:0,rate:4,w:9,tax:24,incremental:20,growth:2.5,roic:12}
+const index=read('template.html').replace('@dcf',JSON.stringify(dcf)).replace('@financials',[
  ...[2021,2022,2023,2024,2025].map(y=>row(y,k=>annual(y,k))),
  ...[2025,2026].map(y=>row(y+' 1~9월',k=>nine(y,k))),row('최근 12개월',ttm)
 ].join('')).replace('@peers',[{symbol:'CHRW',op2025_9m:nine(2025,'ebit'),op2026_9m:nine(2026,'ebit'),pe:m.close/eps,...m,source:m.filing},...m.peers].map(peer).join(''))

@@ -3,7 +3,7 @@
   const pages = [
     ['cprt/', 'Copart', '현금창출력 비교와 DCF · AI 위험 별도 평가'],
     ['cprt/audit.html', 'Copart · 재무 검토', 'CPRT · WM · RSG 원자료와 매핑'],
-    ['chrw/', 'C.H. Robinson', '화물중개 사업과 5년 투자 분석'],
+    ['chrw/', 'C.H. Robinson', '화물중개 사업과 DCF · PER 보조 분석'],
     ['chrw/audit.html', 'C.H. Robinson · 재무 검토', 'CHRW 공시 원자료와 매핑'],
     ['nongshim/', '농심', 'DCF · 추정 가정 · 검토 기록'],
     ['review/', '농심 · 10년 원장', '계정별 원천 데이터와 전처리 검토'],

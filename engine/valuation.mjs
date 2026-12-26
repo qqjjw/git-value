@@ -1,33 +1,44 @@
 import {operate} from './operating.mjs'
-export const version='2.0.0'
+export const version='3.0.0'
+export function wacc(x,tax){
+ return (x.rf+x.erp*x.beta)*(1-x.debt_weight)+x.kd*(1-tax)*x.debt_weight
+}
+// 영업 모형의 마지막 세 행은 명시 추정치다. 금액 단위 / 주식 수 단위를 호출자가 명시한다.
 export function value(rows,x,tax,w,g=x.growth){
  if(!(w>g&&g>=0&&g<x.roic&&w>0))return null
- const flows=[],last=rows[7]
+ const forecast=rows.slice(-3),base=rows.at(-4),last=forecast.at(-1)
+ if(!Number.isInteger(base?.year)||!Number.isInteger(x.fade)||x.fade<0||x.fade>15||
+    ![x.cash,x.debt,x.minority,x.shares,x.unitScale,x.incremental,x.roic,x.margin,tax,w,g,last.growth].every(Number.isFinite)||
+    x.unitScale<=0||x.shares<=0||x.incremental<=0||tax<0||tax>=1)return null
+ if(forecast.some((r,i)=>r.year!==base.year+i+1||![r.sales,r.margin,r.nopat,r.inv,r.fcff].every(Number.isFinite)||
+    r.sales<=0||Math.abs(r.nopat-r.inv-r.fcff)>1e-6))return null
+ const flows=[]
  let sales=last.sales,profit=last.nopat,pv=0
- if(!(sales>0&&rows[6].sales>0&&profit>0))return null
+ if(!(sales>0&&profit>0))return null
  const add=(year,sales,margin,nopat,inv,fcff,roi)=>{
-  const discounted=fcff/(1+w)**(year-2025)
+  const discounted=fcff/(1+w)**(year-base.year)
   pv+=discounted
   flows.push({year,sales,margin,nopat,inv,fcff,discounted,roi})
  }
- rows.slice(5).forEach((r,i)=>add(2026+i,r.sales,r.margin,r.nopat,r.inv,r.fcff,r.inc))
+ forecast.forEach(r=>add(r.year,r.sales,r.margin,r.nopat,r.inv,r.fcff,r.inc))
  for(let j=1;j<=x.fade;j++){
   const t=j/x.fade,blend=(a,b)=>a*(1-t)+b*t
   sales*=1+blend(last.growth,g)
   const margin=blend(last.margin,x.margin),roi=blend(x.incremental,x.roic),next=sales*margin*(1-tax)
   if(!(next>0))return null
   const inv=(next-profit)/roi
-  add(2028+j,sales,margin,next,inv,next-inv,roi)
+  add(last.year+j,sales,margin,next,inv,next-inv,roi)
   profit=next
  }
  const normalized=profit*(1+g)*(1-g/x.roic),terminal=normalized/(w-g)/(1+w)**flows.length
- const ev=pv+terminal,equity=ev-x.debt+x.cash-x.minority,price=equity*100/x.shares
+ const ev=pv+terminal,equity=ev-x.debt+x.cash-x.minority,price=equity*x.unitScale/x.shares
  if(!Number.isFinite(price))return null
- return {flows,pv,normalized,terminal,ev,equity,price,w,g,mos:price>0?1-x.quote/price:null,loss:Math.max(0,1-Math.max(0,price)/x.quote)}
+ return {flows,pv,normalized,terminal,ev,equity,price,w,g,mos:price>0&&x.quote>0?1-x.quote/price:null,loss:x.quote>0?Math.max(0,1-Math.max(0,price)/x.quote):null}
 }
 export function analyze(data,overrides={}){
  const a=structuredClone(data),x=Object.assign(a[4].dcf,overrides),tax=a[7].company.tax
- const w=(x.rf+x.erp*x.beta)*(1-x.debt_weight)+x.kd*(1-tax)*x.debt_weight
+ x.unitScale=100
+ const w=wacc(x,tax)
  const notes=[],holds=[],rows=operate(a)
  let capital=a[0].company.opening_nwc+a[0].segment_1.opening_ppe+a[0].segment_2.opening_ppe
  const ratio=(n,d)=>d>0?n/d:null
@@ -55,7 +66,7 @@ export function analyze(data,overrides={}){
   for(const o of d.slice(5))o.market.industry+=sign*x.shock
   try{
    const r=sign?operate(d):rows
-   if(sign)r.forEach((b,i)=>{b.growth=i?b.sales/r[i-1].sales-1:0;b.margin=b.ebit/b.sales;b.inv=b.nopat-b.fcff})
+   if(sign)r.forEach((b,i)=>{b.year=rows[i].year;b.growth=i?b.sales/r[i-1].sales-1:0;b.margin=b.ebit/b.sales;b.inv=b.nopat-b.fcff})
    return value(r,x,tax,w-sign*x.spread)
   }catch(err){if(!sign)throw err;return null}
  })
@@ -69,13 +80,36 @@ export function analyze(data,overrides={}){
  if(v?.terminal>.8*v?.ev)notes.push('잔존가치 비중 80% 초과')
  if(v?.flows.slice(3).some(r=>r.inv<0))notes.push('전환기 자본 회수 가정 확인')
  if(v?.price<=0)holds.push('보통주 가치가 양수가 아님')
- // Solve for the constant annual FCFF growth sustaining the observed price.
- const target=x.quote*x.shares/100+x.debt-x.cash+x.minority
- const implied=h=>rows[4].fcff*([1,2,3].reduce((s,t)=>s+((1+h)/(1+w))**t,0)+((1+h)/(1+w))**3*(1+x.growth)/(w-x.growth))
- let lo=-.99,hi=3,reverse=null
- if(v&&rows[4].fcff>0&&implied(lo)<=target&&implied(hi)>=target){
-  for(let i=0;i<70;i++){let mid=(lo+hi)/2;if(implied(mid)<target)lo=mid;else hi=mid}
-  reverse=(lo+hi)/2
- }
+ const reverse=v?reverseGrowth(rows[4].fcff,x,w):null
  return {rows,x,tax,w,cases,v,notes,holds,reverse}
+}
+
+// 역산은 3년 동안 일정한 FCFF 증가율 이후 즉시 영구 성장으로 전환하는 별도 진단이다.
+export function reverseGrowth(fcff,x,w){
+ if(!(fcff>0&&x.quote>0&&w>x.growth))return null
+ const target=x.quote*x.shares/x.unitScale+x.debt-x.cash+x.minority
+ const implied=h=>{
+  const q=(1+h)/(1+w)
+  return fcff*(q+q*q+q**3*(1+(1+x.growth)/(w-x.growth)))
+ }
+ let lo=-.99,hi=3
+ if(!(implied(lo)<=target&&implied(hi)>=target))return null
+ for(let i=0;i<70;i++){
+  const mid=(lo+hi)/2
+  if(implied(mid)<target)lo=mid
+  else hi=mid
+ }
+ return (lo+hi)/2
+}
+
+export const offsets=[-.01,-.005,0,.005,.01]
+export function sensitivityGrid(rows,x,tax,w){
+ return offsets.map(dw=>offsets.map(dg=>value(rows,x,tax,w+dw,x.growth+dg)))
+}
+
+// AI 손실 시나리오는 기본 FCFF와 잔존가치를 수정하지 않고 최종 지분가치에만 적용한다.
+export function adjustEquity(v,x,probability,severity){
+ if(![probability,severity].every(n=>Number.isFinite(n)&&n>=0&&n<=1))return null
+ const loss=v.terminal*probability*severity,equity=v.equity-loss
+ return {loss,equity,price:equity*x.unitScale/x.shares}
 }
