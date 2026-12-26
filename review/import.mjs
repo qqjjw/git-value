@@ -4,10 +4,11 @@ import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {join} from 'node:path'
+const ott=process.argv[3]==='007310',ticker=ott?'007310':'004370'
 const folder=process.argv[2]
 const read=f=>fs.readFileSync(join(folder,f))
 const manifest=JSON.parse(read('manifest.json'))
-assert.equal(manifest.symbol,'KRX:004370')
+assert.equal(manifest.symbol,'KRX:'+ticker)
 const result=[]
 for(const id of ['income-statement','balance-sheet','cash-flow-statement']){
  const file=id+'.html',bytes=read(file),s=manifest.statements.find(x=>x.id===id)
@@ -24,7 +25,7 @@ for(const id of ['income-statement','balance-sheet','cash-flow-statement']){
  assert.deepEqual([...table.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]),original.dates)
  assert.equal(original.currency,'KRW')
  assert(bytes.toString().includes('class="statements-table__scale-currency">KRW<'))
- assert.equal(s.url,'https://www.alphaspread.com/security/krx/004370/financials/'+id)
+ assert.equal(s.url,'https://www.alphaspread.com/security/krx/'+ticker+'/financials/'+id)
  result.push({id,url:s.url,sha256:s.sha256,currency:original.currency,years:original.years,dates:original.dates,rows})
 }
-fs.writeFileSync(new URL('004370/source/statements.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
+fs.writeFileSync(new URL(ott?'../ottogi/source/statements.json':'004370/source/statements.json',import.meta.url),JSON.stringify(result,null,2)+'\n')

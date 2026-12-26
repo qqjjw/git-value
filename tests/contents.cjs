@@ -17,7 +17,7 @@ const base=process.env.LIVE || 'https://example.test/git-value/'
   const links='nav[aria-label="보고서 목록"] a'
   await page.locator(links).first().waitFor()
   const urls=await page.locator(links).evaluateAll(as=>as.map(a=>a.href))
-  assert.equal(new Set(urls).size,8)
+  assert.equal(new Set(urls).size,9)
   await page.locator(links).first().click()
   for(const [i,url] of urls.entries()){
    if(url===base+'nongshim/')await page.goto(url+'index.html?test=1#desk')
@@ -28,6 +28,7 @@ const base=process.env.LIVE || 'https://example.test/git-value/'
    assert.equal(await menu.locator('.bar a').first().getAttribute('href'),urls.at(i-1))
    assert.ok(await menu.locator('.bar').evaluate(e=>e.scrollWidth<=innerWidth))
    await page.keyboard.press('Escape')
+   if(url===base+'ottogi/'){await page.waitForSelector('#flows tr');assert.match(await page.innerText('#value'),/₩358,180/);assert.equal(await page.locator('#ledger tbody tr').count(),78)}
    if(url===base+'report/'){
     const saved=page.waitForEvent('download')
     await page.locator('#save').click()

@@ -1,6 +1,7 @@
 (() => {
   // 공개 보고서만 등록한다. 경로는 GitHub Pages 프로젝트 루트 기준이다.
   const pages = [
+    ['ottogi/', '오뚜기', '10년 재무제표 · 현금창출력과 DCF'],
     ['cprt/', 'Copart', '현금창출력 비교와 DCF · AI 위험 별도 평가'],
     ['cprt/audit.html', 'Copart · 재무 검토', 'CPRT · WM · RSG 원자료와 매핑'],
     ['chrw/', 'C.H. Robinson', '화물중개 사업과 DCF · PER 보조 분석'],
