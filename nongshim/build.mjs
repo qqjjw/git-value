@@ -24,3 +24,6 @@ for(const [file,body] of Object.entries({'mapped.csv':csv,'meta.json':JSON.strin
  }else fs.writeFileSync(new URL(file,import.meta.url),body)
 }
 console.log(entries.length,model.v.price)
+
+import {snapshot} from '../contents/snapshot.mjs'
+snapshot('nongshim',model.rows.slice(0,5).map(r=>[r.year,(r.cfo-r.capex)*100]),{},model)

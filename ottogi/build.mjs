@@ -48,3 +48,10 @@ ${table([sheets[0].rows[0],sheets[0].rows[7],...[6,7,17].map(i=>sheets[2].rows[i
 ${sheets.map((s,i)=>'<h3><a href="'+s.url+'">'+['손익계산서','재무상태표','현금흐름표'][i]+' ↗</a></h3>'+table(s.rows)).join('')}</section></main></html>`
 if(process.argv.includes('--check'))assert.ok(read('index.html')===page)
 else fs.writeFileSync(new URL('index.html',import.meta.url),page)
+
+import {snapshot} from '../contents/snapshot.mjs'
+const free=sheets[2].rows.find(r=>r.label==='Free Cash Flow')
+snapshot('ottogi',free.cells.slice(-5).map((cell,i)=>{
+ assert(!cell.missing&&/^\(?[\d.]+B\)?$/.test(cell.display))
+ return [2021+i,Number(cell.display.replace('(','-').replace(/B\)?$/,''))*1000]
+}),data)

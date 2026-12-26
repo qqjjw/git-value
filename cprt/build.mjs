@@ -35,3 +35,6 @@ const dcf={year:2026,month:10,sales:ttm('sales'),ebit:ttm('op'),quote:34.14,shar
  cash:1478.319+773.694-1165.8,debt:0,minority:15.419,reserve:500,
  rate:7,w:8.5,tax:24,incremental:25,growth:2.5,roic:15}
 save('index.html',read('template.html').replace('@rows',rows).replace('@history',stats).replace('@dcf',JSON.stringify(dcf)))
+
+import {snapshot} from '../contents/snapshot.mjs'
+snapshot('cprt',history.map(r=>[Number(r.y),r.fcf]),dcf)

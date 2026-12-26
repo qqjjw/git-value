@@ -1,9 +1,16 @@
 <!doctype html>
-<html lang="ko">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>전체 목차 | Value Record</title>
-<script defer src="../contents.js"></script>
-<style>body{background:#eff2ef;margin:0}</style>
-<body><main id="catalog"></main></body>
-</html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기업 비교와 검토 기록 | Value Record</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="../contents.js"></script><script type="module" src="desk.mjs"></script>
+</head><body>
+<header><strong>VALUE RECORD</strong><a href="#catalog">전체 목차 ↓</a></header>
+<main>
+<div class="heading"><h1>기업 비교</h1><label>요구 안전마진 <select id="target"></select></label></div>
+<p>저장소 기본 가정 · 개별 화면에서 바꾼 값은 제외 · 실시간 시세 아님 · 추가 AI 효과 제외</p>
+<div id="summary" role="status"></div><div id="companies">비교표를 불러오는 중입니다.</div>
+<p class="info">안전마진 = 1 − 기준가 ÷ 주당가치　·　금리 민감도는 WACC만 1%p 올려 계산합니다. 주가 기준일과 결산월이 다릅니다.</p>
+<section id="detail"></section>
+</main><div id="catalog"></div>
+</body></html>

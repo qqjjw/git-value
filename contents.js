@@ -58,9 +58,9 @@
     @media print{:host(site-menu){display:none}}
   </style>` + (catalog ? `<div class="sheet">${list}</div>` : `
     <div class="bar"><button aria-haspopup="dialog">☰ 전체 목차</button>
-    <b>${number(current)}　${pages[current][1]}</b>${step(-1,'이전')}${step(1,'다음')}</div>
+    <a href="${url('contents/')}#${pages[current][0].split('/')[0].replace(/^review$/,'nongshim')}">비교</a><b>${number(current)}　${pages[current][1]}</b>${step(-1,'이전')}${step(1,'다음')}</div>
     <dialog aria-label="전체 목차"><form method="dialog"><button>닫기 ×</button></form>
-    ${list}<footer><a href="${url('contents/')}">목차 페이지 열기 ↗</a></footer></dialog>`)
+    ${list}<footer><a href="${url('contents/')}">기업 비교와 전체 목차 ↗</a></footer></dialog>`)
   if (!catalog) {
     document.body.prepend(host)
     document.documentElement.style.scrollPaddingTop = '46px'

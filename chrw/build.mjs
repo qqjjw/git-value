@@ -41,3 +41,6 @@ const index=read('template.html').replace('@dcf',JSON.stringify(dcf)).replace('@
 write('index.html',index)
 write('audit.html',html([{text,name:'C.H. Robinson · CHRW',config}],true))
 console.log('CHRW',eps,ttm('ebit'),ttm('cfo')-ttm('software')-ttm('ppe'))
+
+import {snapshot} from '../contents/snapshot.mjs'
+snapshot('chrw',[2021,2022,2023,2024,2025].map(y=>[y,annual(y,'cfo')-annual(y,'ppe')-annual(y,'software')]),dcf)

@@ -14,6 +14,36 @@ const base=process.env.LIVE || 'https://example.test/git-value/'
    return route.fulfill({path:!path||path.endsWith('/')?path+'index.html':path})
   })
   await page.goto(base+'contents/')
+  await page.waitForSelector('[data-code=nongshim]')
+  assert.equal(await page.locator('button.row').count(),4)
+  for(const width of [1360,360]){
+   await page.setViewportSize({width,height:800})
+   for(const [code,price] of Object.entries({nongshim:'460,600',ottogi:'358,180',chrw:'62.73',cprt:'23.51'})){
+    const button=page.locator('[data-code='+code+']')
+    assert((await button.innerText()).includes(price))
+    await button.click()
+    assert.equal(await page.locator('#detail tbody tr').count(),8)
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   }
+  }
+  await page.fill('#note','local test')
+  await page.click('#pin')
+  await page.selectOption('#target','0')
+  assert.equal(await page.innerText('#limit'),'$23.51')
+  await page.click('[data-code=chrw]')
+  assert.equal(await page.inputValue('#note'),'')
+  await page.click('[data-code=cprt]')
+  await page.evaluate(()=>{
+   const k='vr.desk.1.cprt',v=JSON.parse(localStorage.getItem(k))
+   v.base.quote=12
+   localStorage.setItem(k,JSON.stringify(v))
+  })
+  await page.reload()
+  await page.waitForSelector('#changes')
+  assert.match(await page.innerText('#changes'),/12.00 →/)
+  assert.equal(await page.inputValue('#note'),'local test')
+  assert.equal(await page.inputValue('#target'),'0')
+  console.log('Comparison, review baseline, local notes and responsive layout OK')
   const links='nav[aria-label="보고서 목록"] a'
   await page.locator(links).first().waitFor()
   const urls=await page.locator(links).evaluateAll(as=>as.map(a=>a.href))
@@ -25,7 +55,7 @@ const base=process.env.LIVE || 'https://example.test/git-value/'
    await menu.locator('.bar button').click()
    assert.equal(await menu.locator('[aria-current]').getAttribute('href'),url)
    assert.deepEqual(await menu.locator(links).evaluateAll(as=>as.map(a=>a.href)),urls)
-   assert.equal(await menu.locator('.bar a').first().getAttribute('href'),urls.at(i-1))
+   assert.equal(await menu.locator('.bar a').nth(1).getAttribute('href'),urls.at(i-1))
    assert.ok(await menu.locator('.bar').evaluate(e=>e.scrollWidth<=innerWidth))
    await page.keyboard.press('Escape')
    if(url===base+'ottogi/'){await page.waitForSelector('#flows tr');assert.match(await page.innerText('#value'),/₩358,180/);assert.equal(await page.locator('#ledger tbody tr').count(),78)}
