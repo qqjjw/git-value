@@ -1,4 +1,6 @@
 # Value Record · 개인 투자 연구
+[전체 목차](https://qqjjw.github.io/git-value/contents/) · 모든 공개 보고서 상단에서 목차와 이전·다음 이동을 사용할 수 있습니다.
+
 [수집 자료 매핑 및 자동 보고서](https://qqjjw.github.io/git-value/report/) · [입력 형식 및 실행](report/README.md)
 
 [농심 보고서](https://qqjjw.github.io/git-value/nongshim/) · [내 기록](https://qqjjw.github.io/git-value/nongshim/#desk) · [10년 원장](https://qqjjw.github.io/git-value/review/)

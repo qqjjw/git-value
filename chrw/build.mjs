@@ -35,5 +35,5 @@ const index=read('template.html').replace('@financials',[
 .replace('@eps',eps).replace('@price',m.close).replace('@dividend',m.dividend)
 .replace(/@link_(\w+)/g,(_,k)=>m[k])
 write('index.html',index)
-write('audit.html',html([{text,name:'C.H. Robinson · CHRW',config}]))
+write('audit.html',html([{text,name:'C.H. Robinson · CHRW',config}],true))
 console.log('CHRW',eps,ttm('ebit'),ttm('cfo')-ttm('software')-ttm('ppe'))

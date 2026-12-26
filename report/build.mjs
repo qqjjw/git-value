@@ -8,7 +8,7 @@ import {parsePaste} from './input.mjs'
 const here=fileURLToPath(new URL('.',import.meta.url))
 const read=f=>fs.readFileSync(path.resolve(here,f),'utf8')
 const literal=v=>JSON.stringify(v).replaceAll('<','\\u003c')
-export function html(bundles){
+export function html(bundles,publicPage=false){
  const files=['transform.mjs','input.mjs','auto.mjs'].map(f=>read(f).replace(/^import .*$/gm,''))
  const intent=files.map(src=>{
   const note=src.match(/^\/\* @intent ([\s\S]+?)\*\//)?.[1].trim()
@@ -17,7 +17,8 @@ export function html(bundles){
  }).join('\n')
  const code=files.join('\n')
  const parts={STYLE:read('style.css'),DATA:literal(bundles),CODE:literal(code),INTENT:literal(intent),ENGINE:code,VIEW:['view.mjs','review.mjs','setup.mjs'].map(read).join('\n')}
- return read('template.html').replace(/\/\*(STYLE|DATA|CODE|INTENT|ENGINE|VIEW)\*\//g,(_,key)=>parts[key])
+ const nav=publicPage?'<script id="site-nav" type="application/json">"../contents.js"</script>':''
+ return read('template.html').replace('<!--NAV-->',nav).replace(/\/\*(STYLE|DATA|CODE|INTENT|ENGINE|VIEW)\*\//g,(_,key)=>parts[key])
 }
 export function build(args){
  const [file,rules,out]=args
@@ -33,7 +34,7 @@ export function build(args){
   console.log(b.name,'| 반영',records.filter(r=>r.value!=null).length+'/'+records.length,'| 직접 제외',records.filter(r=>r.reason).length,'| 검토',excluded.length,'| 필수 누락',sections.flatMap(s=>s.missing).length,'| 대사 불일치',errors.length)
   if(!sample)console.log('검토 항목', [...new Set(excluded.map(r=>r.label+'('+r.issues.join(',')+')'))].slice(0,10).join(' · '))
  }
- const document=html(bundles)
+ const document=html(bundles,sample)
  if(file==='--check'){
   if(document!==read('index.html'))throw Error('node run.mjs report --examples 실행 필요')
   return

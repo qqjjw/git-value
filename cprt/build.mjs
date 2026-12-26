@@ -29,5 +29,5 @@ const rows=Object.entries(results).map(([k,a])=>{
 }).join('')
 const stats=history.map(a=>tr([a.y,...['sales','op','cfo','cap','fcf'].map(k=>fmt(a[k]))])).join('')+tr(['최근 12개월',...['sales','op','cfo','cap','fcf'].map(k=>fmt(ttm(k)))])
 assert.equal(ttm('op').toFixed(3),'1586.320')
-save('audit.html',html(bundles))
+save('audit.html',html(bundles,true))
 save('index.html',read('template.html').replace('@rows',rows).replace('@history',stats).replace('@op',ttm('op').toFixed(3)))

@@ -6,7 +6,15 @@ const table=(head,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><the
 const option=(v,text,on=false)=>'<option value="'+esc(v)+'"'+(on?' selected':'')+'>'+esc(text)+'</option>'
 const badge=(s,kind='')=>'<span class="badge '+kind+'">'+esc(s)+'</span>'
 const nextIcon=icon('next')
+// 공개용 목차 경로는 개인 작업 HTML에 남기지 않는다.
+const siteNav=$('site-nav')
+siteNav?.remove()
 const freshPage='<!doctype html>\n'+document.documentElement.outerHTML
+if(siteNav){
+ const script=document.createElement('script')
+ script.src=JSON.parse(siteNav.textContent)
+ document.head.append(script)
+}
 const dlg=$('drawer')
 let input,config,model,groups=[],historyList=[],dirty=false
 const status=r=>r.reason?'excluded':r.issues.length?'issue':'ok'
