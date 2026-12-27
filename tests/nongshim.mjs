@@ -41,3 +41,22 @@ const cash=v.flows.map(t=>t.fcff)
 cash[cash.length-1]+=v.normalized/(w-x.growth)
 near(cash.reduceRight((sum,f)=>(sum+f)/(1+w),0),v.ev)
 console.log('13 reviews and valuation checks passed')
+
+import {study} from '../nongshim/depth.mjs'
+const deep=study(years,analyze(years))
+for(const d of [deep.annual,deep.cycle,deep.forecast]){
+ near(d.regions.reduce((s,r)=>s+r.size+r.margin,d.elimination),d.profit)
+ near(d.products.reduce((s,n)=>s+n),d.sales,.04)
+}
+near(deep.annual.regions[1].profit,-256.67019733)
+near(deep.transition.earnings+deep.transition.release,deep.transition.delta)
+near(deep.calendar.at(-1).economic,rows[7].nopat-rows[6].capital*w)
+near(deep.scenarios.at(-1).values[0].price,v.price)
+for(const s of deep.scenarios){
+ near(s.required.price,x.quote)
+ near(s.safe.price*(1-x.hurdle),x.quote)
+ assert(s.values.every(t=>t.adjusted<=t.price))
+}
+assert.equal(study(years,analyze(years,{fade:0})).transition,null)
+assert.equal(study(years,analyze(years,{hurdle:.8})).scenarios[0].safe,null)
+console.log('Nongshim operating bridge, capital charge and reverse margins OK')

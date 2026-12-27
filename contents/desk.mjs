@@ -67,7 +67,7 @@ function render(){
  const normalized=c!=='nongshim'
  $('detail').innerHTML=`
  <div class="line"><h2>${name} <small>${ticker} · DCF v${r.version}</small></h2>
- <nav><a href="../${c}/">보고서와 가정 ↗</a><a href="../${link}">원장 검토 ↗</a></nav></div>
+ <nav>${c==='nongshim'?'<a href="../nongshim/#depth">농심 심층 분석 ↗</a>':''}<a href="../${c}/">보고서와 가정 ↗</a><a href="../${link}">원장 검토 ↗</a></nav></div>
  ${brief(c,r,saved,+target.value,firms[c][2],v=>money(c,v),pct)}
  ${impact(c,r,saved)}
  <div class="grid"><div>

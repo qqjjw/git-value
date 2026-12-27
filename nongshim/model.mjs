@@ -23,7 +23,7 @@ export function prepare(entries,sources){
  return years
 }
 const avg=(a,fn)=>a.reduce((s,r)=>s+fn(r),0)/a.length
-export function analyze(years,inputs={}){
+export function analyze(years,inputs={},foreignShift=0){
  const past=years.slice(-5),end=past[4],recent=past.slice(-3)
  const tax=avg(recent,r=>r.rate),x={...defaults,...inputs,unitScale:100,quote:end.quote,rf:end.rf,shares:end.shares,minority:end.minority,
  debt:end.short+end.long+end.bond+end.lease1+end.lease2,incremental:.105}
@@ -42,7 +42,7 @@ export function analyze(years,inputs={}){
    const other=t.other*(1+x.otherGrowth+shock),deduct=(ramen+snack+other)*end.deduct/(end.sales-end.deduct)
    const sales=ramen+snack+other+deduct,foreign=t.foreign*(1+x.foreignGrowth+shock),korea=sales-foreign
    if(korea<0)throw Error('국내 매출 음수. 해외 성장 가정을 확인하세요.')
-   const kop=korea*(end.kop/end.korea+x.opShift+sign*.004),fop=foreign*(end.fop/end.foreign+x.opShift+sign*.004),elim=sales*end.elim/end.sales,ebit=kop+fop+elim
+   const kop=korea*(end.kop/end.korea+x.opShift+sign*.004),fop=foreign*(end.fop/end.foreign+x.opShift+foreignShift+sign*.004),elim=sales*end.elim/end.sales,ebit=kop+fop+elim
    const da=sales*daRate,capex=sales*x.capexRate,delta=(sales-t.sales)*working
    a.push({year:t.year+1,ramen,snack,other,deduct,sales,foreign,korea,kop,fop,elim,ebit,margin:ebit/sales,da,capex,delta,shrimpShare,rate:tax,ni:ebit*(1-tax)+(end.parent-end.ebit*(1-end.rate))})
   }

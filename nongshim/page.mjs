@@ -1,3 +1,4 @@
+import {depthView} from './depth-view.mjs'
 import {analyze,prepare,defaults} from './model.mjs'
 import {sensitivityGrid,offsets} from '../engine/valuation.mjs'
 import {snapshot,units,validate} from '../core/audit.mjs'
@@ -99,7 +100,7 @@ function render(){
   return [label,f(delta*100,1)+'%p',alt?.price,alt?alt.price-v.price:null]
  }).sort((a,b)=>Math.abs(b[3])-Math.abs(a[3]))
  detail+=section('impact','가정별 주당가치 영향도','ONE AT A TIME',table(['가정','변경 폭','변경 후 주당가치','차이 / 원'],sensitivityRows.map(([l,d,p,g])=>[l,d,num(p),num(g)]))+'<p>적용한 가정에서 한 항목씩 변경합니다. 상승·하락 폭은 검토용이며 확률은 아닙니다. —는 평가 조건 미충족입니다.</p>')
- $('#detail').innerHTML=detail
+ $('#detail').innerHTML=depthView(years,current,{link,table,section,block,pct,f,num})+detail
  $('#active').textContent='추정 적용값　세율 '+pct(tax)+' / 상각비율 '+pct(current.daRate)+' / 사용권 취득비율 '+pct(current.leaseRate)+' / 증분 매출 대비 운전자본 '+pct(current.working)+' / 에누리율 '+pct(-a.deduct/(a.sales-a.deduct))+' · 전환기 출발 증분 ROIC 10.5%'
 }
 const params={

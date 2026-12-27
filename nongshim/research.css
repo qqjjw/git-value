@@ -23,3 +23,12 @@
 #saved{color:#00547a}
 #desk input[type=file]{max-width:100%}
 @media print{#desk,#focus,.private,#drawer{display:none!important}.trace{text-decoration:none}}
+#depth .takeaway{background:#e6f1ee;color:#113e37;border-left:4px solid #176b5a;padding:12px;margin:10px 0;line-height:1.7}
+#depth .signals{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#a9beb7;border:1px solid #a9beb7}
+#depth .signals div{padding:12px;background:white}
+#depth .signals strong{display:block;font-size:22px;color:#164c43;font-variant-numeric:tabular-nums}
+#depth p,#depth small{line-height:1.65;word-break:keep-all}
+#depth .pass{color:#075843;background:#d5efe1;font-weight:bold}
+#depth details{padding:8px;margin:10px 0}
+#depth summary{cursor:pointer}
+@media(max-width:620px){#depth .signals{grid-template-columns:1fr}#depth .signals strong{font-size:17px}}
