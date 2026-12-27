@@ -1,3 +1,4 @@
+import {main as model10} from './model10/cli.mjs'
 import {autoRun} from './report/batch.mjs'
 import {build as report} from './report/build.mjs'
 import fs from 'node:fs'
@@ -9,6 +10,7 @@ import {snapshot,changes,validate} from './core/audit.mjs'
 
 const [command='status',company='004370',arg]=process.argv.slice(2)
 function run(){
+ if(command==='model10')return model10(process.argv.slice(3))
  if(command==='auto')return autoRun(process.argv.slice(3))
  if(command==='report')return report(process.argv.slice(3))
  process.chdir(fileURLToPath(new URL('.',import.meta.url)))
@@ -27,7 +29,7 @@ function run(){
   execFileSync(process.execPath,['nongshim/build.mjs',...(command==='check'?['--check']:[])],{stdio:'inherit'})
   report([command==='check'?'--check':'--examples'])
   for(const code of ['chrw','cprt','ottogi'])execFileSync(process.execPath,[code+'/build.mjs',...(command==='check'?['--check']:[])],{stdio:'inherit'})
-  if(command==='check')for(const test of ['check','dcf','desk','audit','review','nongshim','workspace','mapping','input','auto'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
+  if(command==='check')for(const test of ['check','model10','dcf','desk','audit','review','nongshim','workspace','mapping','input','auto'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
   return
  }
  if(command!=='status'&&command!=='diff')throw Error('status | diff | inspect | build | check')

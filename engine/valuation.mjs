@@ -3,10 +3,12 @@ export const version='3.0.0'
 export function wacc(x,tax){
  return (x.rf+x.erp*x.beta)*(1-x.debt_weight)+x.kd*(1-tax)*x.debt_weight
 }
-// 영업 모형의 마지막 세 행은 명시 추정치다. 금액 단위 / 주식 수 단위를 호출자가 명시한다.
+// 영업 모형의 마지막 horizon개 행은 명시 추정치다. 금액 단위 / 주식 수 단위를 호출자가 명시한다.
 export function value(rows,x,tax,w,g=x.growth){
  if(!(w>g&&g>=0&&g<x.roic&&w>0))return null
- const forecast=rows.slice(-3),base=rows.at(-4),last=forecast.at(-1)
+ const horizon=x.horizon??3
+ if(![3,10].includes(horizon)||rows.length<=horizon)return null
+ const forecast=rows.slice(-horizon),base=rows.at(-horizon-1),last=forecast.at(-1)
  if(!Number.isInteger(base?.year)||!Number.isInteger(x.fade)||x.fade<0||x.fade>15||
     ![x.cash,x.debt,x.minority,x.shares,x.unitScale,x.incremental,x.roic,x.margin,tax,w,g,last.growth].every(Number.isFinite)||
     x.unitScale<=0||x.shares<=0||x.incremental<=0||tax<0||tax>=1)return null
@@ -84,13 +86,16 @@ export function analyze(data,overrides={}){
  return {rows,x,tax,w,cases,v,notes,holds,reverse}
 }
 
-// 역산은 3년 동안 일정한 FCFF 증가율 이후 즉시 영구 성장으로 전환하는 별도 진단이다.
+// 역산은 명시 기간 동안 일정한 FCFF 증가율 이후 즉시 영구 성장으로 전환하는 별도 진단이다.
 export function reverseGrowth(fcff,x,w){
  if(!(fcff>0&&x.quote>0&&w>x.growth))return null
  const target=x.quote*x.shares/x.unitScale+x.debt-x.cash+x.minority
  const implied=h=>{
   const q=(1+h)/(1+w)
-  return fcff*(q+q*q+q**3*(1+(1+x.growth)/(w-x.growth)))
+  const n=x.horizon??3
+  let sum=q+q*q+q**3
+  for(let i=4;i<=n;i++)sum+=q**i
+  return fcff*(sum+q**n*(1+x.growth)/(w-x.growth))
  }
  let lo=-.99,hi=3
  if(!(implied(lo)<=target&&implied(hi)>=target))return null
