@@ -26,4 +26,8 @@ for(const [file,body] of Object.entries({'mapped.csv':csv,'meta.json':JSON.strin
 console.log(entries.length,model.v.price)
 
 import {snapshot} from '../contents/snapshot.mjs'
-snapshot('nongshim',model.rows.slice(0,5).map(r=>[r.year,(r.cfo-r.capex)*100]),{},model)
+snapshot('nongshim',model.rows.slice(0,5).map(r=>[r.year,(r.cfo-r.capex)*100]),{},model,[
+ ['단기금융상품 인정률 0% / 100%',analyze(a,{depositRate:0}).v,model.v],
+ ['지역 영업마진 ±0.5%p',analyze(a,{opShift:-.005}).v,analyze(a,{opShift:.005}).v],
+ ['설비투자율 ±1%p',analyze(a,{capexRate:model.x.capexRate+.01}).v,analyze(a,{capexRate:model.x.capexRate-.01}).v]
+])

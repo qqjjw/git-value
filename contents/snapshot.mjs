@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {project} from '../engine/projection.mjs'
 import {value,version} from '../engine/valuation.mjs'
 
-export function snapshot(code,history,input,custom){
+export function snapshot(code,history,input,custom,specific=[]){
  const normalized={...input}
  if(!custom)for(const k of ['rate','tax','incremental','w','growth','roic']){
   assert(Number.isFinite(input[k]),code+' '+k)
@@ -24,7 +24,26 @@ export function snapshot(code,history,input,custom){
  const sources={nongshim:['source.json'],ottogi:['source/statements.json','../report/examples/peer007310.json'],chrw:['input/CHRW.json','input/CHRW.json.rules.json','market.json'],cprt:['input/CPRT.json','input/CPRT.json.rules.json']}[code]
  const hash=createHash('sha256')
  for(const file of sources)hash.update(fs.readFileSync(new URL('../'+code+'/'+file,import.meta.url)))
- const data={code,sourceHash:hash.digest('hex'),version,history,quote:x.quote,price:v.price,stress:stress?.price??null,
+ // 각 항목은 독립적으로 한 가지 가정만 변경한다. 신뢰구간이나 확률 추정이 아니다.
+ const tests=[
+  ['WACC ±1%p',stress,value(rows,x,tax,v.w-.01)],
+  ['영구성장률 ±0.5%p',...[-.005,.005].map(d=>value(rows,x,tax,v.w,v.g+d))],
+  ...specific
+ ]
+ if(!custom){
+  for(const [label,key,delta] of [['영업마진 ±0.5%p','ebit',normalized.sales*.005],['매출 성장률 ±2%p','rate',.02],['증분 ROIC ±3%p','incremental',.03]]){
+   tests.push([label,...[-1,1].map(sign=>project({...normalized,[key]:normalized[key]+sign*delta}).v)])
+  }
+ }
+ const impacts=tests.map(([label,a,b])=>{
+  if(!a||!b)return {label,invalid:true}
+  const low=Math.min(a.price,b.price,v.price),high=Math.max(a.price,b.price,v.price)
+  return {label,low,high,swing:Math.max(v.price-low,high-v.price)/v.price}
+ }).sort((a,b)=>(b.swing??-1)-(a.swing??-1))
+ const actual=custom?{year:rows.at(-4).year,month:12,sales:rows.at(-4).sales*x.unitScale}:
+  {year:input.year,month:input.month,sales:input.sales}
+ assert(actual.sales>0&&Number.isInteger(actual.month))
+ const data={code,actual,impacts,sourceHash:hash.digest('hex'),version,history,quote:x.quote,price:v.price,stress:stress?.price??null,
   reverse,w:v.w,g:v.g,tax,terminal:v.terminal/v.ev,forecast:v.flows.slice(0,3).map(r=>[r.year,r.sales*x.unitScale,r.fcff*x.unitScale]),inputs:custom?x:input}
  const body=JSON.stringify(data,null,2)+'\n'
  const file=new URL(code+'.json',import.meta.url)

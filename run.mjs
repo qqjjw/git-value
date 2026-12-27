@@ -27,7 +27,7 @@ function run(){
   execFileSync(process.execPath,['nongshim/build.mjs',...(command==='check'?['--check']:[])],{stdio:'inherit'})
   report([command==='check'?'--check':'--examples'])
   for(const code of ['chrw','cprt','ottogi'])execFileSync(process.execPath,[code+'/build.mjs',...(command==='check'?['--check']:[])],{stdio:'inherit'})
-  if(command==='check')for(const test of ['check','dcf','audit','review','nongshim','workspace','mapping','input','auto'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
+  if(command==='check')for(const test of ['check','dcf','desk','audit','review','nongshim','workspace','mapping','input','auto'])execFileSync(process.execPath,['tests/'+test+'.mjs'],{stdio:'inherit'})
   return
  }
  if(command!=='status'&&command!=='diff')throw Error('status | diff | inspect | build | check')

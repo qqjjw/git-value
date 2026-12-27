@@ -1,3 +1,4 @@
+import {assess,metricNames,errorsOf,logOf} from './review.mjs'
 const firms={
  nongshim:['농심','004370','2025.12.30','nongshim/#sources','영업현금 − 유형·무형자산 취득','단기금융상품 전액을 현금으로 인정했다. 영업에 묶인 자금은 얼마인가? 농심 보고서에서 인정률을 낮춰 비교한다.'],
  ottogi:['오뚜기','007310','2025.12.30','ottogi/#ledger','Alpha Spread 표시 FCF · 반올림','운전자본 유출은 일시적인가? 재고와 매출채권 회수를 확인한다. 주식 수와 재무상태표는 반올림 값이며 단기투자는 제외했다.'],
@@ -23,6 +24,7 @@ target.innerHTML=[0,10,15,20,25,30,35,40,50].map(n=>'<option value="'+n+'">'+n+'
 target.value=get('setting').target??25
 const selected=()=>Object.hasOwn(rows,location.hash.slice(1))?location.hash.slice(1):Object.keys(rows)[0]
 function list(){
+ inbox()
  const all=Object.keys(rows),pass=all.filter(c=>rows[c].price>0&&rows[c].quote<=rows[c].price*(1-target.value/100))
  const updated=all.filter(c=>get(c).base&&diff(get(c).base,rows[c]))
  $('summary').textContent='안전마진 '+target.value+'% 충족 '+pass.length+' / '+all.length+'곳'+(pass.length?' · '+pass.map(c=>firms[c][0]).join(', '):'')+'　│　'+(updated.length?'재검토 · '+updated.map(c=>firms[c][0]).join(', '):'저장한 기준 대비 변경 없음')
@@ -65,6 +67,7 @@ function render(){
  $('detail').innerHTML=`
  <div class="line"><h2>${name} <small>${ticker} · DCF v${r.version}</small></h2>
  <nav><a href="../${c}/">보고서와 가정 ↗</a><a href="../${link}">원장 검토 ↗</a></nav></div>
+ ${impact(c,r,saved)}
  <div class="grid"><div>
  <h3>01　투자 후 현금이 남았나?</h3>
  <small>${definition} · ${units}</small>
@@ -83,17 +86,98 @@ function render(){
  <div class="callout"><b>먼저 확인할 것</b><br>${warning}</div>
  <a href="${c}.json">계산 입력과 결과</a> · <a href="snapshot.mjs">비교표 생성 규칙</a></div></div>
  <div id="record"><b>내 판단과 재검토 조건</b><p id="changes"></p>
+ <div class="rules">
+ <label>검토 시간 <input type="number" min="1" step="1" id="minutes" placeholder="선택"> 분</label>
+ <label>판단 <select id="decision"><option>관찰</option><option>추가 조사</option><option>매수 검토</option><option>보류</option><option>제외</option></select></label>
+ <label>반증 조건 <select id="metric"><option value="">미설정</option>${Object.entries(metricNames).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')}</select></label>
+ <label><input type="number" id="threshold" step="any" aria-label="반증 기준"> 미만</label>
+ </div><small id="observed"></small>
  <textarea id="note" rows="3" aria-label="개인 검토 메모" placeholder="어떤 근거로 이 기업을 지켜보나? 어떤 수치가 나오면 판단을 바꿀까?"></textarea>
  <div class="heading"><small id="status" role="status">메모는 이 브라우저에만 자동 저장됩니다. 비교 기준은 직접 저장합니다.</small>
- <button id="pin">현재 수치를 비교 기준으로 저장</button></div></div>`
+ <button id="pin">판단과 비교 기준 저장</button></div>
+ <h3 id="past"></h3><small id="bias"></small><div id="history"></div></div>`
  $('changes').textContent=changes(c,r,saved)
  $('note').value=saved.note??''
  $('note').oninput=()=>{$('status').textContent=put(c,{...get(c),note:$('note').value})?'이 브라우저에 메모 저장됨':'저장 실패 · 메모를 복사해 보관하세요.'}
+ record(c,r)
+}
+function inbox(){
+ const work=Object.entries(rows).map(([c,r])=>({c,...assess(r,get(c),+target.value)}))
+  .filter(x=>x.messages.length).sort((a,b)=>a.messages[0].priority-b.messages[0].priority)
+ $('queue').innerHTML=work.map(({c,messages})=>`<button data-open="${c}"><b>${firms[c][0]}</b>
+ <span>${messages[0].text}${messages.length>1?' 외 '+(messages.length-1)+'건':''}</span><strong>검토 ↘</strong></button>`).join('')||
+ '<p>불러온 자료에서 새로 검토할 조건이 없습니다.</p>'
+ $('count').textContent=work.length+'곳'
+ let minutes=0,changed=0,timed=0,total=0
+ for(const c of Object.keys(rows)){
+  const log=logOf(get(c))
+  log.forEach((e,i)=>{
+   if(!e.decision)return
+   total++
+   if(!Number.isFinite(e.minutes)||e.minutes<=0)return
+   minutes+=e.minutes
+   timed++
+   if(i&&log[i-1].decision&&log[i-1].decision!==e.decision)changed++
+  })
+ }
+ $('effort').textContent='판단 기록 '+total+'건 · 시간 입력 '+timed+'건 · 총 '+minutes+'분 · 시간 입력 건 중 판단 변경 '+changed+'회'
+ const errors=Object.entries(rows).flatMap(([c,r])=>errorsOf(logOf(get(c)),r))
+ $('score').textContent=errors.length?'1년 매출 추정 오차 · '+errors.length+'건 · 평균 편향 '+pct(errors.reduce((v,e)=>v+e.error,0)/errors.length)+' · 평균 절대오차 '+pct(errors.reduce((v,e)=>v+Math.abs(e.error),0)/errors.length):'1년 매출 추정 오차 · 저장 후 같은 결산월의 후속 실적이 필요합니다.'
+}
+function impact(c,r,s){
+ const a=assess(r,s,+target.value)
+ const span=a.high-a.low||1
+ const position=p=>100*(p-a.low)/span
+ return `<div class="impact" id="impact"><div class="heading"><h3>판단에 영향을 주는 가정</h3>
+ <b>${money(c,a.low)} ~ ${money(c,a.high)}</b></div>
+ <p>${a.messages.map(m=>m.text).join(' · ')||'추가 검토 신호 없음'}</p>
+ <small>기본값에서 한 항목씩 바꾼 주당가치 범위입니다. 확률 구간이 아닙니다. 세로선은 기본값, 주황색은 요구 안전마진 충족 여부가 달라지는 항목입니다.</small>
+ ${r.impacts.map(t=>t.invalid?'<p>'+t.label+' · 산출 불가</p>':`<div class="factor ${a.switchers.includes(t)?'cross':''}">
+ <span>${t.label}</span><div class="rail"><i style="left:${position(t.low)}%;width:${position(t.high)-position(t.low)}%"></i><u style="left:${position(r.price)}%"></u></div>
+ <b>${money(c,t.low)} ~ ${money(c,t.high)}</b><span>${a.switchers.includes(t)?'조건 변동 · ':''}${pct(t.swing)}</span></div>`).join('')}
+ <small>오른쪽 수치는 기본값 대비 최대 변동률입니다. 변동 폭은 시험 범위에 따라 달라집니다. <a href="snapshot.mjs">산식 확인</a></small></div>`
+}
+function journal(c,r){
+ const s=get(c),log=logOf(s)
+ $('history').replaceChildren()
+ for(const e of [...log].reverse()){
+  const block=document.createElement('details'),title=document.createElement('summary'),body=document.createElement('p')
+  title.textContent=e.date+' · '+(e.decision||'기준 저장')+' · '+money(c,e.base.price)+(e.minutes?' · '+e.minutes+'분':'')
+  body.textContent='기준가 '+money(c,e.base.quote)+' · WACC '+pct(e.base.w)+' · 요구 안전마진 '+(e.margin??'—')+'%'+
+   (e.rule?' · '+metricNames[e.rule.metric]+' < '+e.rule.limit:'')+'\n'+(e.legacy?'이전 기준 · 메모 시점 미확인\n':'')+(e.note||'메모 없음')
+  block.append(title,body)
+  $('history').append(block)
+ }
+ $('past').textContent='판단 이력 '+log.length+'건'
+ $('bias').textContent=errorsOf(log,r).map(e=>e.period+' 매출 오차 '+pct(e.error)).join(' · ')||'검증 가능한 후속 실적 없음'
+}
+function record(c,r){
+ const s=get(c)
+ $('metric').value=s.rule?.metric??''
+ $('threshold').value=s.rule?.limit??''
+ $('decision').value=s.decision??'관찰'
+ const describe=()=>{
+  const metric=$('metric').value
+  $('threshold').disabled=!metric
+  $('observed').textContent=metric?'현재 값 '+num(assess(r,s,+target.value).metrics[metric],2)+' · 기준 미만이면 재검토':'수치 조건을 선택하면 보고서 갱신 시 다시 검사합니다.'
+ }
+ $('metric').onchange=describe
+ describe()
+ journal(c,r)
  $('pin').onclick=()=>{
-  if(get(c).base&&!confirm('이전 비교 기준을 현재 수치로 교체할까요?'))return
-  if(put(c,{base:r,date:new Date().toLocaleDateString('ko-KR'),note:$('note').value})){
-   list();$('changes').textContent=changes(c,r,get(c))
-  }else $('status').textContent='저장 실패'
+  const metric=$('metric').value,limit=$('threshold').valueAsNumber
+  if(metric&&(!Number.isFinite(limit)||(metric==='positive'&&(!Number.isInteger(limit)||limit<0||limit>5)))){
+   $('status').textContent='기준값을 확인하세요. 흑자 횟수는 0~5의 정수입니다.';return
+  }
+  const minutes=$('minutes').valueAsNumber
+  if(!$('minutes').checkValidity()){$('status').textContent='검토 시간은 1분 이상 정수로 입력하세요.';return}
+  const entry={minutes:Number.isFinite(minutes)?minutes:null,date:new Date().toLocaleString('ko-KR'),base:r,note:$('note').value,margin:+target.value,
+   decision:$('decision').value,rule:metric?{metric,limit}:null}
+  if(!put(c,{...entry,log:[...logOf(get(c)),entry]})){
+   $('status').textContent='저장 실패 · 브라우저 저장 공간을 확인하세요.';return
+  }
+  render()
+  $('status').textContent='판단 이력에 추가했습니다. 다음 비교 기준으로 사용합니다.'
  }
 }
 async function start(){
@@ -101,7 +185,7 @@ async function start(){
   const res=await fetch(c+'.json',{cache:'no-cache'})
   if(!res.ok)throw Error(c)
   const r=await res.json()
-  if(r.code!==c)throw Error(c)
+  if(r.code!==c||!r.impacts?.length||!r.actual)throw Error(c)
   return r
  }))
  const failed=[]
@@ -112,6 +196,14 @@ async function start(){
  if(failed.length)$('companies').insertAdjacentHTML('beforebegin','<em>자료 로드 실패 · '+failed.join(', ')+'</em>')
  if(!Object.keys(rows).length){$('companies').textContent='아래 목차에서 보고서를 열 수 있습니다.';return}
  render()
+ $('queue').onclick=e=>{
+  const c=e.target.closest('button')?.dataset.open
+  if(c){
+   history.replaceState(null,'','#'+c)
+   render()
+   $('detail').scrollIntoView()
+  }
+ }
  $('companies').onclick=e=>{
   const c=e.target.closest('button')?.dataset.code
   if(!c)return
@@ -124,3 +216,50 @@ async function start(){
  addEventListener('hashchange',()=>{if(location.hash!=='#catalog')render()})
 }
 start()
+
+const ids=Object.keys(firms)
+$('export').onclick=()=>{
+ const records=Object.fromEntries(ids.map(c=>[c,get(c)]))
+ const blob=new Blob([JSON.stringify({format:'value-record/1',records,target:target.value})],{type:'application/json'})
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download='personal-reviews-'+new Date().toISOString().slice(0,10)+'.json'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+$('restore').onclick=()=>$('backup').click()
+function validEntry(e){
+ if(!e||typeof e!=='object'||Array.isArray(e))return false
+ if(e.rule&&(!Object.hasOwn(metricNames,e.rule.metric)||!Number.isFinite(e.rule.limit)))return false
+ const b=e.base
+ return !b||(Number.isFinite(b.price)&&Number.isFinite(b.quote)&&b.inputs&&
+ Array.isArray(b.history)&&b.history.every(Array.isArray)&&Array.isArray(b.forecast)&&b.forecast.every(Array.isArray))
+}
+$('backup').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ e.target.value=''
+ try{
+  const data=JSON.parse(await file.text())
+  if(data.format!=='value-record/1'||![...target.options].some(o=>o.value===data.target))throw Error()
+  for(const c of ids){
+   const s=data.records[c]
+   if(!validEntry(s)||!Array.isArray(logOf(s))||!logOf(s).every(v=>validEntry(v)&&v.base))throw Error()
+  }
+  if(!confirm('현재 네 기업의 기록과 요구 안전마진을 백업 내용으로 교체할까요?'))return
+  const changed=[]
+  try{
+   for(const c of [...ids,'setting']){
+    const previous=get(c)
+    if(!put(c,c==='setting'?{target:data.target}:data.records[c]))throw Error()
+    changed.push([c,previous])
+   }
+  }catch(err){
+   for(const [c,prev] of changed.reverse())put(c,prev)
+   throw err
+  }
+  target.value=data.target
+  render()
+  $('feedback').textContent='백업을 복원했습니다.'
+ }catch{$('feedback').textContent='복원 실패 · 백업 형식과 브라우저 저장 공간을 확인하세요.'}
+}
