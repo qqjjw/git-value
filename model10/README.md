@@ -70,3 +70,9 @@ node run.mjs model10 private/my-input.json mixed
 - shocks는 예를 들어 {"path":"products.product_3.utilization","add":0.08,"from":3,"to":10} 형식의 배열이다. 기간은 첫 추정연도부터 1~10이다. 숫자 필드에 가산하며 중복 수정은 거부한다. 실제 계산에 쓰이는 경로를 선택한다. 조합은 명시된 경우만 계산한다.
 - 확인 순서는 status, warnings, cases, drivers → valuation.flows → rows의 is/bs/cf, segments, products, regions → 동일 연도·ID의 입력과 basis 순이다. 입력 SHA256은 사용한 JSON 바이트를 식별한다. 경고나 오류가 없더라도 자동 승인하지 않는다.
 - 오류는 실행을 중단한다. hold는 자금 부족 또는 주당가치 비양수, review는 가정 검토 필요, calculated는 등록된 경고 없음이다. 예제의 전환기 순자본 회수와 첫 전환기 FCFF 변화 경고는 의도적으로 노출한다.
+
+## 결과를 빠르게 확인하는 방법
+
+CLI는 JSON과 같은 경로에 20개 연도를 열로 배치한 CSV도 만든다. A는 실적, E는 추정이다. 금액 단위는 입력의 표시 배율을 그대로 유지한다. 예제 금액은 백만 USD이다. 비율 0.1은 10%이고 분모가 유효하지 않으면 공란이다. 파일에는 세 재무제표와 FCFF, ROIC, 경제적 이익이 담긴다.
+
+독립 대사는 node tests/model10-reference.mjs 로 실행한다. 이 사례는 예제 생성기에서 실적을 가져오지 않는다. 매년 매출 100, 영업이익 25, 법인세율 20%, 순재투자 0인 기업의 세 재무제표를 별도 작성했다. WACC 10%, 영구성장 0%이면 영업가치 200, 현금 20, 차입금 40, 주식 10 기준 주당가치는 18이다. 회수 지연, 이자율 변경, 실적 오류도 검사한다.
