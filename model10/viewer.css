@@ -24,9 +24,6 @@ button:hover,button:focus-visible{background:var(--pale);color:var(--green)}
 .stats button:hover{background:#ffffff15}
 .stats b,.trail b{display:block;font-size:clamp(19px,2vw,28px);line-height:1.4}
 .stats button:first-child b{color:#97e4cd}
-nav{border-bottom:1px solid #acbeba;margin:17px 0;gap:3px}
-nav button{background:none;border:none;font-weight:bold;border-radius:0;padding:10px 13px;border-bottom:3px solid transparent}
-nav [aria-current]{border-color:var(--green);color:var(--green)}
 section{background:white;border:1px solid var(--line);padding:20px;border-radius:8px}
 .scroll{overflow:auto;margin:12px 0}
 table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;font-size:13px}
@@ -65,7 +62,6 @@ section{padding:12px}
 .stats button{padding:10px}
 .stats button:last-child{grid-column:span 2;border-top:1px solid #ffffff30}
 .grid{grid-template-columns:1fr;gap:0}
-nav button{padding:6px 8px;font-size:13px}
 .chart strong,.chart button:nth-child(even) span{display:none}
 .chart span{font-size:10px}
 .chart{height:185px}
@@ -73,7 +69,7 @@ nav button{padding:6px 8px;font-size:13px}
 .tools button{font-size:13px;padding:7px}
 }
 .issue{color:var(--gold);padding:5px 0}
-nav,.brief{scroll-margin-top:55px}
+.brief{scroll-margin-top:55px}
 .memo{padding:0;overflow:hidden}
 .brief{padding:28px 32px;background:#fcfcf8}
 .brief small,.chapter small{color:var(--green);letter-spacing:1.6px}
@@ -104,4 +100,30 @@ nav,.brief{scroll-margin-top:55px}
 .brief .stats{grid-template-columns:1fr 1fr}
 .brief .stats button:last-child{grid-column:auto}
 .brief p{font-size:14px}
+}
+.step{border-top:1px solid var(--line);padding:32px clamp(20px,6vw,92px);position:relative}
+.step>p{max-width:870px;font-size:15px}
+.step>small{font-size:14px}
+.step>h2{font-size:clamp(20px,2.3vw,26px)}
+.context,.equation{background:var(--pale);padding:13px 18px;border-radius:5px;margin:16px 0}
+.context label,.context span{color:var(--green);font-weight:bold}
+.proof,.step .bridge{margin:0;padding:0;border-top:1px solid var(--line);scroll-margin-top:56px}
+.proof>summary,.step .bridge>summary{padding:12px 0}
+.proof>summary span{float:right;color:#60757a;font-weight:400}
+.proof[open]>summary{border-bottom:2px solid var(--green)}
+.tables{padding:16px 0}
+.proof:not([open]) .tables{display:none}
+.equation{display:flex;justify-content:space-around;align-items:center;text-align:center}
+.equation b{display:block;font-size:clamp(16px,2vw,25px)}
+.equation div:last-child{color:var(--green)}
+.step .challenge{margin:20px 0}
+.step .chapter{padding:14px 20px}
+.step .chapter h3{margin-top:0}
+@media(max-width:760px){
+.step{padding:20px 14px}
+.step .grid{grid-template-columns:1fr}
+.proof>summary span{display:none}
+.equation{font-size:12px;padding:10px 0}
+.step .chapter{padding:14px 8px}
+.context select{display:block}
 }
