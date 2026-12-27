@@ -32,3 +32,10 @@
 #depth details{padding:8px;margin:10px 0}
 #depth summary{cursor:pointer}
 @media(max-width:620px){#depth .signals{grid-template-columns:1fr}#depth .signals strong{font-size:17px}}
+#mixInputs{display:flex;flex-wrap:wrap;gap:10px;padding:10px 0}
+#mixInputs input{width:58px;padding:5px}
+#mixGrid button{width:100%;padding:9px 2px;background:#edf5f1;color:#103d34;border:1px solid #98b7ac;font-weight:bold}
+#mixGrid button[aria-pressed=true]{background:#125446;color:white}
+#mixPath p{border-left:4px solid #176b5a;padding:10px;background:#e6f1ee}
+#mix details{padding:10px;line-height:1.7}
+#mix p{word-break:keep-all}

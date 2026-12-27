@@ -60,3 +60,21 @@ for(const s of deep.scenarios){
 assert.equal(study(years,analyze(years,{fade:0})).transition,null)
 assert.equal(study(years,analyze(years,{hurdle:.8})).scenarios[0].safe,null)
 console.log('Nongshim operating bridge, capital charge and reverse margins OK')
+
+import {mix} from '../nongshim/mix.mjs'
+const matrix=mix(analyze(years))
+assert.equal(matrix.length,9)
+near(matrix[4].price,v.price)
+assert.equal(Math.round(matrix[6].price),465382)
+assert.equal(Math.round(matrix[2].price),463332)
+for(const item of matrix){
+ for(const [i,r] of item.path.entries()){
+  near(r.korea+r.foreign,r.sales)
+  near(r.kop+r.fop+r.elim,r.ebit)
+  near(r.nopat-r.inv,r.fcff)
+  near(r.kop,matrix[(item.k+1)*3].path[i].kop)
+  near(r.fop,matrix[item.f+1].path[i].fop)
+ }
+}
+for(const t of mix(analyze(years),{kg:0,fg:0,km:0,fm:0}))near(t.price,v.price)
+console.log('Nine regional combinations, independent drivers and baseline OK')

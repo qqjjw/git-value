@@ -8,12 +8,12 @@ const hash=s=>createHash('sha256').update(s).digest('hex')
 const src=JSON.parse(read('source.json')),a=prepare(src.entries,src.sources??null)
 const model=analyze(a)
 if(!model.v)throw Error('DCF 산출 실패')
-const rules=['../core/audit.mjs','contract.mjs','model.mjs','depth.mjs','build.mjs'].map(file=>{
+const rules=['../core/audit.mjs','contract.mjs','model.mjs','depth.mjs','mix.mjs','build.mjs'].map(file=>{
  const intent=read(file).match(/^\/\* @intent ([\s\S]+?)\*\//)?.[1].trim()
  if(!intent)throw Error(file+' @intent 누락')
  return {file,intent}
 })
-const files=['../core/audit.mjs','contract.mjs','model.mjs','depth.mjs','../engine/valuation.mjs']
+const files=['../core/audit.mjs','contract.mjs','model.mjs','depth.mjs','mix.mjs','../engine/valuation.mjs']
 const version=hash(read('source.json')),engine=hash(files.map(read).join('\n'))
 const summary={price:model.v.price,quote:model.x.quote,mos:model.v.mos,accounts:new Set(src.entries.map(r=>r[1])).size}
 const entries=src.entries.map(([y,k,id,label,v,u])=>[y,k,id,label,v,u,a[y-2016][k],units[u]?.[1]??u,src.sources[id]])
