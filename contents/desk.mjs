@@ -1,3 +1,4 @@
+import {brief} from './committee.mjs'
 import {assess,metricNames,errorsOf,logOf} from './review.mjs'
 const firms={
  nongshim:['농심','004370','2025.12.30','nongshim/#sources','영업현금 − 유형·무형자산 취득','단기금융상품 전액을 현금으로 인정했다. 영업에 묶인 자금은 얼마인가? 농심 보고서에서 인정률을 낮춰 비교한다.'],
@@ -67,6 +68,7 @@ function render(){
  $('detail').innerHTML=`
  <div class="line"><h2>${name} <small>${ticker} · DCF v${r.version}</small></h2>
  <nav><a href="../${c}/">보고서와 가정 ↗</a><a href="../${link}">원장 검토 ↗</a></nav></div>
+ ${brief(c,r,saved,+target.value,firms[c][2],v=>money(c,v),pct)}
  ${impact(c,r,saved)}
  <div class="grid"><div>
  <h3>01　투자 후 현금이 남았나?</h3>
@@ -92,10 +94,19 @@ function render(){
  <label>반증 조건 <select id="metric"><option value="">미설정</option>${Object.entries(metricNames).map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('')}</select></label>
  <label><input type="number" id="threshold" step="any" aria-label="반증 기준"> 미만</label>
  </div><small id="observed"></small>
+ <label>다음 검토일 <input id="due" type="date"></label>
+ <div class="arguments">
+ <label>내 가설을 지지하는 근거<textarea id="reason" rows="3" placeholder="문서와 계정 또는 지표를 기록하세요"></textarea></label>
+ <label>가장 강한 반론<textarea id="counter" rows="3" placeholder="어떤 증거가 나오면 판단을 바꿀까요?"></textarea></label>
+ </div><small>근거·반론·검토일은 판단 저장 시 반영됩니다. 매수 검토 시 세 항목과 수치 조건 중 빠진 내용은 다시 표시합니다.</small>
  <textarea id="note" rows="3" aria-label="개인 검토 메모" placeholder="어떤 근거로 이 기업을 지켜보나? 어떤 수치가 나오면 판단을 바꿀까?"></textarea>
  <div class="heading"><small id="status" role="status">메모는 이 브라우저에만 자동 저장됩니다. 비교 기준은 직접 저장합니다.</small>
  <button id="pin">판단과 비교 기준 저장</button></div>
  <h3 id="past"></h3><small id="bias"></small><div id="history"></div></div>`
+ $('lastDecision').textContent=saved.base?(saved.decision||'미분류')+' · '+saved.date+(saved.due?' · 재검토 '+saved.due:''):'없음'
+ $('jumpRecord').onclick=e=>{e.preventDefault();$('record').scrollIntoView()}
+ $('printRecord').textContent=describeEntry(logOf(saved).at(-1)??{})
+ $('print').onclick=()=>window.print()
  $('changes').textContent=changes(c,r,saved)
  $('note').value=saved.note??''
  $('note').oninput=()=>{$('status').textContent=put(c,{...get(c),note:$('note').value})?'이 브라우저에 메모 저장됨':'저장 실패 · 메모를 복사해 보관하세요.'}
@@ -137,6 +148,9 @@ function impact(c,r,s){
  <b>${money(c,t.low)} ~ ${money(c,t.high)}</b><span>${a.switchers.includes(t)?'조건 변동 · ':''}${pct(t.swing)}</span></div>`).join('')}
  <small>오른쪽 수치는 기본값 대비 최대 변동률입니다. 변동 폭은 시험 범위에 따라 달라집니다. <a href="snapshot.mjs">산식 확인</a></small></div>`
 }
+function describeEntry(e){
+ return [e.reason&&'근거 · '+e.reason,e.counter&&'반론 · '+e.counter,e.due&&'재검토 · '+e.due].filter(Boolean).join('\n')
+}
 function journal(c,r){
  const s=get(c),log=logOf(s)
  $('history').replaceChildren()
@@ -145,6 +159,8 @@ function journal(c,r){
   title.textContent=e.date+' · '+(e.decision||'기준 저장')+' · '+money(c,e.base.price)+(e.minutes?' · '+e.minutes+'분':'')
   body.textContent='기준가 '+money(c,e.base.quote)+' · WACC '+pct(e.base.w)+' · 요구 안전마진 '+(e.margin??'—')+'%'+
    (e.rule?' · '+metricNames[e.rule.metric]+' < '+e.rule.limit:'')+'\n'+(e.legacy?'이전 기준 · 메모 시점 미확인\n':'')+(e.note||'메모 없음')
+  body.textContent+='\n'+describeEntry(e)
+  if(e.base.cases)body.textContent+='\n당시 하방 / 기본 / 상방　'+e.base.cases.map(t=>money(c,t?.price)).join(' / ')
   block.append(title,body)
   $('history').append(block)
  }
@@ -153,6 +169,7 @@ function journal(c,r){
 }
 function record(c,r){
  const s=get(c)
+ for(const id of ['reason','counter','due'])$(id).value=s[id]??''
  $('metric').value=s.rule?.metric??''
  $('threshold').value=s.rule?.limit??''
  $('decision').value=s.decision??'관찰'
@@ -171,7 +188,7 @@ function record(c,r){
   }
   const minutes=$('minutes').valueAsNumber
   if(!$('minutes').checkValidity()){$('status').textContent='검토 시간은 1분 이상 정수로 입력하세요.';return}
-  const entry={minutes:Number.isFinite(minutes)?minutes:null,date:new Date().toLocaleString('ko-KR'),base:r,note:$('note').value,margin:+target.value,
+  const entry={reason:$('reason').value.trim(),counter:$('counter').value.trim(),due:$('due').value,minutes:Number.isFinite(minutes)?minutes:null,date:new Date().toLocaleString('ko-KR'),base:r,note:$('note').value,margin:+target.value,
    decision:$('decision').value,rule:metric?{metric,limit}:null}
   if(!put(c,{...entry,log:[...logOf(get(c)),entry]})){
    $('status').textContent='저장 실패 · 브라우저 저장 공간을 확인하세요.';return
@@ -185,7 +202,7 @@ async function start(){
   const res=await fetch(c+'.json',{cache:'no-cache'})
   if(!res.ok)throw Error(c)
   const r=await res.json()
-  if(r.code!==c||!r.impacts?.length||!r.actual)throw Error(c)
+  if(r.code!==c||r.cases?.length!==3||r.bridge?.length!==4||!r.impacts?.length||!r.actual)throw Error(c)
   return r
  }))
  const failed=[]
@@ -230,6 +247,8 @@ $('export').onclick=()=>{
 $('restore').onclick=()=>$('backup').click()
 function validEntry(e){
  if(!e||typeof e!=='object'||Array.isArray(e))return false
+ if([e.reason,e.counter,e.due].some(v=>v!=null&&typeof v!=='string'))return false
+ if(e.base?.cases&&!Array.isArray(e.base.cases))return false
  if(e.rule&&(!Object.hasOwn(metricNames,e.rule.metric)||!Number.isFinite(e.rule.limit)))return false
  const b=e.base
  return !b||(Number.isFinite(b.price)&&Number.isFinite(b.quote)&&b.inputs&&

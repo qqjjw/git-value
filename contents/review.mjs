@@ -1,3 +1,4 @@
+import {reviewFlags} from './committee.mjs'
 // 저장된 수치와 새 빌드만 비교한다. 기준 종가가 새로 수집됐다는 가정은 하지 않는다.
 export function assess(r,s,margin){
  const passes=p=>p>0&&r.quote<=p*(1-margin/100)
@@ -6,6 +7,7 @@ export function assess(r,s,margin){
  const low=Math.min(r.price,...tests.map(t=>t.low)),high=Math.max(r.price,...tests.map(t=>t.high))
  const messages=[],base=s.base,rule=s.rule
  const add=(priority,text)=>messages.push({priority,text})
+ for(const issue of reviewFlags(r,s))add(1,issue)
  const last=r.history.at(-1)
  const metrics={positive:r.history.filter(([,v])=>v>0).length,fcf:last[1],decline:last[1]-r.history.at(-2)[1]}
  const observed=metrics[rule?.metric]

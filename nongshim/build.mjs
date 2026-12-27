@@ -30,4 +30,4 @@ snapshot('nongshim',model.rows.slice(0,5).map(r=>[r.year,(r.cfo-r.capex)*100]),{
  ['단기금융상품 인정률 0% / 100%',analyze(a,{depositRate:0}).v,model.v],
  ['지역 영업마진 ±0.5%p',analyze(a,{opShift:-.005}).v,analyze(a,{opShift:.005}).v],
  ['설비투자율 ±1%p',analyze(a,{capexRate:model.x.capexRate+.01}).v,analyze(a,{capexRate:model.x.capexRate-.01}).v]
-])
+],analyze(a,{depositRate:0}).cases[0],shift=>analyze(a,{opShift:shift}).v)
