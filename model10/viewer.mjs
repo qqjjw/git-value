@@ -1,3 +1,4 @@
+import {thesis} from './thesis.mjs'
 import {example} from './example.mjs'
 import {runModel,runCases,scenario} from './model.mjs'
 import {groups,statementsCSV} from './statements.mjs'
@@ -7,7 +8,7 @@ const $=q=>document.querySelector(q)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const json=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>'
 const fmt=(v,p=false)=>Number.isFinite(v)?(p?v*100:v).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2})+(p?'%':''):'—'
-const tabs=['요약','산업·경제','경쟁사','제품','사업부','투하자본','재무제표','DCF','시나리오','검증']
+const tabs=['가치평가 논점','산업·경제','경쟁사','제품','사업부','투하자본','재무제표','DCF','시나리오','검증','20년 추이']
 const methods={units:'단가 × 판매량',market:'시장 수량 × 점유율',capacity:'생산능력 × 가동률',subscription:'유지 고객 + 신규 고객',platform:'거래액 × 수수료율',stores:'매장 수 × 방문량'}
 const ratios=new Set('growth margin roic inc reinvestment share utilization gap take shareDelta occupied remaining marketGrowth spending gdpGrowth inflation materialGrowth realIncomeGrowth roi incremental w g mos reverse'.split(' '))
 const formulas={
@@ -101,7 +102,7 @@ function operations(){
 }
 function dcf(){
  const v=result.valuation
- const list=[['할인현금흐름 PV','pv'],['정상 FCFF','normalized'],['잔존가치 PV','terminal'],['영업가치','ev'],['지분가치','equity'],['주당가치','price'],['내재 FCFF 성장률','reverse'],['AI 기대손실','risk'],['AI 차감 후 주당가치','adjusted']]
+ const list=[['할인현금흐름 PV','pv'],['정상 FCFF','normalized'],['잔존가치 PV','terminal'],['영업가치','ev'],['지분가치','equity'],['기존 DCF','price'],['내재 FCFF 성장률','reverse'],['AI 기대손실','risk'],['AI 차감 후 주당가치','adjusted']]
  return `<div class="grid"><div><h2>영업가치에서 주당가치까지</h2>${table(['계정',esc(data.currency)],list.map(a=>val(...a)))}
  <p class="note">AI 손실은 잔존가치 현재가치에 확률과 손실률을 곱해 지분가치에서 한 번만 차감합니다.</p></div>
  <div><h2>주당가치 민감도</h2>${table(['WACC ＼ g',...offsets.map(o=>fmt(v.g+o,true))],v.sensitivity.map((line,i)=>'<tr><th>'+fmt(v.w+offsets[i],true)+'</th>'+line.map((n,j)=>`<td class="${i===2&&j===2?'focus':''}">${trace('민감도','price',n,()=>({wacc:v.w+offsets[i],growth:v.g+offsets[j],inputs:v.inputs}),valuationRules.price)}</td>`).join('')+'</tr>'))}
@@ -125,14 +126,17 @@ function cases(){
  <details><summary>변경 경로와 적용 기간</summary>${json({cases:data.cases,shocks:data.shocks})}</details>`
 }
 function audit(){
+ const review=thesis(result)
  return `<h2>검증 결과 · ${esc(result.status)}</h2>
+ <p class="issue">전환기 별도 점검 · 최소 투하자본 ${fmt(review.minimum)} · 안정기 필요 자본 ${fmt(review.required)} · 기존 기말 자본 ${fmt(review.balance)}</p>
  <p>과거 10년의 입력 재무제표 대사와 20년의 자산·부채·자본 및 FCFF 등식 검사를 통과했습니다. 원자료의 진위와 미래 가정의 타당성은 별도 검토 대상입니다.</p>
  ${table(['경로','검토 사유'],result.warnings.map(w=>`<tr><th>${esc(w.path)}</th><td>${esc(w.issue)}</td></tr>`))}
  <h3>연도별 근거 · 입력과 결과</h3>${result.rows.map(r=>`<details data-year-detail="${r.year}"><summary>${r.year} · ${esc(r.basis)}</summary></details>`).join('')}
  <details><summary>프로젝트와 가치평가 가정</summary>${json({projects:data.projects,valuation:data.valuation})}</details>`
 }
 function panel(){
- if(tab===0)return overview()+result.warnings.slice(0,2).map(w=>'<p class="issue">'+esc(w.path)+' · '+esc(w.issue)+'</p>').join('')
+ if(tab===0)return memo()
+ if(tab===10)return overview()+result.warnings.slice(0,2).map(w=>'<p class="issue">'+esc(w.path)+' · '+esc(w.issue)+'</p>').join('')
  if(tab<5)return operations()
  if(tab===5)return series('자본 배분과 현금 회수',groups[3][2])+
  table(['사업부','추정기 첫 영업흑자','누적 순재투자','누적 FCFF'],result.drivers.map(d=>`<tr><th>${esc(d.id)}</th><td>${d.firstPositiveYear??'—'}</td><td>${fmt(d.cumulativeInvestment)}</td><td>${fmt(d.cumulativeFCFF)}</td></tr>`))
@@ -148,8 +152,9 @@ function render(){
  $('#period').textContent='10 + 10   /   '+a[0].year+' — '+a.at(-1).year+'   ·   '+result.currency+'   /   '+(source==='가상 복합기업'?'백만 단위':'입력 단위')+'  ·  주당 별도'
  $('#controls').innerHTML='시나리오 '+select('case',[['','기준'],...Object.keys(base.cases)],name)+' 연도 '+select('year',a.map(r=>[r.year,r.year+(r.actual?'A':'E')]),year)+
  `<button id="warning" data-tab="9">${{hold:'판단 보류',review:'검토 필요',calculated:'계산 완료'}[result.status]} · ${result.warnings.length}건 ↗</button>`
- $('#summary').innerHTML='<div class="stats">'+[['주당가치','price'],['기준가','quote'],['안전마진','mos'],['WACC','w'],['영구성장률','g']].map(([l,k])=>val(l,k,true)).join('')+'</div>'
+ $('#summary').innerHTML=tab===0?'':'<div class="stats">'+[['기존 DCF','price'],['기준가','quote'],['기존 안전마진','mos'],['WACC','w'],['영구성장률','g']].map(([l,k])=>val(l,k,true)).join('')+'</div>'
  $('nav').innerHTML=tabs.map((label,i)=>`<button data-tab="${i}" ${tab===i?'aria-current="page"':''}>${label}</button>`).join('')
+ $('#body').classList.toggle('memo',tab===0)
  $('#body').innerHTML=panel()+'<p class="note">표의 수치를 누르면 근거를 볼 수 있습니다. — 는 산출 불가입니다.</p>'
  if(tab===8)showAmount()
  for(const box of document.querySelectorAll('.scroll')){
@@ -209,7 +214,8 @@ document.addEventListener('click',e=>{
    $('dialog').showModal()
    $('dialog').scrollTop=0
   }
-  if('tab' in d){tab=+d.tab;if(b.closest('.trail'))segment=prod(result.rows[0]).segment;render()}
+  if(b.id==='driver'){product=d.product;segment=prod(result.rows[0]).segment;tab=3;render();$('nav').scrollIntoView()}
+  if('tab' in d){tab=+d.tab;if(b.closest('.trail'))segment=prod(result.rows[0]).segment;render();$('nav').scrollIntoView({block:'nearest'})}
   if('year' in d){year=+d.year;render()}
   if('case' in d)calculate(base,d.case)
   if(b.id==='open')$('#file').click()
@@ -237,7 +243,7 @@ document.addEventListener('change',async e=>{
    render()
   }
   if(id==='case')calculate(base,value)
-  if(id==='year'){year=+value;render()}
+  if(id==='year'){year=+value;if(tab===0)tab=10;render()}
   if(id==='product'){product=value;segment=prod(result.rows[0]).segment;render()}
   if(id==='segment'){segment=value;render()}
   if(id==='metric'){metric=value;render()}
@@ -249,3 +255,92 @@ document.addEventListener('change',async e=>{
 const payload=JSON.parse($('#payload')?.textContent??'null')
 source=payload?.source??'가상 복합기업'
 calculate(payload?.input??example(),payload?.choice,true)
+
+function memo(){
+ const v=result.valuation,x=v.inputs,t=thesis(result),a=t.adjusted
+ const rows=result.rows,b=rows[9],last=rows[19],pct=n=>fmt(n,true)
+ const cagr=(lo,hi,n)=>lo>0&&hi>0?(hi/lo)**(1/n)-1:null
+ const divisions=last.segments.map(s=>({
+  id:s.id,delta:s.external-b.segments.find(k=>k.id===s.id).external
+ })).sort((u,z)=>z.delta-u.delta)
+ const lead=divisions[0]
+ const driver=last.products.filter(p=>p.segment===lead.id).map(p=>{
+  const prior=b.products.find(k=>k.id===p.id)
+  return {p,prior,delta:p.sales-prior.sales}
+ }).sort((u,z)=>z.delta-u.delta)[0]
+ const {p,prior}=driver
+ const risk=t.original.length&&t.minimum<0?'기존 DCF의 투하자본이 음수입니다':result.status==='hold'?'자금 조달과 지분가치를 먼저 확인하세요':'가치평가의 전제'
+ const title=!a?'안정기 자본을 검토할 수 있습니까?':t.implied!=null?
+  `기준가 ${fmt(x.quote)} ${esc(data.currency)}에 필요한 안정기 영업이익률은 <em>${pct(t.implied)}</em>입니다.`:
+  '안정기 마진만으로 기준가를 설명하기 어렵습니다.'
+ const amount=(label,n,why,ctx)=>trace(label,'amount',n,()=>ctx,why,`${label}<b>${fmt(n)}</b>`)
+ const gaps=`<div class="brief"><small>VALUATION NOTE &nbsp; / &nbsp; ${result.baseYear} · ${esc(name||'기준')} 시나리오</small>
+ <h2>${title}</h2>
+ <p>${a?`추정 마지막 해의 영업이익률은 ${pct(last.margin)}입니다. 이후 ${x.fade}년 동안 ${pct(x.margin)}로 수렴하고 안정기 투하자본수익률이 ${pct(x.roic)}라면 주당가치는 ${fmt(a.price)} ${esc(data.currency)}입니다.`:'전환 기간이 없거나 기초 투하자본이 양수가 아니므로 대안 계산을 생략합니다.'}</p>
+ <div class="stats">${val('기존 DCF','price',true)}${val('기준가','quote',true)}
+ ${a?amount('필요 자본 반영',a.price,'(10년 PV + 전환기 PV + 잔존가치 PV + 가용현금 − 차입금 − 비지배지분) × 배율 ÷ 주식 수',{...a,inputs:x}):val('WACC','w',true)}
+ ${a?amount('기준가와 차이',a.price-x.quote,'필요 자본 반영 주당가치 − 기준가',{price:a.price,quote:x.quote}):val('영구성장률','g',true)}</div>
+ </div>`
+ const story=`<div class="chapter"><small>01 &nbsp; / &nbsp; 사업 가설</small><h2>무엇이 성장을 만드는가?</h2>
+ <p>연결 매출은 ${rows[0].year}년부터 ${b.year}년까지 연 ${pct(cagr(rows[0].sales,b.sales,9))} 성장했습니다. 앞으로 10년간 연 ${pct(cagr(b.sales,last.sales,10))} 성장을 가정합니다. ${esc(lead.id)}의 외부 매출 변화가 ${fmt(lead.delta)}로 가장 큽니다.</p>
+ <p>이 부문에서 매출 증감액이 가장 큰 제품은 ${esc(p.id)}입니다. ${methods[p.method]} 모형에서 판매량은 ${fmt(prior.units)}에서 ${fmt(p.units)}, 현지 단가는 ${fmt(prior.price)}에서 ${fmt(p.price)}로 변합니다.</p>
+ <button id="driver" data-product="${esc(p.id)}">제품 가정 확인 ↗</button>
+ <h3>성장을 위해 지불하는 비용</h3>
+ ${table(['항목',b.year+'A',last.year+'E','안정기'],[['매출',fmt(b.sales),fmt(last.sales),'연 '+pct(v.g)],['영업이익률',pct(b.margin),pct(last.margin),pct(x.margin)],['ROIC',pct(b.roic),pct(last.roic),pct(x.roic)],['재투자율',pct(b.reinvestment),pct(last.reinvestment),pct(v.g/x.roic)]].map(([l,...ns])=>'<tr><th>'+l+'</th>'+ns.map(n=>'<td>'+n+'</td>').join('')+'</tr>'))}
+ <p>안정기 ROIC와 WACC(${pct(v.w)})의 차이는 ${fmt((x.roic-v.w)*100)}%p입니다. ${x.roic>v.w?'경쟁사가 진입한 뒤에도 이 차이가 지속될 근거가 필요합니다.':'자본비용을 초과하는 수익을 가정하지 않습니다.'}</p>
+ <button data-tab="2">경쟁사 대조 ↗</button> <button data-tab="10">20년 추이 ↗</button></div>`
+ const path=[{year:last.year,capital:last.capital},...t.original]
+ const chart=a?capitalChart(path,[path[0],...a.flows]):''
+ const capital=`<div class="chapter"><small>02 &nbsp; / &nbsp; 재투자 검증</small><h2>${risk}</h2>
+ <p>기존 산식은 전환기 이익 변화를 증분 수익률로 나눕니다. 투하자본이 ${fmt(last.capital)}에서 ${fmt(t.balance)}로 변합니다. 안정기 ROIC를 전체 자본에 적용하면 ${fmt(t.required)}가 필요합니다.</p>
+ ${chart}
+ <p class="note">대안은 자본/매출 비율을 전환 기간에 걸쳐 균등하게 조정합니다. 안정기 첫해 세후영업이익을 ROIC로 나눠 목표 자본을 구했습니다. 두 방식 모두 추정 10년의 현금흐름은 같습니다.</p>
+ <button data-tab="9">모델 경고 ${result.warnings.length}건 ↗</button> <button data-tab="7">기존 DCF ↗</button></div>`
+ return gaps+'<div class="pair">'+story+capital+'</div>'+(a?challenge(t,x):'')+
+ `<div class="sources">평가 방법 참고 · Aswath Damodaran, NYU Stern &nbsp;
+ <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valuationtools.html" target="_blank" rel="noreferrer">Valuation Toolkit</a> ·
+ <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm" target="_blank" rel="noreferrer">The Stable Growth Rate</a>
+ <p>자본 전환 경로와 역산 방식은 이 보고서의 가정입니다. 기준가는 입력값이며 두 평가 모두 AI 조정 전입니다.</p></div>`
+}
+function capitalChart(before,after){
+ const all=[...before,...after].map(f=>f.capital)
+ const lo=Math.min(0,...all),hi=Math.max(1,...all)
+ const y=n=>12+134*(hi-n)/(hi-lo),x=i=>25+322*i/(before.length-1)
+ function line(rows,color){
+  return `<polyline fill="none" stroke="${color}" stroke-width="3" points="${rows.map((f,i)=>x(i)+','+y(f.capital)).join(' ')}"/>`+
+  rows.map((f,i)=>`<circle cx="${x(i)}" cy="${y(f.capital)}" r="3" fill="${color}"><title>${f.year} · ${fmt(f.capital)}</title></circle>`).join('')+
+  `<text x="355" y="${y(rows.at(-1).capital)+4}" fill="${color}">${fmt(rows.at(-1).capital)}</text>`
+ }
+ return `<h3>전환기 말 투하자본</h3><div class="legend">● 필요 자본 반영　<span>● 기존 DCF</span></div>
+ <svg viewBox="0 0 448 182" role="img" aria-label="기존 및 대안의 연도별 투하자본"><path d="M25 ${y(0)}H347" stroke="#809798" stroke-dasharray="4 4"/>
+ ${line(before,'#ad491e')}${line(after,'#006859')}
+ ${before.map((f,i)=>i===0||i===before.length-1||i%Math.ceil(before.length/6)===0&&i<before.length-2?`<text x="${x(i)}" y="170" text-anchor="middle">${f.year}</text>`:'').join('')}</svg>`
+}
+
+
+function challenge(t,x){
+ const a=t.adjusted
+ const tests=[['현재 가정',a],['초과수익 소멸 · ROIC = WACC',t.noMoat],['WACC 1%p 상승',t.higherRisk],['안정기 마진 = 기준연도 마진',t.flatMargin]]
+ return `<div class="pair challenge"><div class="chapter"><small>03 &nbsp; / &nbsp; 반증 조건</small><h2>어떤 가정이 판단을 바꾸는가?</h2>
+ ${table(['독립적으로 변경','주당가치','기준가 대비'],tests.map(([l,d])=>`<tr><th>${l}</th><td>${d?trace(l,'amount',d.price,()=>d,'필요 자본을 반영한 DCF에서 해당 조건만 바꾼 결과'):'—'}</td><td>${d?fmt(d.price/x.quote-1,true):'—'}</td></tr>`))}
+ <p>다른 조건을 유지하면 안정기 마진 1%p 상승 시 주당가치는 ${fmt(t.slope/100)}만큼 변합니다. 안정기 마진만 바꿔 주당가치가 기준가와 같아지는 지점을 찾습니다. 0% 초과 100% 이하의 해만 표시합니다.</p>
+ <p class="note">기존 DCF 탭의 FCFF 성장률 역산은 일정 성장 경로를 가정하는 별도 계산입니다.</p></div>
+ <div class="chapter"><small>04 &nbsp; / &nbsp; 가정 실험</small><h2>내 가정으로 다시 평가하기</h2>
+ <form id="reprice">${[['quote','기준가'],['margin','안정기 마진 (%)'],['roic','안정기 ROIC (%)'],['growth','영구성장률 (%)']].map(([k,l])=>`<label>${l}<input name="${k}" type="number" step="any" required value="${Number((x[k]*(k==='quote'?1:100)).toPrecision(13))}"></label>`).join('')}
+ <button class="active">가치 다시 계산</button></form>
+ <p class="note">기준 입력을 변경하며 모든 시나리오에 적용됩니다. 안정기 성장률은 WACC 및 ROIC보다 낮아야 합니다.</p></div></div>
+ <details class="bridge"><summary>필요 자본 반영 DCF · 연도별 근거와 주당가치 계산</summary>
+ ${table(['전환기','NOPAT','기말 자본','순재투자','FCFF','현재가치'],a.flows.map(f=>'<tr><th>'+f.year+'</th>'+['nopat','capital','inv','fcff','discounted'].map(k=>'<td>'+fmt(f[k])+'</td>').join('')+'</tr>'))}
+ <p>10년 현재가치 ${fmt(a.pv10)} + 전환기 ${fmt(a.transition)} + 잔존가치 ${fmt(a.terminal)} = 영업가치 ${fmt(a.ev)}<br>
+ 가용현금 ${fmt(x.cash)}을 더하고 차입금 ${fmt(x.debt)}과 비지배지분 ${fmt(x.minority)}을 차감한 지분가치 ${fmt(a.equity)} × 배율 ${x.unitScale} ÷ 주식 수 ${fmt(x.shares)} = ${fmt(a.price)}</p></details>`
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='reprice')return
+ e.preventDefault()
+ try{
+  const copy=structuredClone(base)
+  for(const [key,n] of new FormData(e.target))copy.valuation[key]=Number(n)/(key==='quote'?1:100)
+  calculate(copy,name)
+  $('.brief').scrollIntoView({block:'start'})
+ }catch(error){reject(error)}
+})

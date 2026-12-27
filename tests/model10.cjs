@@ -19,12 +19,21 @@ const base=process.env.LIVE||'https://example.test/git-value/'
   const price=()=>page.locator('.stats b').first().innerText()
   assert.equal(await price(),'55.56')
   await page.screenshot({path:'/tmp/model10.png'})
+  assert.match(await page.innerText('.brief'),/26.55%/)
+  assert.equal(await page.locator('.stats b').nth(2).innerText(),'44.80')
+  await page.fill('#reprice [name=margin]','26.55101652')
+  await page.click('#reprice button')
+  assert.equal(await page.locator('.stats b').nth(2).innerText(),'47.00')
+  await page.click('#reset')
+  await page.click('#driver')
+  assert.equal(await page.inputValue('#product'),'product_3')
   const tab=i=>page.click('nav [data-tab="'+i+'"]')
-  for(let i=0;i<10;i++){
+  for(let i=0;i<11;i++){
    await tab(i)
    assert.ok(await page.locator('table').count())
    assert.doesNotMatch(await page.innerText('#body'),/NaN|undefined/)
   }
+  await tab(9)
   await page.locator('summary').first().click()
   await page.waitForSelector('details pre')
   await tab(3)
@@ -49,7 +58,7 @@ const base=process.env.LIVE||'https://example.test/git-value/'
   await page.waitForSelector('h1:text("sample.json")')
   assert.equal(await price(),'55.56')
   await page.setViewportSize({width:360,height:790})
-  for(let i=0;i<10;i++){
+  for(let i=0;i<11;i++){
    await tab(i)
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile '+i)
   }

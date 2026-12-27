@@ -73,3 +73,35 @@ nav button{padding:6px 8px;font-size:13px}
 .tools button{font-size:13px;padding:7px}
 }
 .issue{color:var(--gold);padding:5px 0}
+nav,.brief{scroll-margin-top:55px}
+.memo{padding:0;overflow:hidden}
+.brief{padding:28px 32px;background:#fcfcf8}
+.brief small,.chapter small{color:var(--green);letter-spacing:1.6px}
+.brief h2{font-size:clamp(24px,2.5vw,36px);line-height:1.35;letter-spacing:-1.4px;margin:9px 0}
+.brief em{color:var(--green);font-style:normal}
+.brief p,.chapter p{line-height:1.75;margin:10px 0 14px}
+.brief p{font-size:16px}
+.brief .stats{grid-template-columns:repeat(4,1fr);border-radius:4px;margin-top:21px}
+.brief .stats button:first-child b{color:white}
+.brief .stats button:nth-child(3) b{color:#97e4cd}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.chapter{min-width:0;padding:26px 32px}
+.chapter+div{border-left:1px solid var(--line)}
+.chapter h2{font-size:22px;line-height:1.35;margin:8px 0 14px}
+.chapter svg{width:100%;font-size:13px;margin:6px auto;display:block}
+.legend{color:var(--green);font-weight:bold;font-size:13px}
+.legend span{color:#ad491e}
+.challenge{background:#f8faf8}
+#reprice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#reprice input{display:block;width:100%;margin-top:4px;font-size:16px}
+#reprice button{grid-column:span 2}
+.bridge,.sources,.memo>.note{padding:15px 32px;border-top:1px solid var(--line);margin:0}
+.sources,.sources a{font-size:13px;color:#506868}
+@media(max-width:820px){
+.pair{grid-template-columns:1fr}
+.chapter+div{border-left:none;border-top:1px solid var(--line)}
+.brief,.chapter,.bridge,.sources,.memo>.note{padding:17px}
+.brief .stats{grid-template-columns:1fr 1fr}
+.brief .stats button:last-child{grid-column:auto}
+.brief p{font-size:14px}
+}
