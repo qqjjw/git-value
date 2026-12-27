@@ -1,5 +1,5 @@
 // 결과의 숫자를 재계산하거나 반올림하지 않고 기간을 열로 전개한다.
-const groups=[
+export const groups=[
  ['is','손익계산서','sales 매출 variable 변동비 fixed 제품고정비 overhead 사업부공통비 hq 본사비 ebitda EBITDA da 상각비 ebit 영업이익 interest 이자비용 pretax 세전이익 taxes 법인세 netIncome 순이익'],
  ['bs','재무상태표','cash 현금 ar 매출채권 inventory 재고 ppe 순설비 assets 자산 ap 매입채무 debt 차입금 liabilities 부채 equity 자본'],
  ['cf','현금흐름표','openingCash 기초현금 netIncome 순이익 da 상각비 delta 운전자본증가 cfo 영업현금 capex 설비투자 cfi 투자현금 borrowing 차입 principal 상환 dividend 배당 buyback 자사주매입 cff 재무현금 closingCash 기말현금'],

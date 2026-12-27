@@ -1,3 +1,4 @@
+import {standalone} from './standalone.mjs'
 import {statementsCSV} from './statements.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -17,7 +18,8 @@ export function main([file,name]){
  fs.mkdirSync(folder,{recursive:true})
  const output=path.join(folder,name?'case-'+encodeURIComponent(name)+'.json':'result.json')
  const csv=output.slice(0,-5)+'.csv'
- if(!demo&&[csv,output].includes(path.resolve(file)))throw Error('입력 파일과 출력 파일 경로가 같습니다.')
+ const html=output.slice(0,-5)+'.html'
+ if(!demo&&[csv,output,html].includes(path.resolve(file)))throw Error('입력 파일과 출력 파일 경로가 같습니다.')
  if(demo)fs.writeFileSync(path.join(folder,'input.json'),bytes)
  fs.writeFileSync(output,JSON.stringify({inputSHA256:hash,case:name??null,...result},null,2)+'\n')
  fs.writeFileSync(csv,statementsCSV(result))
@@ -25,6 +27,8 @@ export function main([file,name]){
   '경고',result.warnings.length,'건')
  for(const w of result.warnings.slice(0,6))console.log(w.path,w.issue)
  for(const c of result.cases??[])console.log(c.name,c.status,c.price.toFixed(2))
+ fs.writeFileSync(html,standalone(d,name,demo?'가상 복합기업':path.basename(file)))
+ console.log(html)
  console.log(csv)
  console.log(output)
 }

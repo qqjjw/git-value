@@ -82,7 +82,7 @@ const base=process.env.LIVE || 'https://example.test/git-value/'
   const links='nav[aria-label="보고서 목록"] a'
   await page.locator(links).first().waitFor()
   const urls=await page.locator(links).evaluateAll(as=>as.map(a=>a.href))
-  assert.equal(new Set(urls).size,9)
+  assert.equal(new Set(urls).size,10)
   await page.locator(links).first().click()
   for(const [i,url] of urls.entries()){
    if(url===base+'nongshim/')await page.goto(url+'index.html?test=1#desk')

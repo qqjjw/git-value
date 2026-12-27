@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+:root{--ink:#152f36;--green:#006859;--gold:#995211;--line:#cdd9d6;--pale:#e9f4ef}
+body{margin:0;background:#f4f5f1;color:var(--ink);font:14px/1.5 Arial,"Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1290px;margin:auto;padding:26px 3%}
+header,.tools,.row,nav,.trail{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,3vw,35px);letter-spacing:-1.4px}
+h2{font-size:19px;letter-spacing:-.7px}
+h3{margin:19px 0 8px;font-size:15px}
+small,footer,.note,label{font-size:13px;color:#52676b}
+small{font-weight:bold;letter-spacing:.7px}
+button,input,select{color:inherit;font:inherit;max-width:100%;border:1px solid #b7c9c6;border-radius:5px;background:white;padding:7px 10px}
+button,select{cursor:pointer}
+button:hover,button:focus-visible{background:var(--pale);color:var(--green)}
+#open,button.active{background:var(--green);color:white;border-color:var(--green)}
+#controls{margin:15px 0}
+#controls select{font-weight:bold}
+#warning,[role=alert]{background:#fff1d9;color:#854106;border:1px solid #ecc48a;padding:8px 12px;text-align:left}
+#warning{margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--ink);color:white;border-radius:8px}
+.stats button,.trail button{border:none;border-radius:0;background:none;text-align:left;color:inherit;padding:16px}
+.stats button+button{border-left:1px solid #ffffff30}
+.stats button:hover{background:#ffffff15}
+.stats b,.trail b{display:block;font-size:clamp(19px,2vw,28px);line-height:1.4}
+.stats button:first-child b{color:#97e4cd}
+nav{border-bottom:1px solid #acbeba;margin:17px 0;gap:3px}
+nav button{background:none;border:none;font-weight:bold;border-radius:0;padding:10px 13px;border-bottom:3px solid transparent}
+nav [aria-current]{border-color:var(--green);color:var(--green)}
+section{background:white;border:1px solid var(--line);padding:20px;border-radius:8px}
+.scroll{overflow:auto;margin:12px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;font-size:13px}
+td,th{padding:6px 10px;border-bottom:1px solid #dde5e4}
+th{background:#f1f4f3}
+th:first-child{position:sticky;left:0;text-align:left;z-index:1}
+td button{font:inherit;background:none;border:0;padding:0;min-width:62px;text-align:right;color:#074f51}
+td button:hover{text-decoration:underline}
+.future{background:#f1f8f5}
+.focus{background:#d7ebe2;font-weight:bold}
+.trail{background:var(--pale);gap:0;margin:10px 0}
+.trail button{flex:auto;font-size:13px;padding:10px 14px}
+.trail b{font-size:18px}
+.trail button:hover{background:#d5ebe4}
+.chart{display:flex;align-items:stretch;height:240px;margin:12px 0;background:linear-gradient(90deg,white 50%,#f0f8f5 50%)}
+.chart button{display:grid;position:relative;flex:1;min-width:0;padding:0;border:none;background:none;font-size:12px;border-radius:0}
+.chart button:hover,.chart button.focus{background:#91afaf24}
+.chart i{position:absolute;left:20%;width:60%;background:#607985}
+.chart button:nth-child(n+11) i{background:var(--green)}
+.chart span,.chart strong{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.chart span{bottom:2px}
+.chart strong{font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.grid>*,label{min-width:0}
+dialog{border:none;border-radius:10px;width:min(660px,95vw);color:inherit;padding:24px}
+dialog::backdrop{background:#10283777}
+dialog form{float:right}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f2;padding:14px;font-size:13px}
+footer{margin:18px 0}
+details{margin-top:13px}
+summary{cursor:pointer;color:var(--green);font-weight:bold}
+@media(max-width:760px){
+main{padding:16px 10px}
+section{padding:12px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.stats button{padding:10px}
+.stats button:last-child{grid-column:span 2;border-top:1px solid #ffffff30}
+.grid{grid-template-columns:1fr;gap:0}
+nav button{padding:6px 8px;font-size:13px}
+.chart strong,.chart button:nth-child(even) span{display:none}
+.chart span{font-size:10px}
+.chart{height:185px}
+#warning{margin:0}
+.tools button{font-size:13px;padding:7px}
+}
+.issue{color:var(--gold);padding:5px 0}

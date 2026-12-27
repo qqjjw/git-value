@@ -1,5 +1,5 @@
 # Value Record · 개인 투자 연구
-[10년 실적·10년 추정 범용 엔진](model10/README.md) · [구현 계획표](model10/PLAN.md) · 실행 `node run.mjs model10 --demo`
+[10년 통합 보고서 열기](https://qqjjw.github.io/git-value/model10/) · [10년 실적·10년 추정 범용 엔진](model10/README.md) · [구현 계획표](model10/PLAN.md) · 실행 `node run.mjs model10 --demo`
 
 [전체 목차](https://qqjjw.github.io/git-value/contents/) · 모든 공개 보고서 상단에서 목차와 이전·다음 이동을 사용할 수 있습니다.
 
